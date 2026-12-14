@@ -136,6 +136,9 @@ EXTRA_RESIDENTS = [
 # its Lever board is live.
 KNOWN_CAREERS_URLS = {
     "algorized.com": "https://jobs.lever.co/algorized/",
+    # From GitHub's servers the /careers probe sometimes fails and a
+    # "Join the AFWERX challenge" page gets picked instead.
+    "wibotic.com": "https://www.wibotic.com/careers/",
 }
 
 # Known job board domains (for validating careers URL redirects)
