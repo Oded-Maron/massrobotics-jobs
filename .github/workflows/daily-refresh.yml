@@ -55,6 +55,7 @@ jobs:
           retention-days: 14
 
       - name: Publish to WordPress
+        id: publish
         env:
           WP_USER: ${{ secrets.WP_USER }}
           WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
@@ -62,7 +63,8 @@ jobs:
           if [ "${{ inputs.target }}" = "draft" ]; then
             python publish_wordpress.py --create-draft
           else
-            python publish_wordpress.py ${{ inputs.force && '--force' || '' }}
+            python publish_wordpress.py ${{ inputs.force && '--force' || '' }} 2>&1 | tee publish.log
+            exit ${PIPESTATUS[0]}
           fi
 
       - name: Commit refreshed listing
@@ -74,3 +76,19 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "Daily listing refresh $(TZ=America/New_York date +%F)"
           git push
+
+      # Live runs only (scheduled, or manual with target=live): email whether
+      # the page was updated and, if so, which companies' jobs changed.
+      - name: Email report
+        if: always() && inputs.target != 'draft'
+        env:
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          NOTIFY_TO: ${{ secrets.NOTIFY_TO }}
+        run: |
+          if [ "${{ steps.publish.outcome }}" = "success" ]; then
+            python notify_email.py --status success --old-ref ${{ github.sha }}
+          else
+            cat scrape.log publish.log > failure.log 2>/dev/null || true
+            python notify_email.py --status failure --log failure.log
+          fi
