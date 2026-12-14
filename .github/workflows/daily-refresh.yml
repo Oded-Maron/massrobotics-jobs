@@ -1,0 +1,66 @@
+name: Daily jobs refresh
+
+on:
+  # Daily schedule is off until the draft test is approved. To turn it on,
+  # uncomment these lines (11:00 UTC = 6am Boston EST, 7am EDT):
+  # schedule:
+  #   - cron: "0 11 * * *"
+  workflow_dispatch:      # "Run workflow" button on the Actions tab
+    inputs:
+      target:
+        description: "draft = new hidden draft page (test); live = the real page"
+        type: choice
+        options: [draft, live]
+        default: draft
+      force:
+        description: "Skip the job-count safety check"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write         # to commit the refreshed index.html / jobs.html
+
+concurrency:
+  group: daily-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Scrape resident job listings
+        run: python scrape_jobs.py
+
+      - name: Publish to WordPress
+        env:
+          WP_USER: ${{ secrets.WP_USER }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+        run: |
+          if [ "${{ inputs.target }}" = "draft" ]; then
+            python publish_wordpress.py --create-draft
+          else
+            python publish_wordpress.py ${{ inputs.force && '--force' || '' }}
+          fi
+
+      - name: Commit refreshed listing
+        if: inputs.target != 'draft'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html jobs.html
+          git diff --cached --quiet && exit 0
+          git commit -m "Daily listing refresh $(TZ=America/New_York date +%F)"
+          git push

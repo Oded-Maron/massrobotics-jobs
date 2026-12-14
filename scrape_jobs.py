@@ -14,6 +14,7 @@ from datetime import datetime
 from functools import lru_cache
 from threading import Lock, local
 from urllib.parse import urljoin, urlparse
+from zoneinfo import ZoneInfo
 
 import requests
 from bs4 import BeautifulSoup
@@ -71,7 +72,7 @@ CAREER_LINK_KEYWORDS = [
 # Phrases like "head of" and abbreviations like "vp" use simpler patterns.
 _KW_WORD = [
     "engineer", "manager", "director", "designer", "scientist", "analyst",
-    "developer", "lead", "intern", "internship", "specialist", "coordinator",
+    "developer", "lead", "intern", "interns", "internship", "internships", "specialist", "coordinator",
     "researcher", "technician", "officer", "architect", "consultant",
     "associate", "principal", "staff", "senior", "junior",
     "software", "hardware", "mechanical", "electrical",
@@ -92,7 +93,7 @@ JOB_KEYWORD_RE = re.compile(
 STRONG_KEYWORD_RE = re.compile(
     r"\b(?:engineer|manager|director|designer|scientist|analyst|"
     r"researcher|architect|technician|recruiter|coordinator|specialist|"
-    r"intern(?:ship)?)\b",
+    r"interns?|internships?)\b",
     re.IGNORECASE,
 )
 
@@ -128,6 +129,14 @@ RESIDENT_DOMAIN_BLACKLIST = {
 EXTRA_RESIDENTS = [
     {"name": "Braid Robotics", "url": "https://www.braidrobotics.com"},
 ]
+
+# Careers URLs to use instead of auto-discovery, keyed by company domain
+# (no "www."). For companies whose own careers page hides the job board,
+# e.g. Algorized's Wix page shows an empty "Open positions" section while
+# its Lever board is live.
+KNOWN_CAREERS_URLS = {
+    "algorized.com": "https://jobs.lever.co/algorized/",
+}
 
 # Known job board domains (for validating careers URL redirects)
 KNOWN_JOB_BOARDS = {
@@ -1228,10 +1237,11 @@ def extract_jobs_from_html(url, soup=None):
                 title = heading.get_text(strip=True)
             else:
                 # Prefer a span/div explicitly marked as the job title
-                # (e.g. Humanoid/Ashby uses <span class="role-link-title">)
+                # (e.g. Humanoid/Ashby uses <span class="role-link-title">;
+                # BEM names like "role__title" count too, hence no \b)
                 title_el = a.find(class_=re.compile(
-                    r"\b(?:title|role-?link|job-?name|position-?name|role-?title|"
-                    r"job-?title|listing-?title|opening-?title|vacancy-?title)\b",
+                    r"(?<![A-Za-z0-9])(?:title|role-?link|job-?name|position-?name|role-?title|"
+                    r"job-?title|listing-?title|opening-?title|vacancy-?title)(?![A-Za-z0-9])",
                     re.IGNORECASE,
                 ))
                 title = title_el.get_text(strip=True) if title_el else a.get_text(strip=True)
@@ -2011,7 +2021,8 @@ def generate_html(results, output_paths=OUTPUT_FILES):
     with_jobs = [r for r in results if r["jobs"]]
 
     total_jobs = sum(len(r["jobs"]) for r in with_jobs)
-    now = datetime.now()
+    # Boston time, so the stamp is right when run on a UTC server (CI).
+    now = datetime.now(ZoneInfo("America/New_York"))
     timestamp = now.strftime("%Y-%m-%d %H:%M:%S")
     updated = f"{now:%b} {now.day}, {now.year}"
 
@@ -2159,7 +2170,8 @@ def process_resident(resident, index, total):
     with _PRINT_LOCK:
         print(f"[{index}/{total}] {name} ({site})")
 
-    careers_url = find_careers_url(site)
+    domain = urlparse(site).netloc.lower().removeprefix("www.")
+    careers_url = KNOWN_CAREERS_URLS.get(domain) or find_careers_url(site)
     if careers_url:
         with _PRINT_LOCK:
             print(f"  -> careers: {careers_url}")
