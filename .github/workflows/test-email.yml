@@ -1,0 +1,30 @@
+name: Send test email
+
+# Sends the report email for the most recent listing commit, without
+# scraping or touching WordPress. "Run workflow" button on the Actions tab.
+on:
+  workflow_dispatch:
+
+jobs:
+  email:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install beautifulsoup4 lxml
+
+      - name: Email report for the last listing change
+        env:
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          NOTIFY_TO: ${{ secrets.NOTIFY_TO }}
+        run: |
+          last=$(git log -1 --format=%H -- index.html)
+          python notify_email.py --test --status success --old-ref "$last~1"

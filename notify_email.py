@@ -131,6 +131,8 @@ def main():
                     help="git commit holding the previously published listing")
     ap.add_argument("--new-file", default="index.html")
     ap.add_argument("--log", help="log file to quote in a failure email")
+    ap.add_argument("--test", action="store_true",
+                    help='mark the subject "[TEST]"')
     ap.add_argument("--dry-run", action="store_true",
                     help="write the email to email_preview.html; send nothing")
     args = ap.parse_args()
@@ -158,6 +160,9 @@ def main():
                 log_text = f.read()
         subject = f"Jobs page update FAILED {today}"
         body = render_failure(log_text, run_url)
+
+    if args.test:
+        subject = "[TEST] " + subject
 
     if args.dry_run:
         with open("email_preview.html", "w", encoding="utf-8") as f:
