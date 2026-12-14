@@ -1,10 +1,10 @@
 name: Daily jobs refresh
 
 on:
-  # Daily schedule is off until the draft test is approved. To turn it on,
-  # uncomment these lines (11:00 UTC = 6am Boston EST, 7am EDT):
-  # schedule:
-  #   - cron: "0 11 * * *"
+  schedule:
+    # 11:00 UTC = 6am Boston in winter (EST), 7am in summer (EDT).
+    # Scheduled runs publish to the live page.
+    - cron: "0 11 * * *"
   workflow_dispatch:      # "Run workflow" button on the Actions tab
     inputs:
       target:
