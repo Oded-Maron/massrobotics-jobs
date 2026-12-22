@@ -25,6 +25,8 @@ import re
 import sys
 
 import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 
 SITE = "https://www.massrobotics.org"
 LIVE_PAGE_ID = 11589  # https://www.massrobotics.org/massrobotics-resident-startups/
@@ -35,6 +37,19 @@ TIMEOUT = 60
 # The site's firewall blocks the default python-requests User-Agent.
 HTTP = requests.Session()
 HTTP.headers["User-Agent"] = "MassRoboticsJobsPublisher/1.0"
+
+# The site sometimes times out briefly (e.g. a 504 on 2026-12-21 failed a
+# whole run). Retry server errors and dropped connections up to 4 times,
+# waiting 0s, 20s, 40s, then 80s before each retry. POST is included:
+# re-sending the same page content is harmless (with --create-draft it
+# could leave a duplicate draft).
+HTTP.mount("https://", HTTPAdapter(max_retries=Retry(
+    total=4,
+    backoff_factor=10,
+    status_forcelist=(429, 500, 502, 503, 504),
+    allowed_methods=frozenset({"GET", "POST"}),
+    raise_on_status=False,  # hand the last response back to raise_for_status
+)))
 
 COUNT_RE = re.compile(r'class="hero-count">\s*(\d+)\s+jobs')
 
