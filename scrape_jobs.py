@@ -1632,6 +1632,101 @@ def jobs_from_board_url(careers_url):
 # HTML generation
 # ---------------------------------------------------------------------------
 
+# MassRobotics sponsors (from https://www.massrobotics.org/sponsor-directory/,
+# "Current Sponsors" only). They have too many jobs to scrape, so the page
+# links to each one's careers page instead. Hardwired: when the sponsor list
+# changes, edit this. Entries: (name, careers page URL, logo URL).
+SPONSORS = [
+    ('A3 (Association for Advancing Automation)',
+     'https://www.automate.org/career-center',
+     'https://www.massrobotics.org/wp-content/uploads/2022/07/a3-logo.png'),
+    ('Altium',
+     'https://jobs.renesas.com/altium-careers',
+     'https://www.massrobotics.org/wp-content/uploads/2022/05/Altium___Black_Logo.jpg'),
+    ('Amazon Robotics',
+     'https://www.amazon.jobs/en/teams/amazon-robotics',
+     'https://www.massrobotics.org/wp-content/uploads/2022/06/Amazon-Robotics-logo.png'),
+    ('Amazon Web Services',
+     'https://www.amazon.jobs/content/en/teams/amazon-web-services',
+     'https://www.massrobotics.org/wp-content/uploads/2025/07/Untitled-design-28.png'),
+    ('AMD',
+     'https://www.amd.com/en/corporate/careers.html',
+     'https://www.massrobotics.org/wp-content/uploads/2022/10/AMD_Logo.svg-1500x358.png'),
+    ('Analog Devices',
+     'https://www.analog.com/en/careers.html',
+     'https://www.massrobotics.org/wp-content/uploads/2022/05/AnalogDevices-e1671051325385.gif'),
+    ('Chewy',
+     'https://careers.chewy.com/us/en',
+     'https://www.massrobotics.org/wp-content/uploads/2024/07/Chewy_Logo_RGB_Blue.svg'),
+    ('Chiyoda Shoji',
+     'https://www.chiyoda-x.co.jp/recruit/',
+     'https://www.massrobotics.org/wp-content/uploads/2025/04/千代田商事様_海外向けロゴ.svg'),
+    ('CIC',
+     'https://cic.com/careers/',
+     'https://www.massrobotics.org/wp-content/uploads/2022/05/CIC_logoorange.png'),
+    ('Festo',
+     'https://jobs.festo.com/',
+     'https://www.massrobotics.org/wp-content/uploads/2022/05/festo_logo-1500x273.jpg'),
+    ('Foley Hoag',
+     'https://foleyhoag.com/careers/',
+     'https://www.massrobotics.org/wp-content/uploads/2022/05/Foley-Hoag.jpg'),
+    ('Harmonic Drive',
+     'https://www.harmonicdrive.net/careers',
+     'https://www.massrobotics.org/wp-content/uploads/2024/03/HarmonicDriveStylized_Cyan-1-2.jpg'),
+    ('IFS',
+     'https://www.ifs.com/en/about/careers',
+     'https://www.massrobotics.org/wp-content/uploads/2026/09/IFS_Logo_Positive_RGB-1500x697.png'),
+    ('Intel',
+     'https://www.intel.com/content/www/us/en/jobs/life-at-intel.html',
+     'https://www.massrobotics.org/wp-content/uploads/2026/07/analog-adi-1-1500x1159.png'),
+    ('Lattice Semiconductor',
+     'https://latticesemi.wd5.myworkdayjobs.com/latticesemiconductorscareers',
+     'https://www.massrobotics.org/wp-content/uploads/2022/06/Lattice-Logo-Color-01-1500x304.png'),
+    ('Marketing 101',
+     'https://marketing101.agency/about/',
+     'https://www.massrobotics.org/wp-content/uploads/2024/01/m101-Logo-PRINT-CMYK-1-1500x834.jpg'),
+    ('Massachusetts Clean Energy Center',
+     'https://www.masscec.com/careers',
+     'https://www.massrobotics.org/wp-content/uploads/2026/09/Mass-Clean-Energy-Center_Primary-Logo_Horizontal_RGB-Dark-Teal-1500x333.jpg'),
+    ('MathWorks',
+     'https://www.mathworks.com/company/jobs/opportunities/search',
+     'https://www.massrobotics.org/wp-content/uploads/2022/05/Mathworks-1500x298.jpg'),
+    ('maxon',
+     'https://www.maxongroup.com/en-us/career/job-vacancies',
+     'https://www.massrobotics.org/wp-content/uploads/2023/04/maxon-logo_185-PMS-1500x271.png'),
+    ('Mitsubishi Electric',
+     'https://www.mitsubishielectric.com/en/careers/',
+     'https://www.massrobotics.org/wp-content/uploads/2022/05/MitsubishiLogoC.jpg'),
+    ('Murata',
+     'https://recruit.murata.com/en-global/locations/?locale=us',
+     'https://www.massrobotics.org/wp-content/uploads/2026/12/Murata_Logo_RGB-1.png'),
+    ('Newmark',
+     'https://www.nmrk.com/careers',
+     'https://www.massrobotics.org/wp-content/uploads/2022/07/Newmark_Group_Inc_Logo-1500x236.jpg'),
+    ('Novanta',
+     'https://novanta.wd5.myworkdayjobs.com/Novanta-Careers',
+     'https://www.massrobotics.org/wp-content/uploads/2022/05/novanta_logo_rgb-1500x519.jpg'),
+    ('QNX',
+     'https://bb.wd3.myworkdayjobs.com/en-US/QNX/jobs',
+     'https://www.massrobotics.org/wp-content/uploads/2026/11/QNX-Logo-QNX-CORAL-RGB.png'),
+    ('Qualcomm',
+     'https://careers.qualcomm.com/careers',
+     'https://www.massrobotics.org/wp-content/uploads/2026/03/qualcomm-logo-rgb-blue-scaled.jpg'),
+    ('RoboBusiness',
+     'https://recruiting.paylocity.com/recruiting/jobs/All/eafe32b7-57a8-48ce-82e0-880033997e21/Design-World-LLC',
+     'https://www.massrobotics.org/wp-content/uploads/2025/01/robobusiness-black-logo-large.png'),
+    ('SOLIDWORKS (Dassault Systèmes)',
+     'https://www.3ds.com/careers',
+     'https://www.massrobotics.org/wp-content/uploads/2022/05/SolidWORKS-1.png'),
+    ('The Robot Report',
+     'https://recruiting.paylocity.com/recruiting/jobs/All/eafe32b7-57a8-48ce-82e0-880033997e21/Design-World-LLC',
+     'https://www.massrobotics.org/wp-content/uploads/2022/05/TheRobotReport-1500x190.jpg'),
+    ('Universal Robots',
+     'https://www.universal-robots.com/about-us/careers/',
+     'https://www.massrobotics.org/wp-content/uploads/2022/05/universal-robots-vector-logo.png'),
+]
+
+
 CSS = """
 * { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
@@ -1867,6 +1962,103 @@ footer {
 }
 footer a { color: #fff; }
 
+/* Headline link to the sponsors tab */
+.hero-sponsors { display: block; margin-top: 10px; font-size: 0.55em; font-weight: 400; }
+.hero-sponsors a {
+    color: #fff !important;
+    text-decoration: underline;
+    text-decoration-color: var(--red);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
+}
+.hero-sponsors a:hover { text-decoration-color: #fff; }
+
+/* Tabs as choice cards: the selected one has a red outline and filled dot.
+   Colors are set firmly so the WordPress theme's button styles don't leak in. */
+.tabs { display: flex; gap: 12px; margin-bottom: 16px; }
+.tabs .tab {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0;
+    padding: 16px 20px;
+    font-family: var(--display);
+    text-align: left;
+    text-transform: none;
+    letter-spacing: normal;
+    line-height: 1.2;
+    cursor: pointer;
+    background: #fff !important;
+    color: var(--navy) !important;
+    border: 3px solid transparent;
+    border-radius: 0;
+    box-shadow: 0 10px 30px rgba(32, 39, 49, 0.18);
+}
+.tabs .tab::before {
+    content: "";
+    flex: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 3px solid #B9BCC2;
+    box-sizing: border-box;
+}
+.tabs .tab:hover { border-color: var(--rule); }
+.tabs .tab[aria-selected="true"] { border-color: var(--red); cursor: default; }
+.tabs .tab[aria-selected="true"]::before {
+    border-color: var(--red);
+    background: radial-gradient(var(--red) 0 5px, #fff 6px);
+}
+.tab-label { display: block; font-weight: 900; font-size: 1.25rem; }
+.tab-meta { display: block; margin-top: 2px; font-size: 0.95rem; color: var(--muted); }
+.tab-meta strong { font-weight: 900; }
+.tab[aria-selected="true"] .tab-meta strong { color: var(--red); }
+
+/* Sponsors tab */
+.sponsor-intro {
+    background: #fff;
+    padding: 24px;
+    margin-bottom: 28px;
+    box-shadow: 0 10px 30px rgba(32, 39, 49, 0.12);
+    border-bottom: 4px solid var(--red);
+}
+.sponsor-intro h2 { font-family: var(--display); font-size: 1.5rem; margin-bottom: 6px; }
+.sponsor-intro p { color: var(--muted); }
+.sponsor-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.sponsor {
+    background: #fff;
+    padding: 20px;
+    text-decoration: none;
+    color: var(--navy);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 1px 2px rgba(32, 39, 49, 0.06);
+    border-bottom: 3px solid transparent;
+}
+.sponsor:hover { border-bottom-color: var(--red); box-shadow: 0 6px 18px rgba(32, 39, 49, 0.12); }
+.sponsor-logo { height: 64px; display: flex; align-items: center; }
+.sponsor-logo img { max-height: 56px; max-width: 100%; object-fit: contain; }
+.sponsor-name { font-family: var(--display); font-weight: 700; font-size: 1.1rem; }
+.sponsor-go {
+    margin-top: auto;
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--red);
+}
+@media (max-width: 760px) { .sponsor-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) {
+    .tabs { gap: 8px; }
+    .tabs .tab { padding: 10px 12px; gap: 10px; }
+    .tab-label { font-size: 1rem; }
+    .tab-meta { font-size: 0.8rem; }
+    .sponsor { padding: 14px; }
+}
+
 @media (max-width: 560px) {
     .topbar { padding: 12px 16px; }
     .topbar img { height: 22px; }
@@ -2017,6 +2209,37 @@ document.addEventListener("click", function (e) {
 });
 </script>"""
 
+# Tabs: switch between the resident listings and the sponsor links.
+# #sponsors in the address (or the headline link) opens the sponsors tab.
+TAB_SCRIPT = """<script>
+(function () {
+  var tabs = document.querySelectorAll(".tab");
+  function show(id) {
+    tabs.forEach(function (t) {
+      var on = t.getAttribute("aria-controls") === id;
+      t.setAttribute("aria-selected", on);
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener("click", function () {
+      var id = t.getAttribute("aria-controls");
+      show(id);
+      history.replaceState(null, "", "#" + id);
+    });
+  });
+  function fromHash() {
+    if (location.hash === "#sponsors" || location.hash === "#residents") {
+      show(location.hash.slice(1));
+      document.querySelector(".tabs").scrollIntoView({behavior: "smooth"});
+    }
+  }
+  window.addEventListener("hashchange", fromHash);
+  if (location.hash === "#sponsors") show("sponsors");
+})();
+</script>"""
+
+
 
 def generate_html(results, output_paths=OUTPUT_FILES):
     """
@@ -2053,7 +2276,8 @@ def generate_html(results, output_paths=OUTPUT_FILES):
         '  <div class="hero-inner">',
         '    <p class="eyebrow">Resident Startup Jobs</p>',
         f'    <h1><span class="hero-count">{total_jobs} jobs</span>'
-        '<span class="hero-sub">at MassRobotics resident startups</span></h1>',
+        '<span class="hero-sub">at MassRobotics resident startups</span>'
+        '<span class="hero-sponsors"><a href="#sponsors">and thousands of jobs at our sponsors</a></span></h1>',
         f'    <p class="hero-stats"><strong>{total_jobs}</strong> jobs &middot; '
         f"<strong>{len(with_jobs)}</strong> companies &middot; updated {updated}</p>",
         '    <p class="hero-intro">MassRobotics resident startups are dynamic companies '
@@ -2066,6 +2290,15 @@ def generate_html(results, output_paths=OUTPUT_FILES):
         "  </div>",
         "</section>",
         "<main>",
+        '<div class="tabs" role="tablist">',
+        '  <button class="tab" role="tab" id="tab-residents" aria-controls="residents" aria-selected="true">'
+        '<span><span class="tab-label">Resident startups</span>'
+        f'<span class="tab-meta"><strong>{total_jobs}</strong> jobs listed here</span></span></button>',
+        '  <button class="tab" role="tab" id="tab-sponsors" aria-controls="sponsors" aria-selected="false">'
+        '<span><span class="tab-label">Sponsors</span>'
+        f'<span class="tab-meta"><strong>{len(SPONSORS)}</strong> companies, thousands of jobs</span></span></button>',
+        "</div>",
+        '<div class="panel" id="residents" role="tabpanel" aria-labelledby="tab-residents">',
         '<div class="search-card">',
         '  <form class="search" role="search">',
         '    <input type="search" id="job-search" placeholder="Search job titles or locations, e.g. engineer, Boston, remote" aria-label="Search job titles or locations" autocomplete="off">',
@@ -2122,6 +2355,23 @@ def generate_html(results, output_paths=OUTPUT_FILES):
         lines.append("</div>")
 
     lines += [
+        "</div>",
+        '<div class="panel" id="sponsors" role="tabpanel" aria-labelledby="tab-sponsors" hidden>',
+        '<div class="sponsor-intro"><h2>Jobs at MassRobotics sponsors</h2>',
+        "<p>Our sponsors hire across many teams and locations. Each link opens "
+        "the company's own careers page.</p></div>",
+        '<div class="sponsor-grid">',
+    ]
+    for name, url, logo in sorted(SPONSORS, key=lambda x: x[0].lower()):
+        lines.append(
+            f'<a class="sponsor" href="{_esc(url)}" target="_blank" rel="noopener">'
+            f'<span class="sponsor-logo"><img src="{_esc(logo)}" alt="{_esc(name)}" loading="lazy"></span>'
+            f'<span class="sponsor-name">{_esc(name)}</span>'
+            '<span class="sponsor-go">View jobs &rarr;</span></a>'
+        )
+    lines += [
+        "</div>",
+        "</div>",
         "</main>",
         "<footer>",
         '  <a href="https://www.massrobotics.org/">MassRobotics</a> &middot; '
@@ -2129,6 +2379,7 @@ def generate_html(results, output_paths=OUTPUT_FILES):
         "</footer>",
         SORT_SCRIPT,
         SEARCH_SCRIPT,
+        TAB_SCRIPT,
         "</body>",
         "</html>",
     ]
