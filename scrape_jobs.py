@@ -1713,14 +1713,8 @@ body {
     letter-spacing: -0.02em;
     color: var(--red);
 }
-/* Blue band behind the subtitle so it reads on any theme's heading color */
-.hero-sub {
-    background: #1F5FBF;
-    color: #fff !important;
-    padding: 0.05em 0.3em;
-    -webkit-box-decoration-break: clone;
-    box-decoration-break: clone;
-}
+/* Force white: the WordPress theme's heading color made this unreadable */
+.hero-sub { color: #fff !important; }
 .hero-stats {
     font-family: var(--display);
     font-size: 1.1rem;
