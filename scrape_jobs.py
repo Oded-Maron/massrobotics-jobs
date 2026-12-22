@@ -1713,6 +1713,14 @@ body {
     letter-spacing: -0.02em;
     color: var(--red);
 }
+/* Blue band behind the subtitle so it reads on any theme's heading color */
+.hero-sub {
+    background: #1F5FBF;
+    color: #fff !important;
+    padding: 0.05em 0.3em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
 .hero-stats {
     font-family: var(--display);
     font-size: 1.1rem;
@@ -2051,7 +2059,7 @@ def generate_html(results, output_paths=OUTPUT_FILES):
         '  <div class="hero-inner">',
         '    <p class="eyebrow">Resident Startup Jobs</p>',
         f'    <h1><span class="hero-count">{total_jobs} jobs</span>'
-        "at MassRobotics resident startups</h1>",
+        '<span class="hero-sub">at MassRobotics resident startups</span></h1>',
         f'    <p class="hero-stats"><strong>{total_jobs}</strong> jobs &middot; '
         f"<strong>{len(with_jobs)}</strong> companies &middot; updated {updated}</p>",
         '    <p class="hero-intro">MassRobotics resident startups are dynamic companies '
