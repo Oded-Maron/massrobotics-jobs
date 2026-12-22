@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MassRobotics Resident Jobs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+    --red: #D90B1C;
+    --navy: #202731;
+    --paper: #F0F0EB;
+    --muted: #6B7079;
+    --rule: #E4E4DE;
+    --display: "Lato", "Avenir", "Avenir Next", -apple-system, BlinkMacSystemFont,
+               "Segoe UI", Roboto, sans-serif;
+}
+body {
+    font-family: "Avenir", "Avenir Next", -apple-system, BlinkMacSystemFont,
+                 "Segoe UI", Roboto, sans-serif;
+    background: var(--paper);
+    color: var(--navy);
+    line-height: 1.6;
+}
+[hidden] { display: none !important; }
+
+/* Top bar: logo, plus a square brand button like massrobotics.org's nav */
+.topbar {
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 32px;
+}
+.topbar > a:first-child { min-width: 0; }
+.topbar img { height: 36px; max-width: 100%; object-fit: contain; display: block; }
+.brand-btn {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #fff;
+    background: var(--red);
+    padding: 10px 16px;
+    white-space: nowrap;
+}
+.brand-btn:hover { background: #B30916; }
+
+/* Hero: the MassRobotics lobby under a navy wash, with a giant job count */
+.hero {
+    background:
+        linear-gradient(rgba(32, 39, 49, 0.9), rgba(32, 39, 49, 0.78)),
+        url("https://www.massrobotics.org/wp-content/uploads/2025/03/MassRobotics-space-picture-1500x1000.jpg")
+        center / cover;
+    color: #fff;
+    padding: 64px 16px 120px;
+    border-top: 6px solid var(--red);
+}
+.hero-inner { max-width: 960px; margin: 0 auto; }
+.eyebrow {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.75);
+    margin-bottom: 12px;
+}
+.hero h1 {
+    font-family: var(--display);
+    font-weight: 300;
+    font-size: clamp(2rem, 5.5vw, 3.6rem);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+}
+.hero-count {
+    display: block;
+    font-weight: 900;
+    font-size: clamp(3.6rem, 13vw, 8rem);
+    line-height: 0.95;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    color: var(--red);
+}
+/* Force white: the WordPress theme's heading color made this unreadable */
+.hero-sub { color: #fff !important; }
+.hero-stats {
+    font-family: var(--display);
+    font-size: 1.1rem;
+    margin-top: 20px;
+    color: rgba(255, 255, 255, 0.9);
+}
+.hero-stats strong { font-weight: 900; }
+.hero-intro {
+    max-width: 640px;
+    margin-top: 16px;
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.82);
+}
+
+main { max-width: 960px; margin: -72px auto 48px; padding: 0 16px; position: relative; }
+
+/* Search card overlapping the hero */
+.search-card {
+    background: #fff;
+    padding: 24px;
+    margin-bottom: 28px;
+    box-shadow: 0 10px 30px rgba(32, 39, 49, 0.12);
+    border-bottom: 4px solid var(--red);
+}
+.search { display: flex; gap: 8px; }
+.search input {
+    flex: 1;
+    min-width: 0;
+    font: inherit;
+    font-size: 1.05rem;
+    padding: 12px 14px 12px 42px;
+    border: 1px solid #C9C9C2;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%236B7079' stroke-width='2' stroke-linecap='round' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") 14px center no-repeat;
+}
+.search input:focus { outline: 2px solid var(--red); outline-offset: -1px; border-color: var(--red); }
+.search button {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0 22px;
+    border: 2px solid var(--red);
+    cursor: pointer;
+}
+.search button[type="submit"] { background: var(--red); color: #fff; }
+.search button[type="submit"]:hover { background: #B30916; border-color: #B30916; }
+.search .search-clear { background: #fff; color: var(--red); }
+.summary-count {
+    display: block;
+    font-family: var(--display);
+    font-size: 1.05rem;
+    margin-top: 16px;
+}
+.summary-count strong { color: var(--red); font-weight: 900; }
+.disclaimer { font-size: 0.8rem; color: var(--muted); margin-top: 6px; }
+
+/* Company cards */
+.company {
+    background: #fff;
+    margin-bottom: 20px;
+    padding: 24px 28px 12px;
+    box-shadow: 0 1px 2px rgba(32, 39, 49, 0.06);
+}
+.company-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+.company-logo-link { display: inline-flex; }
+.company-logo { height: 56px; max-width: 240px; object-fit: contain; }
+.company-name {
+    font-family: var(--display);
+    font-size: 2rem;
+    line-height: 1.15;
+    font-weight: 700;
+    margin-left: auto;
+    text-align: right;
+}
+.company-name a { color: var(--red); text-decoration: none; }
+.company-name a:hover { text-decoration: underline; }
+.job-count {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    background: var(--paper);
+    padding: 4px 10px;
+}
+.company-desc { font-size: 0.9rem; color: var(--muted); margin-bottom: 16px; max-width: 760px; }
+
+/* Job rows: roomy, ruled, with an arrow that appears on hover */
+ul.jobs { list-style: none; }
+ul.jobs li {
+    display: grid;
+    grid-template-columns: 1fr 7em 8.5em;
+    gap: 16px;
+    align-items: baseline;
+    padding: 12px 8px;
+    margin: 0 -8px;
+    border-top: 1px solid var(--rule);
+}
+ul.jobs li:not(.jobs-head):hover { background: #FAFAF7; }
+.job-title { font-size: 1.05rem; font-weight: 600; }
+ul.jobs li a { color: var(--red); text-decoration: none; }
+ul.jobs li a::after { content: " →"; opacity: 0; transition: opacity 0.15s; }
+ul.jobs li a:hover::after, ul.jobs li a:focus-visible::after { opacity: 1; }
+ul.jobs li a:hover { text-decoration: underline; }
+ul.jobs li .no-link { color: var(--navy); }
+ul.jobs li .job-date, ul.jobs li .job-location {
+    text-align: right;
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+ul.jobs li.jobs-head {
+    border-top: none;
+    padding-bottom: 4px;
+    font-family: var(--display);
+    font-size: 0.7rem;
+    font-weight: 900;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    text-align: right;
+}
+.sort-btn {
+    all: unset;
+    cursor: pointer;
+    text-align: right;
+}
+.sort-btn:hover, .sort-btn[data-dir] { color: var(--red); }
+.sort-btn:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.sort-btn[data-dir="asc"]::after { content: " ▲"; }
+.sort-btn[data-dir="desc"]::after { content: " ▼"; }
+
+footer {
+    background: var(--navy);
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.85rem;
+    text-align: center;
+    padding: 28px 16px;
+    border-top: 6px solid var(--red);
+}
+footer a { color: #fff; }
+
+/* Headline link to the sponsors tab */
+.hero-sponsors { display: block; margin-top: 10px; font-size: 0.55em; font-weight: 400; }
+.hero-sponsors a {
+    color: #fff !important;
+    text-decoration: underline;
+    text-decoration-color: var(--red);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
+}
+.hero-sponsors a:hover { text-decoration-color: #fff; }
+
+/* Tabs as choice cards: the selected one has a red outline and filled dot.
+   Colors are set firmly so the WordPress theme's button styles don't leak in. */
+.tabs { display: flex; gap: 12px; margin-bottom: 16px; }
+.tabs .tab {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0;
+    padding: 16px 20px;
+    font-family: var(--display);
+    text-align: left;
+    text-transform: none;
+    letter-spacing: normal;
+    line-height: 1.2;
+    cursor: pointer;
+    background: #fff !important;
+    color: var(--navy) !important;
+    border: 3px solid transparent;
+    border-radius: 0;
+    box-shadow: 0 10px 30px rgba(32, 39, 49, 0.18);
+}
+.tabs .tab::before {
+    content: "";
+    flex: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 3px solid #B9BCC2;
+    box-sizing: border-box;
+}
+.tabs .tab:hover { border-color: var(--rule); }
+.tabs .tab[aria-selected="true"] { border-color: var(--red); cursor: default; }
+.tabs .tab[aria-selected="true"]::before {
+    border-color: var(--red);
+    background: radial-gradient(var(--red) 0 5px, #fff 6px);
+}
+.tab-label { display: block; font-weight: 900; font-size: 1.25rem; }
+.tab-meta { display: block; margin-top: 2px; font-size: 0.95rem; color: var(--muted); }
+.tab-meta strong { font-weight: 900; }
+.tab[aria-selected="true"] .tab-meta strong { color: var(--red); }
+
+/* Sponsors tab */
+.sponsor-intro {
+    background: #fff;
+    padding: 24px;
+    margin-bottom: 28px;
+    box-shadow: 0 10px 30px rgba(32, 39, 49, 0.12);
+    border-bottom: 4px solid var(--red);
+}
+.sponsor-intro h2 { font-family: var(--display); font-size: 1.5rem; margin-bottom: 6px; }
+.sponsor-intro p { color: var(--muted); }
+.sponsor-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.sponsor {
+    background: #fff;
+    padding: 20px;
+    text-decoration: none;
+    color: var(--navy);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 1px 2px rgba(32, 39, 49, 0.06);
+    border-bottom: 3px solid transparent;
+}
+.sponsor:hover { border-bottom-color: var(--red); box-shadow: 0 6px 18px rgba(32, 39, 49, 0.12); }
+.sponsor-logo { height: 64px; display: flex; align-items: center; }
+.sponsor-logo img { max-height: 56px; max-width: 100%; object-fit: contain; }
+.sponsor-name { font-family: var(--display); font-weight: 700; font-size: 1.1rem; }
+.sponsor-go {
+    margin-top: auto;
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--red);
+}
+@media (max-width: 760px) { .sponsor-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) {
+    .tabs { gap: 8px; }
+    .tabs .tab { padding: 10px 12px; gap: 10px; }
+    .tab-label { font-size: 1rem; }
+    .tab-meta { font-size: 0.8rem; }
+    .sponsor { padding: 14px; }
+}
+
+@media (max-width: 560px) {
+    .topbar { padding: 12px 16px; }
+    .topbar img { height: 22px; }
+    .brand-btn { font-size: 0.7rem; padding: 8px 10px; }
+    .hero { padding: 40px 16px 104px; }
+    .search { flex-wrap: wrap; }
+    .search input { flex-basis: 100%; }
+    .search button { flex: 1; padding: 10px; }
+    .search-card { padding: 16px; }
+    .company { padding: 16px 16px 8px; }
+    .company-header { flex-wrap: wrap; }
+    .company-name { font-size: 1.4rem; flex-basis: 100%; margin-left: 0; text-align: left; }
+    .company-logo { height: 40px; max-width: 160px; }
+    ul.jobs li { grid-template-columns: 1fr 8.5em; gap: 0 12px; }
+    ul.jobs li .job-title { grid-column: 1 / -1; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a href="https://www.massrobotics.org/"><img src="https://www.massrobotics.org/wp-content/uploads/2022/07/massrobotics-logo.jpg" alt="MassRobotics"></a>
+  <a class="brand-btn" href="https://www.massrobotics.org/">massrobotics.org</a>
+</header>
+<section class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">Resident Startup Jobs</p>
+    <h1><span class="hero-count">349 jobs</span><span class="hero-sub">at MassRobotics resident startups</span><span class="hero-sponsors"><a href="#sponsors">and thousands of jobs at our sponsors</a></span></h1>
+    <p class="hero-stats"><strong>349</strong> jobs &middot; <strong>28</strong> companies &middot; updated Dec 22, 2026</p>
+    <p class="hero-intro">MassRobotics resident startups are dynamic companies dedicated to advancing robotics and supporting technologies. They aim to transform how we live, work, and play through innovative solutions. Joining MassRobotics means becoming part of a global community of experts and like-minded entrepreneurs. These startups cover a range of stages, from concept to manufacturing, and focus on robotics, Physical AI, and connected devices. See below for opportunities across the globe.</p>
+  </div>
+</section>
+<main>
+<div class="tabs" role="tablist">
+  <button class="tab" role="tab" id="tab-residents" aria-controls="residents" aria-selected="true"><span><span class="tab-label">Resident startups</span><span class="tab-meta"><strong>349</strong> jobs listed here</span></span></button>
+  <button class="tab" role="tab" id="tab-sponsors" aria-controls="sponsors" aria-selected="false"><span><span class="tab-label">Sponsors</span><span class="tab-meta"><strong>29</strong> companies, thousands of jobs</span></span></button>
+</div>
+<div class="panel" id="residents" role="tabpanel" aria-labelledby="tab-residents">
+<div class="search-card">
+  <form class="search" role="search">
+    <input type="search" id="job-search" placeholder="Search job titles or locations, e.g. engineer, Boston, remote" aria-label="Search job titles or locations" autocomplete="off">
+    <button type="submit">Search</button>
+    <button type="button" class="search-clear" hidden>Clear</button>
+  </form>
+  <span class="summary-count" aria-live="polite"><strong>349</strong> open roles found</span>
+  <p class="disclaimer">We never charge for listing jobs. MassRobotics is not a job board or recruiter. These listings are all scraped from public data; we offer no guarantee on the accuracy of the data.</p>
+</div>
+<div class="company">
+  <div class="company-header">
+    <a class="company-logo-link" href="https://www.ableinnovations.com/careers" target="_blank"><img class="company-logo" src="https://www.massrobotics.org/wp-content/uploads/2025/06/AI-full-logo_transparent_PNG-Tedra-Stewart-1500x458.png" alt="Able Innovations" loading="lazy"></a>
+    <span class="company-name"><a href="https://www.ableinnovations.com/careers" target="_blank">Able Innovations career page</a></span>
+    <span class="job-count">1 role</span>
+  </div>
+  <p class="company-desc">Able Innovations’ ALTA Platform® is a smart robotic device, designed to advance the standard of care for patient transfers in healthcare. This automated system is the first of its kind that enables lateral patient transfers to be conducted effortlessly, safely and in a more dignified manner by just one frontline staff.</p>
+  <ul class="jobs">
+    <li class="jobs-head"><span class="job-title"></span><button class="sort-btn" data-key="posted">Posted</button><button class="sort-btn" data-key="location">Location</button></li>
+    <li data-posted=""><span class="job-title no-link">Lead Hardware Engineer</span><span class="job-date"></span><span class="job-location" title=""></span></li>
+  </ul>
+</div>
+<div class="company">
+  <div class="company-header">
+    <a class="company-logo-link" href="https://apply.workable.com/activ-2/?lng=en" target="_blank"><img class="company-logo" src="https://www.massrobotics.org/wp-content/uploads/2022/11/Untitled-design-2022-11-23T141218.761.png" alt="Activ Surgical" loading="lazy"></a>
+    <span class="company-name"><a href="https://apply.workable.com/activ-2/?lng=en" target="_blank">Activ Surgical career page</a></span>
+    <span class="job-count">2 roles</span>
+  </div>
+  <p class="company-desc">Activ Surgical is a digital surgery innovator, with patent issued and FDA clearance for ActivSight Intraoperative Imaging Module for enhanced surgical visualization. They are building hardware-agnostic surgical software that allows minimally invasive surgical systems to autonomously collaborate with surgeons.</p>
+  <ul class="jobs">
+    <li class="jobs-head"><span class="job-title"></span><button class="sort-btn" data-key="posted">Posted</button><button class="sort-btn" data-key="location">Location</button></li>
+    <li data-posted="2026-12-19"><a class="job-title" href="https://apply.workable.com/activ-2/j/0430FB2BF0/" target="_blank">Senior/Staff System Engineer</a><span class="job-date">Dec 19, 2026</span><span class="job-location" title="Boston, Massachusetts (hybrid)">Hybrid</span></li>
+    <li data-posted="2026-12-14"><a class="job-title" href="https://apply.workable.com/activ-2/j/275CEA2D85/" target="_blank">Senior Sustaining Engineer</a><span class="job-date">Dec 14, 2026</span><span class="job-location" title="Boston, Massachusetts (hybrid)">Hybrid</span></li>
+  </ul>
+</div>
+<div class="company">
+  <div class="company-header">
+    <a class="company-logo-link" href="https://acumino.ai/jobs/" target="_blank"><img class="company-logo" src="https://www.massrobotics.org/wp-content/uploads/2025/12/ACUMINO-OFFCIAL-BRAND-1500x188.png" alt="ACUMINO" loading="lazy"></a>
+    <span class="company-name"><a href="https://acumino.ai/jobs/" target="_blank">ACUMINO career page</a></span>
+    <span class="job-count">6 roles</span>
+  </div>
+  <p class="company-desc">Acumino’s purpose is to revolutionize industrial automation by providing next-generation, AI-powered robot workers that handle dexterous, repetitive, and dangerous tasks, enhancing productivity and safety. Our mission is to lead the final industrial revolution with ultraflexible robotics solutions that deliver reliability and return on investment.</p>
+  <ul class="jobs">
+    <li class="jobs-head"><span class="job-title"></span><button class="sort-btn" data-key="posted">Posted</button><button class="sort-btn" data-key="location">Location</button></li>
+    <li data-posted=""><span class="job-title no-link">Robot Learning Engineer</span><span class="job-date"></span><span class="job-location" title="Athens, Greece; Auckland, New Zealand">Multiple</span></li>
+    <li data-posted=""><span class="job-title no-link">Robot Manipulation Engineer</span><span class="job-date"></span><span class="job-location" title="Athens, Greece; Auckland, New Zealand">Multiple</span></li>
+    <li data-posted=""><span class="job-title no-link">Mechatronics Engineer — Grippers, Tools &amp; Data Interfaces</span><span class="job-date"></span><span class="job-location" title="Athens, Greece; Auckland, New Zealand">Multiple</span></li>
+    <li data-posted=""><span class="job-title no-link">Software Engineer</span><span class="job-date"></span><span class="job-location" title="Athens, Greece; Auckland, New Zealand">Multiple</span></li>
+    <li data-posted=""><span class="job-title no-link">UI/UX Designer</span><span class="job-date"></span><span class="job-location" title="Athens, Greece; Auckland, New Zealand">Multiple</span></li>
+    <li data-posted=""><span class="job-title no-link">Forward Deployed Engineer</span><span class="job-date"></span><span class="job-location" title="Thessaloniki, Greece; Kavala, Greece; Boston, USA; San Francisco, USA">Multiple</span></li>
+  </ul>
+</div>
+<div class="company">
+  <div class="company-header">
+    <a class="company-logo-link" href="https://jobs.lever.co/algorized/" target="_blank"><img class="company-logo" src="https://www.massrobotics.org/wp-content/uploads/2025/04/ALGORIZED_Logo_Original-5-Megan-Liu.png" alt="Algorized" loading="lazy"></a>
+    <span class="company-name"><a href="https://jobs.lever.co/algorized/" target="_blank">Algorized career page</a></span>
+    <span class="job-count">4 roles</span>
+  </div>
+  <p class="company-desc">Algorized leverages proprietary ML algorithms to enable real-time people-sensing, positioning and vital sign detection using UWB radar and wireless sensors. Its AI multimodal platform powers innovative applications across industries, from robotics to automotive.</p>
+  <ul class="jobs">
+    <li class="jobs-head"><span class="job-title"></span><button class="sort-btn" data-key="posted">Posted</button><button class="sort-btn" data-key="location">Location</button></li>
+    <li data-posted="2026-11-27"><a class="job-title" href="https://jobs.lever.co/algorized/3129013e-3100-410c-a499-54b111024a4b" target="_blank">Data Scientist, Wireless People Sensing</a><span class="job-date">Nov 27, 2026</span><span class="job-location" title="Campbell, CA (onsite)">Campbell</span></li>
+    <li data-posted="2026-11-27"><a class="job-title" href="https://jobs.lever.co/algorized/88056ebb-5a72-4386-82e5-8c9184fa084c" target="_blank">Data Scientist, Wireless People Sensing</a><span class="job-date">Nov 27, 2026</span><span class="job-location" title="Étoy, Vaud (onsite)">Étoy</span></li>
+    <li data-posted="2026-11-27"><a class="job-title" href="https://jobs.lever.co/algorized/8bd75e3a-63ac-45ba-a95c-584527de79cb" target="_blank">Senior Software Engineer, Sensing Platform</a><span class="job-date">Nov 27, 2026</span><span class="job-location" title="Campbell, CA (onsite)">Campbell</span></li>
+    <li data-posted="2026-11-27"><a class="job-title" href="https://jobs.lever.co/algorized/9a0cf0c6-a0c5-4588-a121-e4ebee995bd4" target="_blank">System Validation Engineer, Sensing Platform</a><span class="job-date">Nov 27, 2026</span><span class="job-location" title="Campbell, CA (onsite)">Campbell</span></li>
+  </ul>
+</div>
+<div class="company">
+  <div class="company-header">
+    <span class="company-name"><a href="https://ats.rippling.com/braid-massrobotics/jobs" target="_blank">Braid Robotics career page</a></span>
+    <span class="job-count">5 roles</span>
+  </div>
+  <ul class="jobs">
+    <li class="jobs-head"><span class="job-title"></span><button class="sort-btn" data-key="posted">Posted</button><button class="sort-btn" data-key="location">Location</button></li>
+    <li data-posted=""><a class="job-title" href="https://ats.rippling.com/braid-massrobotics/jobs/e4a96a8b-48d1-47dd-beb3-e486643a0bbb" target="_blank">Executive and Operations Associate</a><span class="job-date"></span><span class="job-location" title="Boston, MA">Boston</span></li>
+    <li data-posted=""><a class="job-title" href="https://ats.rippling.com/braid-massrobotics/jobs/4d53e30c-333c-4930-b11f-785a503ca64d" target="_blank">Mechanical Engineer</a><span class="job-date"></span><span class="job-location" title="Boston, MA">Boston</span></li>
+    <li data-posted=""><a class="job-title" href="https://ats.rippling.com/braid-massrobotics/jobs/a065e3bf-1df5-4ba9-8c4c-69b1d497bcf9" target="_blank">Robotics Engineer</a><span class="job-date"></span><span class="job-location" title="Boston, MA">Boston</span></li>
+    <li data-posted=""><a class="job-title" href="https://ats.rippling.com/braid-massrobotics/jobs/6e1982db-67bf-476f-9f5b-e20daf64fb43" target="_blank">Robot Learning Engineer</a><span class="job-date"></span><span class="job-location" title="Boston, MA">Boston</span></li>
+    <li data-posted=""><a class="job-title" href="https://ats.rippling.com/braid-massrobotics/jobs/0a61b362-3d8a-4d24-a43b-7a2b9fb79bef" target="_blank">Software Engineer</a><span class="job-date"></span><span class="job-location" title="Boston, MA">Boston</span></li>
+  </ul>
+</div>
+<div class="company">
+  <div class="company-header">
+    <a class="company-logo-link" href="https://brecourtsolutions.com/about/" target="_blank"><img class="company-logo" src="https://www.massrobotics.org/wp-content/uploads/2025/06/newsletter-images-for-opportunites-events-res-in-news-24-1-e1797440197653.png" alt="Brecourt Solutions" loading="lazy"></a>
+    <span class="company-name"><a href="https://brecourtsolutions.com/about/" target="_blank">Brecourt Solutions career page</a></span>
+    <span class="job-count">3 roles</span>
+  </div>
+  <p class="company-desc">Brecourt Solutions Inc. is pioneering non-violent solutions to high threats using fully autonomous drones for indoor and outdoor applications.</p>
+  <ul class="jobs">
+    <li class="jobs-head"><span class="job-title"></span><button class="sort-btn" data-key="posted">Posted</button><button class="sort-btn" data-key="location">Location</button></li>
+    <li data-posted=""><span class="job-title no-link">Director Data and Platform Engineering</span><span class="job-date"></span><span class="job-location" title=""></span></li>
+    <li data-posted=""><span class="job-title no-link">Director of UAS Development &amp; Engineering</span><span class="job-date"></span><span class="job-location" title=""></span></li>
+    <li data-posted=""><span class="job-title no-link">Director of Training • U.S. Navy Veteran</span><span class="job-date"></span><span class="job-location" title=""></span></li>
+  </ul>
+</div>
+<div class="company">
+  <div class="company-header">
+    <a class="company-logo-link" href="https://ats.rippling.com/cleo-robotics/jobs" target="_blank"><img class="company-logo" src="https://www.massrobotics.org/wp-content/uploads/2023/07/Copy-of-Cleo-Robotics_Green-Logo-1-1500x618.png" alt="Cleo" loading="lazy"></a>
+    <span class="company-name"><a href="https://ats.rippling.com/cleo-robotics/jobs" target="_blank">Cleo career page</a></span>
+    <span class="job-count">3 roles</span>
+  </div>
+  <p class="company-desc">Cleo Robotics is building the world’s first indoor friendly drone for applications such as law enforcement, surveying, security, and warehousing. Current drones are not suitable for indoor operation because they’re large and dangerous. Cleo solved these problems with their proprietary technology that allowed them to create a new type of drone that is much safer, more compact, and more power efficient.</p>
+  <ul class="jobs">
+    <li class="jobs-head"><span class="job-title"></span><button class="sort-btn" data-key="posted">Posted</button><button class="sort-btn" data-key="location">Location</button></li>
+    <li data-posted=""><a class="job-title" href="https://ats.rippling.com/cleo-robotics/jobs/951f41f3-9b0e-4299-935b-057bc8947dd1" target="_blank">Robotics Autonomy Engineer</a><span class="job-date"></span><span class="job-location" title="Boston, MA">Boston</span></li>
+    <li data-posted=""><a class="job-title" href="https://ats.rippling.com/cleo-robotics/jobs/dc8aa72f-be42-492e-a51a-702a7ac70da0" target="_blank">Robotics Hardware Technician</a><span class="job-date"></span><span class="job-location" title="Boston, MA">Boston</span></li>
+    <li data-posted=""><a class="job-title" href="https://ats.rippling.com/cleo-robotics/jobs/941a1dd5-ceca-490e-be5d-f7296521f251" target="_blank">Robotics Head of Production</a><span class="job-date"></span><span class="job-location" title="Boston, MA">Boston</span></li>
+  </ul>
+</div>
+<div class="company">
+  <div class="company-header">
+    <a class="company-logo-link" href="https://www.codemetal.ai/company#open-roles" target="_blank"><img class="company-logo" src="https://www.massrobotics.org/wp-content/uploads/2024/03/CODE-METAL-LOGO-2026-1500x205.png" alt="Code Metal" loading="lazy"></a>
+    <span class="company-name"><a href="https://www.codemetal.ai/company#open-roles" target="_blank">Code Metal career page</a></span>
+    <span class="job-count">46 roles</span>
+  </div>
+  <p class="company-desc">Code Metal revolutionizes software development by autonomously translating high-level research code into production-ready software. Our AI-powered platform accelerates the transition from algorithmic breakthroughs to real-time software that runs at the edge.</p>
+  <ul class="jobs">
+    <li class="jobs-head"><span class="job-title"></span><button class="sort-btn" data-key="posted">Posted</button><button class="sort-btn" data-key="location">Location</button></li>
+    <li data-posted="2026-09-11"><a class="job-title" href="https://jobs.ashbyhq.com/code-metal/b7787423-1800-4f2c-bc01-6966aa08cede" target="_blank">Staff Python Engineer (Modeling &amp; Simulation)</a><span class="job-date">Sep 11, 2026</span><span class="job-location" title="San Francisco Hub; Remote; Boston Hub (hybrid)">Multiple</span></li>
+    <li data-posted="2026-09-11"><a class="job-title" href="https://jobs.ashbyhq.com/code-metal/ae03efea-f053-4067-8a2c-52306a802995" target="_blank">Principal Python Engineer (Modeling &amp; Simulation)</a><span class="job-date">Sep 11, 2026</span><span class="job-location" title="San Francisco Hub; Remote; Boston Hub (hybrid)">Multiple</span></li>
+    <li data-posted="2026-05-22"><a class="job-title" href="https://jobs.ashbyhq.com/code-metal/01251b47-a300-4323-8e6a-05e2487228bb" target="_blank">Senior Platform DevOps Engineer </a><span class="job-date">May 22, 2026</span><span class="job-location" title="Washington DC Office; Virginia (hybrid)">Multiple</span></li>
+    <li data-posted="2026-08-24"><a class="job-title" href="https://jobs.ashbyhq.com/code-metal/f49423d9-0d76-4fa7-a083-9fa166018e3c" target="_blank">EVP of Enterprise Sales</a><span class="job-date">Aug 24, 2026</span><span class="job-location" title="Remote; San Francisco Hub; Boston Hub">Remote</span></li>
+    <li data-posted="2026-08-24"><a class="job-title" href="https://jobs.ashbyhq.com/code-metal/0ec68c93-f625-4d6f-b489-c483550c0158" target="_blank">Senior Forward Deployed Engineer</a><span class="job-date">Aug 24, 2026</span><span class="job-location" title="Boston Hub; Remote; San Francisco Hub (hybrid)">Multiple</span></li>
+    <li data-posted="2026-09-09"><a class="job-title" href="https://jobs.ashbyhq.com/code-metal/250c5b9b-1be8-457b-97b0-f0ef3d6df469" target="_blank">Vice President of Finance</a><span class="job-date">Sep 9, 2026</span><span class="job-location" title="San Francisco Hub (hybrid)">Hybrid</span></li>
+    <li data-posted="2026-05-22"><a class="job-title" href="https://jobs.ashbyhq.com/code-metal/fe3316c3-c5e2-44b3-af49-b920523a1709" target="_blank">Staff Software Engineer (AI Tooling)</a><span class="job-date">May 22, 2026</span><span class="job-location" title="Boston Hub; Remote; San Francisco Hub (hybrid)">Multiple</span></li>
+    <li data-posted="2026-05-22"><a class="job-title" href="https://jobs.ashbyhq.com/code-metal/550aed7b-86d2-48c3-af27-e61671e2d493" target="_blank">Research Engineer - Formal Methods</a><span class="job-date">May 22, 2026</span><span class="job-location" title="Boston Hub; Remote; San Francisco Hub (hybrid)">Multiple</span></li>
+    <li data-posted="2026-08-24"><a class="job-title" href="https://jobs.ashbyhq.com/code-metal/63ba3ce6-7169-46dc-a0b0-d099131abc7c" target="_blank">Senior Solutions Architect</a><span class="job-date">Aug 24, 2026</span><span class="job-location" title="San Francisco Hub; Remote; Boston Hub (hybrid)">Multiple</span></li>
+    <li data-posted="2026-10-22"><a class="job-title" href="https://jobs.ashbyhq.com/code-metal/92280c18-5263-4c64-8ade-701a983a66b2" target="_blank">Engagement Manager, Defense</a><span class="job-date">Oct 22, 2026</span><span class="job-location" title="Remote">Remote</span></li>
+    <li data-posted="2026-08-27"><a class="job-title" href="https://jobs.ashbyhq.com/code-metal/e1c2a095-3219-41be-aa80-d3909244d1a6" target="_blank">Director of Growth - Intelligence Community</a><span class="job-date">Aug 27, 2026</span><span class="job-location" title="Washington DC Office (hybrid)">Hybrid</span></li>
+    <li data-posted="2026-07-02"><a class="job-title" href="https://jobs.ashbyhq.com/code-metal/387734b5-9dfe-4b78-983b-fcd14de10b59" target="_blank">Applied AI Research Engineer</a><span class="job-date">Jul 2, 2026</span><span class="job-location" title="Boston Hub; Remote; San Francisco Hub (hybrid)">Multiple</span></li>
+    <li data-posted="2026-08-20"><a class="job-title" href="https://jobs.ashbyhq.com/code-metal/434acecf-97a6-4882-9023-6ab9d2331f56" target="_blank">Deployment Strategist - SOCOM/CENTCOM</a><span class="job-date">Aug 20, 2026</span><span class="job-location" title="Tampa, FL (remote)">Remote</span></li>
+    <li data-posted="2026-09-29"><a class="job-title" href="https://jobs.ashbyhq.com/code-metal/b110301c-5000-4752-bfc8-5bd7cde3cba1" target="_blank">Senior Product Manager (Modeling &amp; Simulation)</a><span class="job-date">Sep 29, 2026</span><span class="job-location" title="Remote; San Francisco Hub; Boston Hub">Remote</span></li>
+    <li data-posted="2026-12-09"><a class="job-title" href="https://jobs.ashbyhq.com/code-metal/9b107380-14b9-41b1-93c8-445b24cf22ab" target="_blank">Deployment Strategist - PACOM</a><span class="job-date">Dec 9, 2026</span><span class="job-location" title="Honolulu, HI (remote)">Remote</span></li>
+    <li data-posted="2026-08-24"><a class="job-title" href="https://jobs.ashbyhq.com/code-metal/fc471444-dfef-43df-95a8-ad55d3240a2a" target="_blank">Senior Solutions Engineer</a><span class="job-date">Aug 24, 2026</span><span class="job-location" title="Boston Hub; Remote; San Francisco Hub (hybrid)">Multiple</span></li>
+    <li data-posted="2026-09-09"><a class="job-title" href="https://jobs.ashbyhq.com/code-metal/340da1fb-0098-4c01-99f7-1415237d2f06" target="_blank">Enterprise Account Executive, Defense</a><span class="job-date">Sep 9, 2026</span><span class="job-location" title="Remote">Remote</span></li>
+    <li data-posted="2026-11-18"><a class="job-title" href="https://jobs.ashbyhq.com/code-metal/f59dd5de-e7ec-436a-973f-84b6ac35d202" target="_blank">Systems Analyst / Modeling &amp; Simulation Engineer</a><span class="job-date">Nov 18, 2026</span><span class="job-location" title="Virginia; Washington DC Office (onsite)">Multiple</span></li>
+    <li data-posted="2026-09-15"><a class="job-title" href="https://jobs.ashbyhq.com/code-metal/8913e9bf-7cf5-463c-8c25-c8699e1f0ae5" target="_blank">Staff/ Principal Hardware Engineer (RTL / High-Level Synthesis)</a><span class="job-date">Sep 15, 2026</span><span class="job-location" title="Boston Hub; Remote; San Francisco Hub">Remote</span></li>
+    <li data-posted="2026-11-19"><a class="job-title" href="https://jobs.ashbyhq.com/code-metal/e859f56c-6033-4568-8a39-1a09b0fe3503" target="_blank">Forward Deployed Engineer, Modeling &amp; Simulation</a><span class="job-date">Nov 19, 2026</span><span class="job-location" title="Virginia (onsite)">Virginia</span></li>
+    <li data-posted="2026-09-11"><a class="job-title" href="https://jobs.ashbyhq.com/code-metal/b12f764d-992f-45dc-95c3-23728c3ce155" target="_blank">Deployment Strategist - SOUTHCOM</a><span class="job-date">Sep 11, 2026</span><span class="job-location" title="Miami, FL (remote)">Remote</span></li>
+    <li data-posted="2026-10-15"><a class="job-title" href="https://jobs.ashbyhq.com/code-metal/c338b5e8-de7f-4796-bf0c-ebbc4f2536ff" target="_blank">Senior Product Operations Manager</a><span class="job-date">Oct 15, 2026</span><span class="job-location" title="San Francisco Hub; Remote; Boston Hub; Washington DC Office (hybrid)">Multiple</span></li>
+    <li data-posted="2026-11-19"><a class="job-title" href="https://jobs.ashbyhq.com/code-metal/5752bf59-4fc0-4fd6-be72-ac9bae29e5e0" target="_blank">Solutions Engineer, Automotive</a><span class="job-date">Nov 19, 2026</span><span class="job-location" title="Detroit, MI (remote)">Remote</span></li>
+    <li data-posted="2026-10-06"><a class="job-title" href="https://jobs.ashbyhq.com/code-metal/045cbaea-527b-4b89-ab01-6a64fadeecb6" target="_blank">Staff Software Engineer in Test, Compiler &amp; Systems Validation</a><span class="job-date">Oct 6, 2026</span><span class="job-location" title="San Francisco Hub (hybrid)">Hybrid</span></li>
+    <li data-posted="2026-09-28"><a class="job-title" href="https://jobs.ashbyhq.com/code-metal/7ac6cf7b-8296-47e7-9a42-742b8b46af76" target="_blank">Enterprise Account Executive, Financial Services</a><span class="job-date">Sep 28, 2026</span><span class="job-location" title="Remote; San Francisco Hub; Boston Hub; Washington DC Office">Remote</span></li>
+    <li data-posted="2026-10-06"><a class="job-title" href="https://jobs.ashbyhq.com/code-metal/d940836d-3c14-4ac4-a16b-e0d690320f99" target="_blank">Staff AI Platform Engineer</a><span class="job-date">Oct 6, 2026</span><span class="job-location" title="Boston Hub; Remote; San Francisco Hub; Washington DC Office (hybrid)">Multiple</span></li>
+    <li data-posted="2026-10-08"><a class="job-title" href="https://jobs.ashbyhq.com/code-metal/a3aacda4-c920-44e3-b609-af7bde574704" target="_blank">Director of Growth - USMC</a><span class="job-date">Oct 8, 2026</span><span class="job-location" title="Washington DC Office; Remote (hybrid)">Hybrid</span></li>
+    <li data-posted="2026-10-08"><a class="job-title" href="https://jobs.ashbyhq.com/code-metal/a6acbbd8-4c73-48db-8780-cd3abf886c16" target="_blank">Proposal Coordinator</a><span class="job-date">Oct 8, 2026</span><span class="job-location" title="Remote; San Francisco Hub; Boston Hub; Washington DC Office">Remote</span></li>
+    <li data-posted="2026-10-09"><a class="job-title" href="https://jobs.ashbyhq.com/code-metal/108e4472-03d2-44dd-8d5c-78c075036b2d" target="_blank">Senior AI Platform Engineer</a><span class="job-date">Oct 9, 2026</span><span class="job-location" title="Boston Hub; Remote; San Francisco Hub; Washington DC Office (hybrid)">Multiple</span></li>
+    <li data-posted="2026-10-22"><a class="job-title" href="https://jobs.ashbyhq.com/code-metal/3d0c7ce7-b5ce-4b2d-842e-7f2017d2dc8d" target="_blank">Staff Software Engineer in Test (Modeling and Simulation)</a><span class="job-date">Oct 22, 2026</span><span class="job-location" title="San Francisco Hub; Boston Hub; Washington DC Office (hybrid)">Multiple</span></li>
+    <li data-posted="2026-10-28"><a class="job-title" href="https://jobs.ashbyhq.com/code-metal/4c02374d-030c-4759-81b9-0915aa8b3192" target="_blank">IP and Regulatory Counsel</a><span class="job-date">Oct 28, 2026</span><span class="job-location" title="Washington DC Office; San Francisco Hub; Boston Hub (hybrid)">Multiple</span></li>
+    <li data-posted="2026-11-04"><a class="job-title" href="https://jobs.ashbyhq.com/code-metal/cdaf3cfe-477a-4194-9d9e-477e5a211e49" target="_blank">Senior Software Engineer, Compiler</a><span class="job-date">Nov 4, 2026</span><span class="job-location" title="Boston Hub; Remote; San Francisco Hub; Washington DC Office (hybrid)">Multiple</span></li>
+    <li data-posted="2026-11-04"><a class="job-title" href="https://jobs.ashbyhq.com/code-metal/fd75e398-92c3-4522-aeed-8ecd3c14e185" target="_blank">Staff Software Engineer, Compiler</a><span class="job-date">Nov 4, 2026</span><span class="job-location" title="Boston Hub; Remote; San Francisco Hub; Washington DC Office (hybrid)">Multiple</span></li>
+    <li data-posted="2026-11-04"><a class="job-title" href="https://jobs.ashbyhq.com/code-metal/9c345df1-fa33-441c-a809-1d6b92707fd0" target="_blank">Advanced RF Growth Lead</a><span class="job-date">Nov 4, 2026</span><span class="job-location" title="Remote; Boston Hub; Washington DC Office">Remote</span></li>
+    <li data-posted="2026-11-17"><a class="job-title" href="https://jobs.ashbyhq.com/code-metal/ced056fe-3e6e-4030-9154-60f00f7d0a1c" target="_blank">Enterprise Account Executive, Industrial</a><span class="job-date">Nov 17, 2026</span><span class="job-location" title="Remote; San Francisco Hub; Boston Hub; Washington DC Office">Remote</span></li>
+    <li data-posted="2026-11-17"><a class="job-title" href="https://jobs.ashbyhq.com/code-metal/f7be6e20-d0df-4f53-89b9-709b98731dcc" target="_blank">Enterprise Account Executive, Medical Devices</a><span class="job-date">Nov 17, 2026</span><span class="job-location" title="Remote; San Francisco Hub; Boston Hub; Washington DC Office">Remote</span></li>
+    <li data-posted="2026-11-19"><a class="job-title" href="https://jobs.ashbyhq.com/code-metal/95bb4a40-ef90-49dd-8322-aec22a67f764" target="_blank">Senior GTM Recruiter</a><span class="job-date">Nov 19, 2026</span><span class="job-location" title="Washington DC Office (hybrid)">Hybrid</span></li>
+    <li data-posted="2026-11-17"><a class="job-title" href="https://jobs.ashbyhq.com/code-metal/6f27b46b-b806-41bf-82a6-23fbb5369fa2" target="_blank">Enterprise Account Executive, Networking and Semiconductors</a><span class="job-date">Nov 17, 2026</span><span class="job-location" title="Remote; San Francisco Hub; Boston Hub; Washington DC Office">Remote</span></li>
+    <li data-posted="2026-11-25"><a class="job-title" href="https://jobs.ashbyhq.com/code-metal/bbc1838c-6671-426a-9c65-319a962f9987" target="_blank">Demand Generation &amp; ABM Lead</a><span class="job-date">Nov 25, 2026</span><span class="job-location" title="San Francisco Hub; Remote; Boston Hub; Washington DC Office">Remote</span></li>
+    <li data-posted="2026-12-04"><a class="job-title" href="https://jobs.ashbyhq.com/code-metal/11142e81-d4ef-47cd-a1e7-70e650c68fad" target="_blank">Research Intern (Formal Methods)</a><span class="job-date">Dec 4, 2026</span><span class="job-location" title="Boston Hub; San Francisco Hub (hybrid)">Multiple</span></li>
+    <li data-posted="2026-12-11"><a class="job-title" href="https://jobs.ashbyhq.com/code-metal/c657821e-cde8-4355-9440-b0b252886b13" target="_blank">Principal Solutions Architect</a><span class="job-date">Dec 11, 2026</span><span class="job-location" title="San Francisco Hub; Remote; Boston Hub (hybrid)">Multiple</span></li>
+    <li data-posted="2026-12-11"><a class="job-title" href="https://jobs.ashbyhq.com/code-metal/019d9f32-7818-401a-a8d5-8fd6ea4a77f0" target="_blank">Staff of Solutions Architect</a><span class="job-date">Dec 11, 2026</span><span class="job-location" title="San Francisco Hub; Remote; Boston Hub (hybrid)">Multiple</span></li>
+    <li data-posted="2026-12-09"><a class="job-title" href="https://jobs.ashbyhq.com/code-metal/abc29e4e-1e16-4337-a2f3-649c1dd99ee2" target="_blank">Deployment Strategist - Army</a><span class="job-date">Dec 9, 2026</span><span class="job-location" title="Washington DC Office; Remote (hybrid)">Hybrid</span></li>
+    <li data-posted="2026-12-09"><a class="job-title" href="https://jobs.ashbyhq.com/code-metal/5a0deb24-5f48-49a9-b10d-9964ef90f637" target="_blank">Director of Growth - Government</a><span class="job-date">Dec 9, 2026</span><span class="job-location" title="Washington DC Office; Remote (hybrid)">Hybrid</span></li>
+    <li data-posted="2026-12-15"><a class="job-title" href="https://jobs.ashbyhq.com/code-metal/f15517b6-505c-4280-969d-a5f47d904a09" target="_blank">Senior RF Research and Development Engineer</a><span class="job-date">Dec 15, 2026</span><span class="job-location" title="Remote; San Francisco Hub; Boston Hub; Washington DC Office">Remote</span></li>
+    <li data-posted="2026-12-11"><a class="job-title" href="https://jobs.ashbyhq.com/code-metal/a6492a6d-6fcf-4d72-a29e-4c6b3b610056" target="_blank">Staff Forward Deployed Engineer</a><span class="job-date">Dec 11, 2026</span><span class="job-location" title="Boston Hub; Remote; San Francisco Hub (hybrid)">Multiple</span></li>
+  </ul>
+</div>
+<div class="company">
+  <div class="company-header">
+    <a class="company-logo-link" href="https://jobs.gem.com/crabi-robotics-com/" target="_blank"><img class="company-logo" src="https://www.massrobotics.org/wp-content/uploads/2024/03/Logo_Horizontal_Color-Levi-Gershon-1500x230.png" alt="CRABI Robotics" loading="lazy"></a>
+    <span class="company-name"><a href="https://jobs.gem.com/crabi-robotics-com/" target="_blank">CRABI Robotics career page</a></span>
+    <span class="job-count">8 roles</span>
+  </div>
+  <p class="company-desc">CRABI Robotics is developing an autonomous marine robot to reduce cargo vessel fuel consumption by 9-17% via underwater hull cleaning, removing fouling such as barnacles and seaweed while underway. This will save the shipping industry $14-26 billion annually and reduce global C02 emissions by more than 80 million tons.</p>
+  <ul class="jobs">
+    <li class="jobs-head"><span class="job-title"></span><button class="sort-btn" data-key="posted">Posted</button><button class="sort-btn" data-key="location">Location</button></li>
+    <li data-posted=""><a class="job-title" href="https://jobs.gem.com/crabi-robotics-com/am9icG9zdDrNNj2VVy20luN5bRqW_d3D" target="_blank">Field GNC Intern/Co op (Winter 2026 - 27)</a><span class="job-date"></span><span class="job-location" title="Medford (onsite)">Medford</span></li>
+    <li data-posted=""><a class="job-title" href="https://jobs.gem.com/crabi-robotics-com/am9icG9zdDrxt3UmSirDvRku9gpL025A" target="_blank">Electrical Engineering Technician</a><span class="job-date"></span><span class="job-location" title="Medford (onsite)">Medford</span></li>
+    <li data-posted=""><a class="job-title" href="https://jobs.gem.com/crabi-robotics-com/am9icG9zdDo2sE3Ggvh1h0hELB1qHYPy" target="_blank">Robotics GNC Engineer</a><span class="job-date"></span><span class="job-location" title="Medford (onsite)">Medford</span></li>
+    <li data-posted=""><a class="job-title" href="https://jobs.gem.com/crabi-robotics-com/am9icG9zdDpPHi1phNaR3ZCYCMy4UJrV" target="_blank">Electrical Engineer</a><span class="job-date"></span><span class="job-location" title="Medford (onsite)">Medford</span></li>
+    <li data-posted=""><a class="job-title" href="https://jobs.gem.com/crabi-robotics-com/am9icG9zdDq5bj5B1fnc-_y-OrVl2PLH" target="_blank">Mechatronics R&amp;D Engineer</a><span class="job-date"></span><span class="job-location" title="Medford (onsite)">Medford</span></li>
+    <li data-posted=""><a class="job-title" href="https://jobs.gem.com/crabi-robotics-com/am9icG9zdDqRk_oT_V7p9kiIi-xk3oGc" target="_blank">Electrical Engineering Co-op</a><span class="job-date"></span><span class="job-location" title="Medford (onsite)">Medford</span></li>
+    <li data-posted=""><a class="job-title" href="https://jobs.gem.com/crabi-robotics-com/am9icG9zdDpuL5Pu9ylzzVkzA36xt2N_" target="_blank">Mechanical Design Engineer I or II</a><span class="job-date"></span><span class="job-location" title="Medford (onsite)">Medford</span></li>
+    <li data-posted=""><a class="job-title" href="https://jobs.gem.com/crabi-robotics-com/am9icG9zdDpNBrdYz8L9jC8dYQbq3AIX" target="_blank">Supply Chain Engineer (Co-op)</a><span class="job-date"></span><span class="job-location" title="Medford (onsite)">Medford</span></li>
+  </ul>
+</div>
+<div class="company">
+  <div class="company-header">
+    <a class="company-logo-link" href="https://apply.workable.com/dephy/" target="_blank"><img class="company-logo" src="https://www.massrobotics.org/wp-content/uploads/2026/04/Dephy_logo-Elena-Bartholomew.png" alt="Dephy" loading="lazy"></a>
+    <span class="company-name"><a href="https://apply.workable.com/dephy/" target="_blank">Dephy career page</a></span>
+    <span class="job-count">1 role</span>
+  </div>
+  <p class="company-desc">Dephy is a bionic footwear and apparel company pioneering a new category of mobility technology. Our flagship consumer product, the Sidekick, is the first wearable powered at the ankle — a bionic footwear innovation that provides a boost with every step, like an e-bike for walking. Designed for everyday use and backed by more than a decade of development, the Sidekick delivers natural support to help people walk farther, move faster, and feel less effort in daily life.</p>
+  <ul class="jobs">
+    <li class="jobs-head"><span class="job-title"></span><button class="sort-btn" data-key="posted">Posted</button><button class="sort-btn" data-key="location">Location</button></li>
+    <li data-posted="2026-12-17"><a class="job-title" href="https://apply.workable.com/dephy/j/766AF46B72/" target="_blank">Technical Project Manager</a><span class="job-date">Dec 17, 2026</span><span class="job-location" title="Boxborough, Massachusetts (onsite)">Boxborough</span></li>
+  </ul>
+</div>
+<div class="company">
+  <div class="company-header">
+    <a class="company-logo-link" href="https://ats.rippling.com/dusty-robotics-inc/jobs/" target="_blank"><img class="company-logo" src="https://www.massrobotics.org/wp-content/uploads/2023/08/Horizontal-lockup-hi-res-2-Philipp-Herget-1500x488-1.png" alt="Dusty Robotics" loading="lazy"></a>
+    <span class="company-name"><a href="https://ats.rippling.com/dusty-robotics-inc/jobs/" target="_blank">Dusty Robotics career page</a></span>
+    <span class="job-count">2 roles</span>
+  </div>
+  <p class="company-desc">Dusty makes robotic tools for construction layout, helping project teams dramatically reduce schedule time and rework costs through accurate, full-scale floor layout.</p>
+  <ul class="jobs">
+    <li class="jobs-head"><span class="job-title"></span><button class="sort-btn" data-key="posted">Posted</button><button class="sort-btn" data-key="location">Location</button></li>
+    <li data-posted=""><a class="job-title" href="https://ats.rippling.com/dusty-robotics-inc/jobs/13dc6daf-0036-4686-a380-496f89e0afe4" target="_blank">Account Manager</a><span class="job-date"></span><span class="job-location" title="Remote (Austin, California, US)">Hybrid</span></li>
+    <li data-posted=""><a class="job-title" href="https://ats.rippling.com/dusty-robotics-inc/jobs/0b3b85c2-4089-4870-9c6a-46a5a6a4442f" target="_blank">Senior Electrical Engineer</a><span class="job-date"></span><span class="job-location" title="Mountain View, CA">Mountain View</span></li>
+  </ul>
+</div>
+<div class="company">
+  <div class="company-header">
+    <a class="company-logo-link" href="https://flexxbotics.com/careers/" target="_blank"><img class="company-logo" src="https://www.massrobotics.org/wp-content/uploads/2023/08/Flexxbotics_Logo-BColorX-RGB-1500x455.png" alt="Flexxbotics" loading="lazy"></a>
+    <span class="company-name"><a href="https://flexxbotics.com/careers/" target="_blank">Flexxbotics career page</a></span>
+    <span class="job-count">5 roles</span>
+  </div>
+  <p class="company-desc">Flexxbotics enables robot-driven manufacturing at scale. Flexxbotics solution digitalizes robotic production with autonomous process control for next generation smart factory autonomy. Flexxbotics breakthrough, the unique FlexxCORE™ technology, seamlessly connects and coordinates robots with existing automation equipment, IT systems and people. More powerful, flexible and open, Flexxbotics revolutionizes the use of robotics in complex production.</p>
+  <ul class="jobs">
+    <li class="jobs-head"><span class="job-title"></span><button class="sort-btn" data-key="posted">Posted</button><button class="sort-btn" data-key="location">Location</button></li>
+    <li data-posted=""><a class="job-title" href="https://flexxbotics.com/careers/account-executive/" target="_blank">Account Executive</a><span class="job-date"></span><span class="job-location" title="Boston, MA (Remote considered)">Hybrid</span></li>
+    <li data-posted=""><a class="job-title" href="https://flexxbotics.com/careers/senior-automation-interfacing-software-engineer/" target="_blank">Senior Automation Interfacing Software Engineer</a><span class="job-date"></span><span class="job-location" title="Boston, MA (onsite)">Boston</span></li>
+    <li data-posted=""><a class="job-title" href="https://flexxbotics.com/careers/software-engineer/" target="_blank">Software Engineer</a><span class="job-date"></span><span class="job-location" title="Boston, MA">Boston</span></li>
+    <li data-posted=""><a class="job-title" href="https://flexxbotics.com/careers/robotics-and-interfacing-engineer/" target="_blank">Robotics and Interfacing Engineer</a><span class="job-date"></span><span class="job-location" title="Boston, MA (onsite)">Boston</span></li>
+    <li data-posted=""><a class="job-title" href="https://flexxbotics.com/careers/sales-development-representative/" target="_blank">Sales Development Representative</a><span class="job-date"></span><span class="job-location" title="Boston, MA (Remote Considered)">Hybrid</span></li>
+  </ul>
+</div>
+<div class="company">
+  <div class="company-header">
+    <a class="company-logo-link" href="https://jobs.gusto.com/boards/glidance-inc-04116ff7-bba9-4edd-a1c1-bc4cb9b71f56" target="_blank"><img class="company-logo" src="https://www.massrobotics.org/wp-content/uploads/2023/08/glidance-logo.jpg" alt="Glidance" loading="lazy"></a>
+    <span class="company-name"><a href="https://jobs.gusto.com/boards/glidance-inc-04116ff7-bba9-4edd-a1c1-bc4cb9b71f56" target="_blank">Glidance career page</a></span>
+    <span class="job-count">4 roles</span>
+  </div>
+  <p class="company-desc">We are addressing a huge gap in the market for a new mobility aid for people with sight loss with Glide, the world’s first autonomous guide. Easy to learn and use, with a design that empowers confidence and pride, Glide will empower millions of people with a new sense of autonomy and independence in their lives.</p>
+  <ul class="jobs">
+    <li class="jobs-head"><span class="job-title"></span><button class="sort-btn" data-key="posted">Posted</button><button class="sort-btn" data-key="location">Location</button></li>
+    <li data-posted=""><a class="job-title" href="https://jobs.gusto.com/postings/glidance-inc-glide-o-m-trainer-17446fab-be4a-4df7-9255-2561c65f12a0" target="_blank">Glide O&amp;M Trainer</a><span class="job-date"></span><span class="job-location" title="Remote">Remote</span></li>
+    <li data-posted=""><a class="job-title" href="https://jobs.gusto.com/postings/glidance-inc-head-of-embodied-intelligence-b3de611a-1a1c-4093-b69c-602c381446f6" target="_blank">Head of Embodied Intelligence</a><span class="job-date"></span><span class="job-location" title="Seattle, WA">Seattle</span></li>
+    <li data-posted=""><a class="job-title" href="https://jobs.gusto.com/postings/glidance-inc-robotics-research-engineer-embodied-intelligence-1151c57a-7361-49ed-99c9-bdc2a4e16c3a" target="_blank">Robotics Research Engineer – Embodied Intelligence</a><span class="job-date"></span><span class="job-location" title="Seattle, WA">Seattle</span></li>
+    <li data-posted=""><a class="job-title" href="https://jobs.gusto.com/postings/glidance-inc-social-media-community-manager-a3d62f93-d98f-4e9b-9fd4-fc355610bef1" target="_blank">Social Media &amp; Community Manager</a><span class="job-date"></span><span class="job-location" title="Seattle, WA Remote">Hybrid</span></li>
+  </ul>
+</div>
+<div class="company">
+  <div class="company-header">
+    <a class="company-logo-link" href="http://greensightag.com/career/career" target="_blank"><img class="company-logo" src="https://www.massrobotics.org/wp-content/uploads/2023/08/Greensight-e1797441298143.png" alt="GreenSight" loading="lazy"></a>
+    <span class="company-name"><a href="http://greensightag.com/career/career" target="_blank">GreenSight career page</a></span>
+    <span class="job-count">6 roles</span>
+  </div>
+  <p class="company-desc">GreenSight is a dynamic, funded startup developing fully automated drone systems and a wide variety of related hardware and software. They offer commercial drone-based services of golf courses, vineyards, and other commercial customers. They also develop highly advanced technical solutions built around autonomous vehicles and AI software for both commercial and US government customers.</p>
+  <ul class="jobs">
+    <li class="jobs-head"><span class="job-title"></span><button class="sort-btn" data-key="posted">Posted</button><button class="sort-btn" data-key="location">Location</button></li>
+    <li data-posted="2026-12-04"><a class="job-title" href="http://greensightag.com/job-listings/simulation-engineer" target="_blank">Simulation Engineer</a><span class="job-date">Dec 4, 2026</span><span class="job-location" title="Boston, MA">Boston</span></li>
+    <li data-posted="2026-11-30"><a class="job-title" href="http://greensightag.com/job-listings/robotics-project-manager-customer-support-lead" target="_blank">Robotics Project Manager &amp; Customer Support Lead</a><span class="job-date">Nov 30, 2026</span><span class="job-location" title="Greater NYC Area">Greater NYC Area</span></li>
+    <li data-posted="2026-09-14"><a class="job-title" href="http://greensightag.com/job-listings/electromechanical-engineer-jybrid-propulsion" target="_blank">Electromechanical Engineer (Hybrid Propulsion)</a><span class="job-date">Sep 14, 2026</span><span class="job-location" title="Charlestown, MA (HQ)">Charlestown</span></li>
+    <li data-posted="2026-09-01"><a class="job-title" href="http://greensightag.com/job-listings/mechanical-assembly-technician" target="_blank">Mechanical Assembly Technician</a><span class="job-date">Sep 1, 2026</span><span class="job-location" title="529 Main St, Boston MA">Boston</span></li>
+    <li data-posted="2026-08-25"><a class="job-title" href="http://greensightag.com/job-listings/senior-mechanical-engineer" target="_blank">Senior Mechanical Engineer</a><span class="job-date">Aug 25, 2026</span><span class="job-location" title="Boston, MA">Boston</span></li>
+    <li data-posted="2026-03-11"><a class="job-title" href="http://greensightag.com/job-listings/robotics-technician" target="_blank">Robotics Technician</a><span class="job-date">Mar 11, 2026</span><span class="job-location" title="Boston, MA">Boston</span></li>
+  </ul>
+</div>
+<div class="company">
+  <div class="company-header">
+    <a class="company-logo-link" href="https://thehumanoid.ai/careers/" target="_blank"><img class="company-logo" src="https://www.massrobotics.org/wp-content/uploads/2025/10/Humanoid--e1797441421879.png" alt="Humanoid" loading="lazy"></a>
+    <span class="company-name"><a href="https://thehumanoid.ai/careers/" target="_blank">Humanoid career page</a></span>
+    <span class="job-count">79 roles</span>
+  </div>
+  <p class="company-desc">Empowering humanity by building the most reliable, safe, and helpful humanoid robots. We strategically focus on labor-intensive operations that current automation technologies cannot effectively address by developing a general-purpose humanoid robot.</p>
+  <ul class="jobs">
+    <li class="jobs-head"><span class="job-title"></span><button class="sort-btn" data-key="posted">Posted</button><button class="sort-btn" data-key="location">Location</button></li>
+    <li data-posted="2026-04-16"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/9ed64980-46e9-44eb-83f7-fded700be4a3" target="_blank">Senior Dev/ML Ops Engineer</a><span class="job-date">Apr 16, 2026</span><span class="job-location" title="UK, London (onsite)">London</span></li>
+    <li data-posted="2026-04-16"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/654f3a41-dedb-4871-9bd7-cb416b76de2c" target="_blank">Robotics Simulation &amp; RL Engineer</a><span class="job-date">Apr 16, 2026</span><span class="job-location" title="US, Boston, MA (onsite)">Boston</span></li>
+    <li data-posted="2026-11-20"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/99b83f86-a0c5-49c4-a7c3-2ea6d4eb9ef9" target="_blank">Receptionist</a><span class="job-date">Nov 20, 2026</span><span class="job-location" title="UK, London (onsite)">London</span></li>
+    <li data-posted="2026-04-16"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/1927cb7f-3096-472f-9f35-455cad261264" target="_blank">Software Control Teleoperation Engineer</a><span class="job-date">Apr 16, 2026</span><span class="job-location" title="UK, London (onsite)">London</span></li>
+    <li data-posted="2026-10-09"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/40787896-1d68-4a6b-ba02-a4186c9325d8" target="_blank"> Director of Autonomy - Biped</a><span class="job-date">Oct 9, 2026</span><span class="job-location" title="US, San Diego, CA (onsite)">San Diego</span></li>
+    <li data-posted="2026-10-14"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/ee615697-ad60-424a-a10c-2bea9e4ec44a" target="_blank">Senior Actuator Mechanical Design Engineer</a><span class="job-date">Oct 14, 2026</span><span class="job-location" title="Canada, Vancouver, BC (onsite)">Vancouver</span></li>
+    <li data-posted="2026-10-14"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/42ece2fe-54fa-4786-8ecb-95e066be7c32" target="_blank">Autonomy Engineer - VLA Pre-training </a><span class="job-date">Oct 14, 2026</span><span class="job-location" title="US, San Diego, CA (onsite)">San Diego</span></li>
+    <li data-posted="2026-04-17"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/9d651986-7254-4d63-8c63-9818aae5a48c" target="_blank">Senior Mechanical Design Engineer</a><span class="job-date">Apr 17, 2026</span><span class="job-location" title="US, Boston, MA (onsite)">Boston</span></li>
+    <li data-posted="2026-07-16"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/be9a09e4-768e-474a-a0d9-391b327b0ccf" target="_blank">Deep Learning Engineer - World Models</a><span class="job-date">Jul 16, 2026</span><span class="job-location" title="UK, London (onsite)">London</span></li>
+    <li data-posted="2026-10-14"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/be29f7b7-3c56-4d8c-991a-bf0bfdd5a060" target="_blank">Senior Electrical Design Engineer</a><span class="job-date">Oct 14, 2026</span><span class="job-location" title="US, Boston, MA (onsite)">Boston</span></li>
+    <li data-posted="2026-10-14"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/2e0c69d4-7ace-432d-baae-5d94dc77cf66" target="_blank">Senior Test  and Validation Engineer</a><span class="job-date">Oct 14, 2026</span><span class="job-location" title="Canada, Vancouver, BC (onsite)">Vancouver</span></li>
+    <li data-posted="2026-12-10"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/d3c2995d-a727-4d94-8ea4-a6ab15e7fa35" target="_blank">Senior Talent Acquisition Partner - Robotics, AI &amp; ML</a><span class="job-date">Dec 10, 2026</span><span class="job-location" title="UK, London (onsite)">London</span></li>
+    <li data-posted="2026-07-16"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/4691579b-ff95-4f87-a72d-2fbc37d287fc" target="_blank">Reinforcement Learning Engineer - Manipulation</a><span class="job-date">Jul 16, 2026</span><span class="job-location" title="UK, London (onsite)">London</span></li>
+    <li data-posted="2026-08-13"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/30bff3c1-e69f-4e8d-9c12-8edd6b0b9047" target="_blank">Reinforcement Learning Engineer - Locomanipulation</a><span class="job-date">Aug 13, 2026</span><span class="job-location" title="UK, London (onsite)">London</span></li>
+    <li data-posted="2026-04-17"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/0374a4ab-3cfe-4bd8-aef7-bc1edc87621a" target="_blank">Robot Learning Engineer</a><span class="job-date">Apr 17, 2026</span><span class="job-location" title="UK, London (onsite)">London</span></li>
+    <li data-posted="2026-04-17"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/bf4c34c3-541d-4497-8aa3-9fae8f82e396" target="_blank">Senior Platform Software Engineer</a><span class="job-date">Apr 17, 2026</span><span class="job-location" title="US, Boston, MA (onsite)">Boston</span></li>
+    <li data-posted="2026-04-30"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/dd47ff4b-d5db-4d55-a476-b8d48a93adf3" target="_blank">Robotics Production Team Lead</a><span class="job-date">Apr 30, 2026</span><span class="job-location" title="UK, London (onsite)">London</span></li>
+    <li data-posted="2026-11-09"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/5e4f8db3-b84f-424c-b8b7-d2ac18e01e50" target="_blank">Robotics Engineering Technician</a><span class="job-date">Nov 9, 2026</span><span class="job-location" title="UK, London (onsite)">London</span></li>
+    <li data-posted="2026-11-19"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/d0ba93a2-2286-4466-bc55-5c3ac11951d2" target="_blank">Senior Talent Acquisition Partner - Robotics &amp; ML</a><span class="job-date">Nov 19, 2026</span><span class="job-location" title="US (Remote)">Remote</span></li>
+    <li data-posted="2026-06-05"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/b093c5ff-bbc8-477f-80de-e48d0bca92c1" target="_blank">Senior Autonomy Engineer - SLAM &amp; Navigation</a><span class="job-date">Jun 5, 2026</span><span class="job-location" title="UK, London (onsite)">London</span></li>
+    <li data-posted="2026-07-02"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/d51c3a27-08c4-469b-9676-ae86728259d7" target="_blank">Principal Product Cybersecurity Assurance Engineer</a><span class="job-date">Jul 2, 2026</span><span class="job-location" title="UK, London; US, Boston, MA (onsite)">Multiple</span></li>
+    <li data-posted="2026-07-10"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/37321a8d-6af6-4b18-9aa9-1be929133065" target="_blank">Senior/Staff Software Engineer - Data Platform</a><span class="job-date">Jul 10, 2026</span><span class="job-location" title="UK, London (onsite)">London</span></li>
+    <li data-posted="2026-08-20"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/fda5e589-d955-4d9d-b731-de0c66decc8e" target="_blank">Field Applications Engineering Manager</a><span class="job-date">Aug 20, 2026</span><span class="job-location" title="US, Boston, MA (onsite)">Boston</span></li>
+    <li data-posted="2026-07-10"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/01385350-d4ef-404f-94c1-a2b593f67b97" target="_blank">Senior In-House Repair Technician</a><span class="job-date">Jul 10, 2026</span><span class="job-location" title="UK, London (onsite)">London</span></li>
+    <li data-posted="2026-07-10"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/4b498bba-e364-428e-8849-8a3db341a42b" target="_blank">Mechatronics Remote Support Engineer</a><span class="job-date">Jul 10, 2026</span><span class="job-location" title="UK, London (onsite)">London</span></li>
+    <li data-posted="2026-07-10"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/980d191a-adee-4055-a3f0-612d09d81227" target="_blank">Senior Electrical Serviceability Engineer</a><span class="job-date">Jul 10, 2026</span><span class="job-location" title="UK, London (onsite)">London</span></li>
+    <li data-posted="2026-11-25"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/35654693-cbd5-46a7-ab8e-a530187512fe" target="_blank">Senior Software Serviceability Engineer</a><span class="job-date">Nov 25, 2026</span><span class="job-location" title="UK, London (onsite)">London</span></li>
+    <li data-posted="2026-07-13"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/14e434a0-465a-44a7-b8e4-a69bc8e522a2" target="_blank">Personal Brand Lead</a><span class="job-date">Jul 13, 2026</span><span class="job-location" title="UK, London (onsite)">London</span></li>
+    <li data-posted="2026-07-16"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/4d31f6af-23d8-4de8-88c2-e6f83fe79dd6" target="_blank">VLA Pre-training Engineer - Deep Learning</a><span class="job-date">Jul 16, 2026</span><span class="job-location" title="UK, London (onsite)">London</span></li>
+    <li data-posted="2026-07-24"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/2aa29ad5-ba32-4356-af31-9af6365696c9" target="_blank">Senior Functional Safety Engineer</a><span class="job-date">Jul 24, 2026</span><span class="job-location" title="US, Boston, MA (onsite)">Boston</span></li>
+    <li data-posted="2026-08-10"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/e474041d-4b29-45e1-9d63-760802fba36e" target="_blank">Lead Product Deployment Engineer</a><span class="job-date">Aug 10, 2026</span><span class="job-location" title="US, Boston, MA (onsite)">Boston</span></li>
+    <li data-posted="2026-12-14"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/97be8311-2973-4ef9-bc30-624524f64f18" target="_blank">Product Deployment Engineer</a><span class="job-date">Dec 14, 2026</span><span class="job-location" title="US, Boston, MA (onsite)">Boston</span></li>
+    <li data-posted="2026-08-23"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/c08fb643-c84c-4e48-a731-349e7acad6b8" target="_blank">Senior Low-level Control Engineer - End-Effectors</a><span class="job-date">Aug 23, 2026</span><span class="job-location" title="UK, London (onsite)">London</span></li>
+    <li data-posted="2026-08-12"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/2a4b61a6-e959-43f6-a3e0-4b4e43748db6" target="_blank">PR Manager, Influencer Relations &amp; Events</a><span class="job-date">Aug 12, 2026</span><span class="job-location" title="UK, London (onsite)">London</span></li>
+    <li data-posted="2026-08-13"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/2cb7f12b-0ec2-4bb6-b973-eb9fa637d00a" target="_blank">Product Program Manager</a><span class="job-date">Aug 13, 2026</span><span class="job-location" title="UK, London (onsite)">London</span></li>
+    <li data-posted="2026-08-17"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/4db7f230-5a95-4a3f-96d5-e848ef741f53" target="_blank">Senior Prototype Engineer</a><span class="job-date">Aug 17, 2026</span><span class="job-location" title="UK, London (onsite)">London</span></li>
+    <li data-posted="2026-11-23"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/3a6b5e1d-fbbf-4101-ab8d-26a4255da50b" target="_blank">Production Quality Engineer</a><span class="job-date">Nov 23, 2026</span><span class="job-location" title="UK, London (onsite)">London</span></li>
+    <li data-posted="2026-11-23"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/98faaec2-7d21-40bb-aee6-14b3c0f85502" target="_blank">Firmware Engineer</a><span class="job-date">Nov 23, 2026</span><span class="job-location" title="UK, London (onsite)">London</span></li>
+    <li data-posted="2026-08-19"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/27500243-44fd-4dab-9021-cf8ccc0a2269" target="_blank">Senior Software Controls Engineer</a><span class="job-date">Aug 19, 2026</span><span class="job-location" title="UK, London (onsite)">London</span></li>
+    <li data-posted="2026-08-21"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/2cbc4de3-0077-4f52-baf8-1f26793adb1c" target="_blank">Senior ECAD Librarian</a><span class="job-date">Aug 21, 2026</span><span class="job-location" title="US, Boston, MA (onsite)">Boston</span></li>
+    <li data-posted="2026-12-09"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/a13e930c-3771-4146-b836-c76ad1211361" target="_blank">Technical Program Manager (Hardware)</a><span class="job-date">Dec 9, 2026</span><span class="job-location" title="US, Boston, MA (onsite)">Boston</span></li>
+    <li data-posted="2026-08-17"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/adc5c5f7-abbd-4e15-b417-f36c1fca6ff9" target="_blank">Prototype Engineer</a><span class="job-date">Aug 17, 2026</span><span class="job-location" title="UK, London (onsite)">London</span></li>
+    <li data-posted="2026-12-02"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/6a790638-b8a2-4d58-b2bd-d520a296803c" target="_blank">Senior Mechanical Engineer</a><span class="job-date">Dec 2, 2026</span><span class="job-location" title="UK, London (onsite)">London</span></li>
+    <li data-posted="2026-08-21"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/fd2e5af4-9583-426c-820c-e968b4a06fec" target="_blank">Senior Low-level Control Engineer</a><span class="job-date">Aug 21, 2026</span><span class="job-location" title="US, Boston, MA (onsite)">Boston</span></li>
+    <li data-posted="2026-09-07"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/cdaeb1a1-4ca6-4fb5-a478-2c8950ede37c" target="_blank">VP of Sales</a><span class="job-date">Sep 7, 2026</span><span class="job-location" title="UK, London (onsite)">London</span></li>
+    <li data-posted="2026-09-10"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/537a8c12-2743-41d4-ad5f-3887600d4d7d" target="_blank">Senior NPI Mechanical Engineer</a><span class="job-date">Sep 10, 2026</span><span class="job-location" title="US, Boston, MA (onsite)">Boston</span></li>
+    <li data-posted="2026-10-22"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/8dbbf9a3-4796-45d8-8494-aceaac2c1796" target="_blank">Engineering Lead, Developer Productivity (AI &amp; Agents)</a><span class="job-date">Oct 22, 2026</span><span class="job-location" title="UK, London (onsite)">London</span></li>
+    <li data-posted="2026-09-17"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/294d3f49-7694-40dd-9bcc-732e97237b58" target="_blank">Senior Autonomy Engineer - Spatial Intelligence</a><span class="job-date">Sep 17, 2026</span><span class="job-location" title="UK, London (onsite)">London</span></li>
+    <li data-posted="2026-10-15"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/c234c345-4481-421e-a410-a701e1bed42d" target="_blank">Lead Prototype Engineer</a><span class="job-date">Oct 15, 2026</span><span class="job-location" title="US, Boston, MA (onsite)">Boston</span></li>
+    <li data-posted="2026-11-05"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/f90e4699-5edd-49be-9b42-1008be75c2bb" target="_blank">Shift Supervisor / Field Service Technician </a><span class="job-date">Nov 5, 2026</span><span class="job-location" title="Germany">Germany</span></li>
+    <li data-posted="2026-10-14"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/433fadd1-b71c-4523-a909-8aae4f000c94" target="_blank">Mechanical Design Engineer - Robotic Hand</a><span class="job-date">Oct 14, 2026</span><span class="job-location" title="Canada, Vancouver, BC (onsite)">Vancouver</span></li>
+    <li data-posted="2026-09-29"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/35a6c958-6965-4130-9934-e66c94567533" target="_blank">Director &amp; Associate General Counsel - North America</a><span class="job-date">Sep 29, 2026</span><span class="job-location" title="US, Boston, MA (onsite)">Boston</span></li>
+    <li data-posted="2026-10-01"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/8770d37c-6570-4531-9d6a-59c47a4c1bbe" target="_blank">VP of Sales </a><span class="job-date">Oct 1, 2026</span><span class="job-location" title="US, Boston, MA (onsite)">Boston</span></li>
+    <li data-posted="2026-10-01"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/25162c54-493a-456c-840c-9d5f9417017e" target="_blank">VP of Sales</a><span class="job-date">Oct 1, 2026</span><span class="job-location" title="US (Remote); US, San Diego, CA">Remote</span></li>
+    <li data-posted="2026-10-06"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/6dbb1c4d-7d75-48ea-9c8d-0a8d7a232610" target="_blank">HR Manager</a><span class="job-date">Oct 6, 2026</span><span class="job-location" title="US, Boston, MA (onsite)">Boston</span></li>
+    <li data-posted="2026-10-13"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/1c2711b5-4286-4c8a-95b6-fd2dfe338f6b" target="_blank">Business Development Specialist</a><span class="job-date">Oct 13, 2026</span><span class="job-location" title="UK, London (onsite)">London</span></li>
+    <li data-posted="2026-10-13"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/92fbd18c-7219-41fe-a8a9-fc3c5ce23c91" target="_blank">Inventory/Warehouse Specialist</a><span class="job-date">Oct 13, 2026</span><span class="job-location" title="US, Boston, MA (onsite)">Boston</span></li>
+    <li data-posted="2026-10-15"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/1a74a54c-6a8b-41bd-b302-733d4f7b0e07" target="_blank">Senior Deep Learning Engineer, Whole-Body Control</a><span class="job-date">Oct 15, 2026</span><span class="job-location" title="UK, London (onsite)">London</span></li>
+    <li data-posted="2026-11-27"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/201a5fd7-47cf-4ff7-8eb9-a7a75ad396f4" target="_blank">VP of UAE</a><span class="job-date">Nov 27, 2026</span><span class="job-location" title="UK, London; Global (Remote) (onsite)">Hybrid</span></li>
+    <li data-posted="2026-11-09"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/b8e3b7ff-1ece-4767-bb2d-428a7e88b54a" target="_blank">Senior Prototype Engineer</a><span class="job-date">Nov 9, 2026</span><span class="job-location" title="US, Boston, MA (onsite)">Boston</span></li>
+    <li data-posted="2026-11-27"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/a464dfbe-50c6-4194-893a-8a01241e992c" target="_blank">Senior Data Platform Engineer</a><span class="job-date">Nov 27, 2026</span><span class="job-location" title="UK, London (onsite)">London</span></li>
+    <li data-posted="2026-12-03"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/1f15321b-d39b-4817-b51a-1cbfb778aa0a" target="_blank">Senior System Engineer</a><span class="job-date">Dec 3, 2026</span><span class="job-location" title="US, Boston, MA (onsite)">Boston</span></li>
+    <li data-posted="2026-10-29"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/122185dd-16f2-4051-9e23-cd9339bfc30c" target="_blank">Robotics Applied Research Lead</a><span class="job-date">Oct 29, 2026</span><span class="job-location" title="UK, London (onsite)">London</span></li>
+    <li data-posted="2026-10-29"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/aa72792c-c5d1-4453-bdde-77aa974e87d9" target="_blank">Software Engineer II, Device Security  </a><span class="job-date">Oct 29, 2026</span><span class="job-location" title="US, San Diego, CA (onsite)">San Diego</span></li>
+    <li data-posted="2026-11-15"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/d5c9f0f7-a56e-4e2f-ae28-ad8438a580a4" target="_blank">Field Operations Associate</a><span class="job-date">Nov 15, 2026</span><span class="job-location" title="Germany">Germany</span></li>
+    <li data-posted="2026-11-11"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/2f303605-b173-4376-aff7-bd143f87ec85" target="_blank">Buyer - P2P (FTC)</a><span class="job-date">Nov 11, 2026</span><span class="job-location" title="UK, London (onsite)">London</span></li>
+    <li data-posted="2026-12-01"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/908855ed-251a-4a2b-a48f-5027e5fe8ceb" target="_blank">IT Systems Administrator</a><span class="job-date">Dec 1, 2026</span><span class="job-location" title="UK, London (onsite)">London</span></li>
+    <li data-posted="2026-11-20"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/3baa2ebb-be00-4340-a9e2-e3e5e5cde9f3" target="_blank">HR Manager</a><span class="job-date">Nov 20, 2026</span><span class="job-location" title="Canada, Vancouver, BC (onsite)">Vancouver</span></li>
+    <li data-posted="2026-12-03"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/74295ad7-7207-4022-8579-6980c79b7f72" target="_blank">Senior Network Engineer</a><span class="job-date">Dec 3, 2026</span><span class="job-location" title="UK, London (onsite)">London</span></li>
+    <li data-posted="2026-11-20"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/2b9b546b-e2a3-40b8-9f81-002b30670aa7" target="_blank">Senior Counsel, Contracts</a><span class="job-date">Nov 20, 2026</span><span class="job-location" title="UK, London (onsite)">London</span></li>
+    <li data-posted="2026-12-06"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/a74b9d3a-67b8-4329-bbca-933fc426f987" target="_blank">Robot Learning Engineer</a><span class="job-date">Dec 6, 2026</span><span class="job-location" title="US, Boston, MA (onsite)">Boston</span></li>
+    <li data-posted="2026-11-26"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/45992ce5-981f-4641-a626-59933e80768b" target="_blank">Field Operations Manager</a><span class="job-date">Nov 26, 2026</span><span class="job-location" title="Germany">Germany</span></li>
+    <li data-posted="2026-12-11"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/33954c84-fbfe-46a4-a421-a45165ff858a" target="_blank">Senior Robotics Integration and Test Engineer</a><span class="job-date">Dec 11, 2026</span><span class="job-location" title="Canada, Vancouver, BC (onsite)">Vancouver</span></li>
+    <li data-posted="2026-12-03"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/ad99adb6-0136-4d40-92ef-14372c9372e9" target="_blank">Senior Testing and Validation Tech Lead</a><span class="job-date">Dec 3, 2026</span><span class="job-location" title="US, Boston, MA (onsite)">Boston</span></li>
+    <li data-posted="2026-12-14"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/42fcbc57-1cd1-4140-b15a-441b199a4d84" target="_blank">Senior Environmental Compliance Engineer</a><span class="job-date">Dec 14, 2026</span><span class="job-location" title="UK, London (onsite)">London</span></li>
+    <li data-posted="2026-12-04"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/408028d2-d86e-465f-a667-9a6b5dfe5f73" target="_blank">Programme Manager – Contract Manufacturing</a><span class="job-date">Dec 4, 2026</span><span class="job-location" title="UK, London (onsite)">London</span></li>
+    <li data-posted="2026-12-07"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/dbc3de86-a168-43b2-8311-5951142455df" target="_blank">Senior In-House Repair Technician</a><span class="job-date">Dec 7, 2026</span><span class="job-location" title="US, Boston, MA (onsite)">Boston</span></li>
+    <li data-posted="2026-12-16"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/04705bbf-70ea-4956-b5fd-154a7508d82d" target="_blank">Head of Investor Relations</a><span class="job-date">Dec 16, 2026</span><span class="job-location" title="UK, London (onsite)">London</span></li>
+    <li data-posted="2026-12-18"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/b511efdc-5691-4523-9188-4bcfd7d94e61" target="_blank">Machining and Prototyping Specialist</a><span class="job-date">Dec 18, 2026</span><span class="job-location" title="Canada, Vancouver, BC (onsite)">Vancouver</span></li>
+  </ul>
+</div>
+<div class="company">
+  <div class="company-header">
+    <a class="company-logo-link" href="https://www.kairoxsys.com/careers" target="_blank"><img class="company-logo" src="https://www.massrobotics.org/wp-content/uploads/2026/06/KairoxSystems-Joel-Santiago-1500x1000.png" alt="Kairox Systems" loading="lazy"></a>
+    <span class="company-name"><a href="https://www.kairoxsys.com/careers" target="_blank">Kairox Systems career page</a></span>
+    <span class="job-count">1 role</span>
+  </div>
+  <p class="company-desc">Kairox Systems is building hybrid drones that operate seamlessly across both aerial and underwater environments. One modular platform provides defense and commercial operators capabilities that neither aircraft nor underwater vehicles can achieve alone.</p>
+  <ul class="jobs">
+    <li class="jobs-head"><span class="job-title"></span><button class="sort-btn" data-key="posted">Posted</button><button class="sort-btn" data-key="location">Location</button></li>
+    <li data-posted=""><a class="job-title" href="https://www.kairoxsys.com/jobs/summer-internships" target="_blank">Summer Internships</a><span class="job-date"></span><span class="job-location" title=""></span></li>
+  </ul>
+</div>
+<div class="company">
+  <div class="company-header">
+    <a class="company-logo-link" href="https://kineticblocks.com/careers" target="_blank"><img class="company-logo" src="https://www.massrobotics.org/wp-content/uploads/2026/10/Kinetic-Blocks-Leo-Terry-1500x700.png" alt="Kinetic Blocks" loading="lazy"></a>
+    <span class="company-name"><a href="https://kineticblocks.com/careers" target="_blank">Kinetic Blocks career page</a></span>
+    <span class="job-count">1 role</span>
+  </div>
+  <p class="company-desc">Kinetic Blocks is a marketplace for commercially licensed, provenance-tracked robot training data, from egocentric human video and teleoperation recordings to robot execution data. Every dataset is quality-scored before it is listed and delivered in LeRobot format with chain-of-custody documentation.</p>
+  <ul class="jobs">
+    <li class="jobs-head"><span class="job-title"></span><button class="sort-btn" data-key="posted">Posted</button><button class="sort-btn" data-key="location">Location</button></li>
+    <li data-posted="2026-10-01"><a class="job-title" href="https://kineticblocks.com/careers/chief-marketing-officer" target="_blank">Chief Marketing Officer</a><span class="job-date">Oct 1, 2026</span><span class="job-location" title="San Francisco, CA">San Francisco</span></li>
+  </ul>
+</div>
+<div class="company">
+  <div class="company-header">
+    <a class="company-logo-link" href="https://ats.rippling.com/kraken-robotics-inc/jobs/" target="_blank"><img class="company-logo" src="https://www.massrobotics.org/wp-content/uploads/2022/09/Untitled-design-2022-09-12T094714.502.png" alt="Kraken Robotics" loading="lazy"></a>
+    <span class="company-name"><a href="https://ats.rippling.com/kraken-robotics-inc/jobs/" target="_blank">Kraken Robotics career page</a></span>
+    <span class="job-count">17 roles</span>
+  </div>
+  <p class="company-desc">Kraken Robotics US Inc is a marine technology company engaged in the design, development and marketing of advanced sensors, software and underwater robotics for unmanned maritime vehicles used in military and commercial applications.</p>
+  <ul class="jobs">
+    <li class="jobs-head"><span class="job-title"></span><button class="sort-btn" data-key="posted">Posted</button><button class="sort-btn" data-key="location">Location</button></li>
+    <li data-posted=""><a class="job-title" href="https://ats.rippling.com/kraken-robotics-inc/jobs/2f495761-358c-443c-a8ab-94c932979f4b" target="_blank">Creative Director</a><span class="job-date"></span><span class="job-location" title="Yateley, United Kingdom">Yateley</span></li>
+    <li data-posted=""><a class="job-title" href="https://ats.rippling.com/kraken-robotics-inc/jobs/2f495761-358c-443c-a8ab-94c932979f4b" target="_blank">Creative Director</a><span class="job-date"></span><span class="job-location" title="Dartmouth, Canada">Dartmouth</span></li>
+    <li data-posted=""><a class="job-title" href="https://ats.rippling.com/kraken-robotics-inc/jobs/e02b2530-ee40-444a-8fcf-b0be53047b0c" target="_blank">Director, Finance</a><span class="job-date"></span><span class="job-location" title="Dartmouth, Canada">Dartmouth</span></li>
+    <li data-posted=""><a class="job-title" href="https://ats.rippling.com/kraken-robotics-inc/jobs/47c4c6af-3146-498d-823c-6fe12ae32360" target="_blank">Executive Assistant</a><span class="job-date"></span><span class="job-location" title="Dartmouth, Canada">Dartmouth</span></li>
+    <li data-posted=""><a class="job-title" href="https://ats.rippling.com/kraken-robotics-inc/jobs/7970fa54-c507-49a4-8af3-6a4890a9097b" target="_blank">Intermediate Electrical Engineer -SeaPower</a><span class="job-date"></span><span class="job-location" title="Mount Pearl, Canada">Mount Pearl</span></li>
+    <li data-posted=""><a class="job-title" href="https://ats.rippling.com/kraken-robotics-inc/jobs/7970fa54-c507-49a4-8af3-6a4890a9097b" target="_blank">Intermediate Electrical Engineer -SeaPower</a><span class="job-date"></span><span class="job-location" title="Dartmouth, Canada">Dartmouth</span></li>
+    <li data-posted=""><a class="job-title" href="https://ats.rippling.com/kraken-robotics-inc/jobs/516ee08a-c79b-4c18-9cf3-fc7698a50c56" target="_blank">Inventory &amp; Logistics Coordinator</a><span class="job-date"></span><span class="job-location" title="Rostock, Germany">Rostock</span></li>
+    <li data-posted=""><a class="job-title" href="https://ats.rippling.com/kraken-robotics-inc/jobs/2b811d91-07b0-4e03-a88f-a50c2d718bbd" target="_blank">Mechanical Design Engineer</a><span class="job-date"></span><span class="job-location" title="Yateley, United Kingdom">Yateley</span></li>
+    <li data-posted=""><a class="job-title" href="https://ats.rippling.com/kraken-robotics-inc/jobs/8876b0e6-8fb1-4c1d-a4f0-504ceec0f632" target="_blank">Payroll Coordinator</a><span class="job-date"></span><span class="job-location" title="Yateley, United Kingdom">Yateley</span></li>
+    <li data-posted=""><a class="job-title" href="https://ats.rippling.com/kraken-robotics-inc/jobs/f9ce654f-3eab-4464-9850-18b489568518" target="_blank">Program Manager, SeaPower</a><span class="job-date"></span><span class="job-location" title="Dartmouth, Canada">Dartmouth</span></li>
+    <li data-posted=""><a class="job-title" href="https://ats.rippling.com/kraken-robotics-inc/jobs/a8f64a27-35a8-4001-8dfa-6197fad67722" target="_blank">Sales &amp; Business Development Manager</a><span class="job-date"></span><span class="job-location" title="Dartmouth, Canada">Dartmouth</span></li>
+    <li data-posted=""><a class="job-title" href="https://ats.rippling.com/kraken-robotics-inc/jobs/010852c1-065d-4dd8-a7c6-f0c851c36c0f" target="_blank">Senior Accountant</a><span class="job-date"></span><span class="job-location" title="Dartmouth, Canada">Dartmouth</span></li>
+    <li data-posted=""><a class="job-title" href="https://ats.rippling.com/kraken-robotics-inc/jobs/4cfb72f7-31b7-48d1-8377-0e4781d5b976" target="_blank">Senior Firmware Developer-SeaPower</a><span class="job-date"></span><span class="job-location" title="Mount Pearl, Canada">Mount Pearl</span></li>
+    <li data-posted=""><a class="job-title" href="https://ats.rippling.com/kraken-robotics-inc/jobs/4cfb72f7-31b7-48d1-8377-0e4781d5b976" target="_blank">Senior Firmware Developer-SeaPower</a><span class="job-date"></span><span class="job-location" title="Canada - Nova Scotia">Canada - Nova Scotia</span></li>
+    <li data-posted=""><a class="job-title" href="https://ats.rippling.com/kraken-robotics-inc/jobs/4cfb72f7-31b7-48d1-8377-0e4781d5b976" target="_blank">Senior Firmware Developer-SeaPower</a><span class="job-date"></span><span class="job-location" title="Canada - Remote">Remote</span></li>
+    <li data-posted=""><a class="job-title" href="https://ats.rippling.com/kraken-robotics-inc/jobs/3ec27aab-88b0-4c08-9f97-e0f1f0b2cd68" target="_blank">Shipping &amp; Receiving Coordinator</a><span class="job-date"></span><span class="job-location" title="Dartmouth, Canada">Dartmouth</span></li>
+    <li data-posted=""><a class="job-title" href="https://ats.rippling.com/kraken-robotics-inc/jobs/5c902756-3e80-4625-8f0d-c53ad5ba71dd" target="_blank">Supply Chain Manager</a><span class="job-date"></span><span class="job-location" title="Rostock, Germany">Rostock</span></li>
+  </ul>
+</div>
+<div class="company">
+  <div class="company-header">
+    <a class="company-logo-link" href="https://www.luminous.solar/careers" target="_blank"><img class="company-logo" src="https://www.massrobotics.org/wp-content/uploads/2024/04/luminous--1500x323.png" alt="Luminous" loading="lazy"></a>
+    <span class="company-name"><a href="https://www.luminous.solar/careers" target="_blank">Luminous career page</a></span>
+    <span class="job-count">4 roles</span>
+  </div>
+  <p class="company-desc">Luminous unlocks scalable solar energy to combat labor and logistics bottlenecks jeopardizing our planet’s trajectory to a more sustainable future. Freeing construction workers from repetitive heavy lifting of solar panels in large solar farm projects, our robot fleets enable faster, safer, and more cost effective installations at scale.</p>
+  <ul class="jobs">
+    <li class="jobs-head"><span class="job-title"></span><button class="sort-btn" data-key="posted">Posted</button><button class="sort-btn" data-key="location">Location</button></li>
+    <li data-posted=""><a class="job-title" href="https://www.luminous.solar/careers/robotics-field-technician" target="_blank">Robotics Field Technician</a><span class="job-date"></span><span class="job-location" title="South Boston, MA">South Boston</span></li>
+    <li data-posted=""><a class="job-title" href="https://www.luminous.solar/careers/vp-of-sales-au" target="_blank">VP of Sales, Australia</a><span class="job-date"></span><span class="job-location" title="Melbourne, Australia">Melbourne</span></li>
+    <li data-posted=""><a class="job-title" href="https://www.luminous.solar/careers/software-co-op-physical-ai" target="_blank">Software Co-op/Intern, Physical AI</a><span class="job-date"></span><span class="job-location" title="South Boston, MA">South Boston</span></li>
+    <li data-posted=""><a class="job-title" href="https://www.luminous.solar/careers/software-co-op-robotics" target="_blank">Software Co-op/Intern, Robotics</a><span class="job-date"></span><span class="job-location" title="South Boston, MA">South Boston</span></li>
+  </ul>
+</div>
+<div class="company">
+  <div class="company-header">
+    <a class="company-logo-link" href="https://maglevaero.com/careers" target="_blank"><img class="company-logo" src="https://www.massrobotics.org/wp-content/uploads/2023/08/MLA-Logo.png" alt="Maglev Aero" loading="lazy"></a>
+    <span class="company-name"><a href="https://maglevaero.com/careers" target="_blank">Maglev Aero career page</a></span>
+    <span class="job-count">2 roles</span>
+  </div>
+  <p class="company-desc">Maglev Aero is quietly building the future of Urban Air Mobility.</p>
+  <ul class="jobs">
+    <li class="jobs-head"><span class="job-title"></span><button class="sort-btn" data-key="posted">Posted</button><button class="sort-btn" data-key="location">Location</button></li>
+    <li data-posted="2026-10-26"><a class="job-title" href="https://jobs.smartrecruiters.com/maglevaeroinc/744000157683689" target="_blank">Engineering Intern – Mechanical, Aerospace (Fall/Winter)</a><span class="job-date">Oct 26, 2026</span><span class="job-location" title="Boston, MA">Boston</span></li>
+    <li data-posted="2026-09-14"><a class="job-title" href="https://jobs.smartrecruiters.com/maglevaeroinc/744000149352914" target="_blank">Principal Aeroacoustics &amp; Aerodynamics Engineer</a><span class="job-date">Sep 14, 2026</span><span class="job-location" title="Boston, MA">Boston</span></li>
+  </ul>
+</div>
+<div class="company">
+  <div class="company-header">
+    <a class="company-logo-link" href="http://mvprobotics.com/join-our-team" target="_blank"><img class="company-logo" src="https://www.massrobotics.org/wp-content/uploads/2022/06/MVP-Robotics-Logo-Black-1500x529.png" alt="MVP Robotics" loading="lazy"></a>
+    <span class="company-name"><a href="http://mvprobotics.com/join-our-team" target="_blank">MVP Robotics career page</a></span>
+    <span class="job-count">7 roles</span>
+  </div>
+  <p class="company-desc">MVP Robotics is providing Robotics Innovation for Sports and Tactical Training: from the football field to the battlefield, MVP is dedicated to creating robotic solutions that enhance training and performance in a more realistic and safer way.</p>
+  <ul class="jobs">
+    <li class="jobs-head"><span class="job-title"></span><button class="sort-btn" data-key="posted">Posted</button><button class="sort-btn" data-key="location">Location</button></li>
+    <li data-posted="2026-07-29"><a class="job-title" href="https://job-boards.greenhouse.io/mvprobotics/jobs/4338969009" target="_blank">Field Support Engineer – Robotic Targets (Camp Bullis)</a><span class="job-date">Jul 29, 2026</span><span class="job-location" title="San Antonio, Texas, United States">San Antonio</span></li>
+    <li data-posted="2026-07-29"><a class="job-title" href="https://job-boards.greenhouse.io/mvprobotics/jobs/4339204009" target="_blank">Field Support Engineer – Robotic Targets (Camp Guernsey)</a><span class="job-date">Jul 29, 2026</span><span class="job-location" title="Guernsey, WY">Guernsey</span></li>
+    <li data-posted="2026-07-29"><a class="job-title" href="https://job-boards.greenhouse.io/mvprobotics/jobs/4339212009" target="_blank">Field Support Engineer – Robotic Targets (Fort Bliss)</a><span class="job-date">Jul 29, 2026</span><span class="job-location" title="El Paso, Texas">El Paso</span></li>
+    <li data-posted="2026-07-29"><a class="job-title" href="https://job-boards.greenhouse.io/mvprobotics/jobs/4338229009" target="_blank">Field Support Technician – Robotic Targets (Camp Bullis)</a><span class="job-date">Jul 29, 2026</span><span class="job-location" title="San Antonio, Texas, United States">San Antonio</span></li>
+    <li data-posted="2026-07-29"><a class="job-title" href="https://job-boards.greenhouse.io/mvprobotics/jobs/4338241009" target="_blank">Field Support Technician – Robotic Targets (Camp Guernsey)</a><span class="job-date">Jul 29, 2026</span><span class="job-location" title="Guernsey, WY">Guernsey</span></li>
+    <li data-posted="2026-07-29"><a class="job-title" href="https://job-boards.greenhouse.io/mvprobotics/jobs/4338262009" target="_blank">Field Support Technician – Robotic Targets (Fort Bliss)</a><span class="job-date">Jul 29, 2026</span><span class="job-location" title="El Paso, Texas">El Paso</span></li>
+    <li data-posted="2026-04-13"><a class="job-title" href="https://job-boards.greenhouse.io/mvprobotics/jobs/4218213009" target="_blank">Robotics Software Engineer</a><span class="job-date">Apr 13, 2026</span><span class="job-location" title="Bradford, Vermont">Bradford</span></li>
+  </ul>
+</div>
+<div class="company">
+  <div class="company-header">
+    <a class="company-logo-link" href="https://revoluterobotics.com/careers" target="_blank"><img class="company-logo" src="https://www.massrobotics.org/wp-content/uploads/2025/01/Logo-RevRob-Color-1500x480.png" alt="Revolute Robotics" loading="lazy"></a>
+    <span class="company-name"><a href="https://revoluterobotics.com/careers" target="_blank">Revolute Robotics career page</a></span>
+    <span class="job-count">3 roles</span>
+  </div>
+  <p class="company-desc">Revolute Robotics builds inspection and surveillance robots for hard-to-reach areas. Our Hybrid Mobility Robot (HMR) switches between driving and flying to collect data where never before possible with mobile robots, improving upon and creating new applications in industrial inspections, private security, public safety, and defense.</p>
+  <ul class="jobs">
+    <li class="jobs-head"><span class="job-title"></span><button class="sort-btn" data-key="posted">Posted</button><button class="sort-btn" data-key="location">Location</button></li>
+    <li data-posted=""><a class="job-title" href="https://revoluterobotics.com/head-engineering" target="_blank">Head of Engineering</a><span class="job-date"></span><span class="job-location" title="Boston, MA">Boston</span></li>
+    <li data-posted=""><a class="job-title" href="https://revoluterobotics.com/control-systems-engineer" target="_blank">Control Systems Engineer</a><span class="job-date"></span><span class="job-location" title="Boston, MA">Boston</span></li>
+    <li data-posted=""><a class="job-title" href="https://revoluterobotics.com/drone-pilot-integration-engineer" target="_blank">Drone Pilot &amp; Integration Engineer</a><span class="job-date"></span><span class="job-location" title="Boston, MA">Boston</span></li>
+  </ul>
+</div>
+<div class="company">
+  <div class="company-header">
+    <a class="company-logo-link" href="https://riibotics.career.greetinghr.com/" target="_blank"><img class="company-logo" src="https://www.massrobotics.org/wp-content/uploads/2026/08/Riibotics_Black-Seungmin-Baek-1500x298.png" alt="Riibotics" loading="lazy"></a>
+    <span class="company-name"><a href="https://riibotics.career.greetinghr.com/" target="_blank">Riibotics career page</a></span>
+    <span class="job-count">7 roles</span>
+  </div>
+  <p class="company-desc">Riibotics builds autonomous forklifts that drop into existing brownfield warehouses — no layout changes, no fixed infrastructure, and no WMS integration required. Our sensor-fusion SLAM and spatial AI deliver millimeter-level precision, so the robots move pallets safely alongside people, deploy in days, and pay for themselves within a year.</p>
+  <ul class="jobs">
+    <li class="jobs-head"><span class="job-title"></span><button class="sort-btn" data-key="posted">Posted</button><button class="sort-btn" data-key="location">Location</button></li>
+    <li data-posted=""><span class="job-title no-link">[경력] Multi-Agent Path Finding Engineer (MAPF)</span><span class="job-date"></span><span class="job-location" title=""></span></li>
+    <li data-posted=""><span class="job-title no-link">[경력] FMS System Engineer</span><span class="job-date"></span><span class="job-location" title=""></span></li>
+    <li data-posted=""><span class="job-title no-link">[전문연구요원] Robot Engineer</span><span class="job-date"></span><span class="job-location" title=""></span></li>
+    <li data-posted=""><span class="job-title no-link">[경력] Robot Behavior Engineer</span><span class="job-date"></span><span class="job-location" title=""></span></li>
+    <li data-posted=""><span class="job-title no-link">[경력] Robot Planning &amp; Control Engineer</span><span class="job-date"></span><span class="job-location" title=""></span></li>
+    <li data-posted=""><span class="job-title no-link">[경력] Robot Perception Engineer</span><span class="job-date"></span><span class="job-location" title=""></span></li>
+    <li data-posted=""><span class="job-title no-link">[경력] SLAM Engineer</span><span class="job-date"></span><span class="job-location" title=""></span></li>
+  </ul>
+</div>
+<div class="company">
+  <div class="company-header">
+    <a class="company-logo-link" href="https://sereact.ai/careers" target="_blank"><img class="company-logo" src="https://www.massrobotics.org/wp-content/uploads/2022/10/220512_sereact_bildwortmarke_verlauf.png" alt="sereact" loading="lazy"></a>
+    <span class="company-name"><a href="https://sereact.ai/careers" target="_blank">sereact career page</a></span>
+    <span class="job-count">47 roles</span>
+  </div>
+  <p class="company-desc">The mission of sereact is to enable robots to work self-reliantly. Through their AI software, machines can perceive their environment, develop intelligent decisions and implement them. This fully automates pick and place processes, making them more efficient, reliable and crisis-resistant.</p>
+  <ul class="jobs">
+    <li class="jobs-head"><span class="job-title"></span><button class="sort-btn" data-key="posted">Posted</button><button class="sort-btn" data-key="location">Location</button></li>
+    <li data-posted="2026-12-21"><a class="job-title" href="https://jobs.ashbyhq.com/sereact/c21154e2-b9a4-4e3c-bb38-5b468b1aac74" target="_blank">Account Executive (m/f/d) - Europe</a><span class="job-date">Dec 21, 2026</span><span class="job-location" title="London (remote)">Remote</span></li>
+    <li data-posted="2026-12-22"><a class="job-title" href="https://jobs.ashbyhq.com/sereact/6b930054-a810-4321-8709-5863474c2ba0" target="_blank">Customer Success Manager - North America</a><span class="job-date">Dec 22, 2026</span><span class="job-location" title="United States (hybrid)">Hybrid</span></li>
+    <li data-posted="2026-02-05"><a class="job-title" href="https://jobs.ashbyhq.com/sereact/5649e368-88e0-4c0f-b263-a007b53b4694" target="_blank">Internship Hardware (m/f/d)</a><span class="job-date">Feb 5, 2026</span><span class="job-location" title="Stuttgart Schockenriedstr. 17 (onsite)">Stuttgart Schockenriedstr. 17</span></li>
+    <li data-posted="2026-02-05"><a class="job-title" href="https://jobs.ashbyhq.com/sereact/816245cb-3d32-4e9c-b647-c75cd40fc487" target="_blank">Internship Strategy &amp; Execution (m/f/d)</a><span class="job-date">Feb 5, 2026</span><span class="job-location" title="Stuttgart Schockenriedstr. 17 (onsite)">Stuttgart Schockenriedstr. 17</span></li>
+    <li data-posted="2026-12-07"><a class="job-title" href="https://jobs.ashbyhq.com/sereact/a8755452-ace3-4d71-bdf1-4659feb43496" target="_blank">Robotics Deployment Engineer (m/f/d)</a><span class="job-date">Dec 7, 2026</span><span class="job-location" title="Stuttgart Schockenriedstr. 17 (onsite)">Stuttgart Schockenriedstr. 17</span></li>
+    <li data-posted="2026-11-20"><a class="job-title" href="https://jobs.ashbyhq.com/sereact/0382e877-5999-47a3-a942-8c710a6d09da" target="_blank">People Ops Lead (m/f/d)</a><span class="job-date">Nov 20, 2026</span><span class="job-location" title="Stuttgart Schockenriedstr. 17 (onsite)">Stuttgart Schockenriedstr. 17</span></li>
+    <li data-posted="2026-12-21"><a class="job-title" href="https://jobs.ashbyhq.com/sereact/3fafeec3-7498-422d-90e4-e90b1cc0249d" target="_blank">Business Development Representative - North America</a><span class="job-date">Dec 21, 2026</span><span class="job-location" title="United States (hybrid)">Hybrid</span></li>
+    <li data-posted="2026-09-21"><a class="job-title" href="https://jobs.ashbyhq.com/sereact/6232c37f-f89a-43bb-ab78-614587eb2e39" target="_blank">Generalist in Logistik &amp; Supply Chain (m/w/d)</a><span class="job-date">Sep 21, 2026</span><span class="job-location" title="Stuttgart Schockenriedstr. 17 (onsite)">Stuttgart Schockenriedstr. 17</span></li>
+    <li data-posted="2026-09-04"><a class="job-title" href="https://jobs.ashbyhq.com/sereact/58f964c5-85e8-498c-820d-002df34cd559" target="_blank">Product Marketing Intern</a><span class="job-date">Sep 4, 2026</span><span class="job-location" title="Stuttgart Schockenriedstr. 17 (hybrid)">Hybrid</span></li>
+    <li data-posted="2026-06-26"><a class="job-title" href="https://jobs.ashbyhq.com/sereact/0a25cbf5-db56-4f5e-81b8-c46b477d247c" target="_blank">Mechanical Engineer (m/f/d)</a><span class="job-date">Jun 26, 2026</span><span class="job-location" title="Stuttgart Schockenriedstr. 17 (onsite)">Stuttgart Schockenriedstr. 17</span></li>
+    <li data-posted="2026-02-05"><a class="job-title" href="https://jobs.ashbyhq.com/sereact/0d1eb70a-12e1-4e0c-b4fe-66b74e0fce16" target="_blank">Strategy &amp; Execution Manager (m/f/d) </a><span class="job-date">Feb 5, 2026</span><span class="job-location" title="Stuttgart Schockenriedstr. 17 (onsite)">Stuttgart Schockenriedstr. 17</span></li>
+    <li data-posted="2026-02-05"><a class="job-title" href="https://jobs.ashbyhq.com/sereact/9a79bf5b-6f9b-4350-859b-6179a450ebc5" target="_blank">Solutions Manager (m/f/d)</a><span class="job-date">Feb 5, 2026</span><span class="job-location" title="Stuttgart Schockenriedstr. 17 (hybrid)">Hybrid</span></li>
+    <li data-posted="2026-09-04"><a class="job-title" href="https://jobs.ashbyhq.com/sereact/7549093b-0918-4136-ac47-81063ded166d" target="_blank">Product Manager Intern (m/f/d) </a><span class="job-date">Sep 4, 2026</span><span class="job-location" title="Stuttgart Schockenriedstr. 17 (hybrid)">Hybrid</span></li>
+    <li data-posted="2026-12-03"><a class="job-title" href="https://jobs.ashbyhq.com/sereact/b141c57e-5f1c-4a9e-b68b-132179905ca6" target="_blank">Account Executive (m/f/d) - Europe</a><span class="job-date">Dec 3, 2026</span><span class="job-location" title="Stuttgart Schockenriedstr. 17 (remote)">Remote</span></li>
+    <li data-posted="2026-09-17"><a class="job-title" href="https://jobs.ashbyhq.com/sereact/7c52a4f8-8cb3-4c2c-bbba-aac885cd426a" target="_blank">Strategic Accounts Manager (m/f/d)</a><span class="job-date">Sep 17, 2026</span><span class="job-location" title="Stuttgart Schockenriedstr. 17; Germany (remote)">Remote</span></li>
+    <li data-posted="2026-03-04"><a class="job-title" href="https://jobs.ashbyhq.com/sereact/3acc6db2-1179-43a7-9738-aa63be36b0ed" target="_blank">Senior Mechanical Engineer (m/f/d)</a><span class="job-date">Mar 4, 2026</span><span class="job-location" title="Stuttgart Schockenriedstr. 17 (onsite)">Stuttgart Schockenriedstr. 17</span></li>
+    <li data-posted="2026-11-04"><a class="job-title" href="https://jobs.ashbyhq.com/sereact/ba87828b-d185-4e85-bc5f-4531392a65c1" target="_blank">Director Solutions (m/f/d)</a><span class="job-date">Nov 4, 2026</span><span class="job-location" title="Stuttgart Schockenriedstr. 17 (onsite)">Stuttgart Schockenriedstr. 17</span></li>
+    <li data-posted="2026-05-04"><a class="job-title" href="https://jobs.ashbyhq.com/sereact/8b4e3c71-bb45-499f-93ad-789db48d8a5c" target="_blank">Finance Leader (m/f/d)</a><span class="job-date">May 4, 2026</span><span class="job-location" title="Stuttgart Schockenriedstr. 17 (hybrid)">Hybrid</span></li>
+    <li data-posted="2026-05-05"><a class="job-title" href="https://jobs.ashbyhq.com/sereact/1cce177d-47c6-4d48-a861-1e827569a406" target="_blank">Director Asset Backed Financing (m/f/d)</a><span class="job-date">May 5, 2026</span><span class="job-location" title="Germany (hybrid)">Hybrid</span></li>
+    <li data-posted="2026-07-08"><a class="job-title" href="https://jobs.ashbyhq.com/sereact/d410b572-0fcd-4283-8856-f1a1dfd95f51" target="_blank">Senior Research Scientist (m/f/d)</a><span class="job-date">Jul 8, 2026</span><span class="job-location" title="Zurich (onsite)">Zurich</span></li>
+    <li data-posted="2026-11-12"><a class="job-title" href="https://jobs.ashbyhq.com/sereact/834e9fe5-4785-4aa4-984c-ae08b05465f4" target="_blank">Procurement Manager US</a><span class="job-date">Nov 12, 2026</span><span class="job-location" title="Boston, Massachusetts (onsite)">Boston</span></li>
+    <li data-posted="2026-09-24"><a class="job-title" href="https://jobs.ashbyhq.com/sereact/dec65d38-2a7f-4a49-bdc4-02741e3590f6" target="_blank">Elektroniker (m/w/d) </a><span class="job-date">Sep 24, 2026</span><span class="job-location" title="Stuttgart Schockenriedstr. 17 (onsite)">Stuttgart Schockenriedstr. 17</span></li>
+    <li data-posted="2026-12-21"><a class="job-title" href="https://jobs.ashbyhq.com/sereact/858f19f0-4765-488c-a1ac-ac10ed77af93" target="_blank">Account Executive - North America</a><span class="job-date">Dec 21, 2026</span><span class="job-location" title="United States (hybrid)">Hybrid</span></li>
+    <li data-posted="2026-12-07"><a class="job-title" href="https://jobs.ashbyhq.com/sereact/a1605a0c-11ab-404f-b426-8ba11ff32266" target="_blank">Hardware Technician US (m/f/d)</a><span class="job-date">Dec 7, 2026</span><span class="job-location" title="Boston, Massachusetts (onsite)">Boston</span></li>
+    <li data-posted="2026-07-20"><a class="job-title" href="https://jobs.ashbyhq.com/sereact/6cdac4ee-0bbb-44f5-a846-c0dbe1ce345a" target="_blank">Internship Teleoperation &amp; Data Labeling </a><span class="job-date">Jul 20, 2026</span><span class="job-location" title="Stuttgart Schockenriedstr. 17 (onsite)">Stuttgart Schockenriedstr. 17</span></li>
+    <li data-posted="2026-12-09"><a class="job-title" href="https://jobs.ashbyhq.com/sereact/425ffeaa-ec37-4a1f-aa8c-e864913546f9" target="_blank">Project Engineer - Robotic Cells</a><span class="job-date">Dec 9, 2026</span><span class="job-location" title="Stuttgart Schockenriedstr. 17 (hybrid)">Hybrid</span></li>
+    <li data-posted="2026-06-15"><a class="job-title" href="https://jobs.ashbyhq.com/sereact/65eec16e-7bd0-4362-bd7c-b8a58473d275" target="_blank">Product Marketing Manager</a><span class="job-date">Jun 15, 2026</span><span class="job-location" title="Stuttgart Schockenriedstr. 17 (hybrid)">Hybrid</span></li>
+    <li data-posted="2026-08-06"><a class="job-title" href="https://jobs.ashbyhq.com/sereact/c340239b-e7fd-462d-b323-8fadbf572b39" target="_blank">Teleoperation Trainer (m/f/d)</a><span class="job-date">Aug 6, 2026</span><span class="job-location" title="Germany (onsite)">Germany</span></li>
+    <li data-posted="2026-12-08"><a class="job-title" href="https://jobs.ashbyhq.com/sereact/c3003bd7-e099-4d71-8ef2-5b77ef11faeb" target="_blank">Core Robotics Engineer</a><span class="job-date">Dec 8, 2026</span><span class="job-location" title="Boston, Massachusetts">Boston</span></li>
+    <li data-posted="2026-10-20"><a class="job-title" href="https://jobs.ashbyhq.com/sereact/c0c87e1f-039b-4f01-8dab-e390e1853c82" target="_blank">Senior Support Engineer </a><span class="job-date">Oct 20, 2026</span><span class="job-location" title="Boston, Massachusetts (remote)">Remote</span></li>
+    <li data-posted="2026-11-09"><a class="job-title" href="https://jobs.ashbyhq.com/sereact/d4623c12-b28f-46dc-a9ef-7ec776becf2a" target="_blank">Operations Manager (m/f/d)</a><span class="job-date">Nov 9, 2026</span><span class="job-location" title="Stuttgart Schockenriedstr. 17 (hybrid)">Hybrid</span></li>
+    <li data-posted="2026-08-18"><a class="job-title" href="https://jobs.ashbyhq.com/sereact/f9e8a75d-5d01-4ff2-a968-5e066ea395f2" target="_blank">Teleoperation Engineer</a><span class="job-date">Aug 18, 2026</span><span class="job-location" title="Boston, Massachusetts (onsite)">Boston</span></li>
+    <li data-posted="2026-09-28"><a class="job-title" href="https://jobs.ashbyhq.com/sereact/24f2048a-4342-49d1-97ec-dcfe7ce9f92e" target="_blank">Mechaniker / Mechatroniker (m/w/d) – Robotersysteme</a><span class="job-date">Sep 28, 2026</span><span class="job-location" title="Stuttgart Schockenriedstr. 17 (onsite)">Stuttgart Schockenriedstr. 17</span></li>
+    <li data-posted="2026-08-25"><a class="job-title" href="https://jobs.ashbyhq.com/sereact/c6316a22-37f5-4ed0-8be1-cc46f06073b4" target="_blank">Product Designer (m/f/d)</a><span class="job-date">Aug 25, 2026</span><span class="job-location" title="Stuttgart Schockenriedstr. 17 (hybrid)">Hybrid</span></li>
+    <li data-posted="2026-08-25"><a class="job-title" href="https://jobs.ashbyhq.com/sereact/d9b3b7a1-fb7a-4c83-a77d-106912cfa5f6" target="_blank">Industrial Designer</a><span class="job-date">Aug 25, 2026</span><span class="job-location" title="Stuttgart Schockenriedstr. 17 (hybrid)">Hybrid</span></li>
+    <li data-posted="2026-11-12"><a class="job-title" href="https://jobs.ashbyhq.com/sereact/5fa4e1a3-9fc7-437a-b2c6-71dcba8801f7" target="_blank">Lagerist / Lagermitarbeiter (m/f/d)</a><span class="job-date">Nov 12, 2026</span><span class="job-location" title="Stuttgart Schockenriedstr. 17 (hybrid)">Hybrid</span></li>
+    <li data-posted="2026-09-16"><a class="job-title" href="https://jobs.ashbyhq.com/sereact/9134861b-4bd8-41ea-b28e-dd590bf7562e" target="_blank">Robotic Systems &amp; Reliability Engineer (m/f/d)</a><span class="job-date">Sep 16, 2026</span><span class="job-location" title="Germany (hybrid)">Hybrid</span></li>
+    <li data-posted="2026-11-18"><a class="job-title" href="https://jobs.ashbyhq.com/sereact/c1cf71a2-de2c-47af-b255-995aeef292a0" target="_blank">Procurement Specialist US</a><span class="job-date">Nov 18, 2026</span><span class="job-location" title="Boston, Massachusetts">Boston</span></li>
+    <li data-posted="2026-10-13"><a class="job-title" href="https://jobs.ashbyhq.com/sereact/f585585b-9161-4586-95a6-0b72f052d944" target="_blank">Member of Technical Staff (m/f/d)</a><span class="job-date">Oct 13, 2026</span><span class="job-location" title="Zurich; Stuttgart Schockenriedstr. 17 (onsite)">Multiple</span></li>
+    <li data-posted="2026-10-22"><a class="job-title" href="https://jobs.ashbyhq.com/sereact/1c0d95eb-62a4-4b65-8047-b4ff36d0c13e" target="_blank">Chief Science Officer (m/f/d)</a><span class="job-date">Oct 22, 2026</span><span class="job-location" title="Stuttgart Schockenriedstr. 17; Zurich; Boston, Massachusetts (remote)">Remote</span></li>
+    <li data-posted="2026-11-04"><a class="job-title" href="https://jobs.ashbyhq.com/sereact/d613fab7-a23b-44da-872f-49aadc20ec53" target="_blank">Product Marketing Manager</a><span class="job-date">Nov 4, 2026</span><span class="job-location" title="Boston, Massachusetts (hybrid)">Hybrid</span></li>
+    <li data-posted="2026-11-06"><a class="job-title" href="https://jobs.ashbyhq.com/sereact/e3657c3e-1d11-4514-b838-28551f8e6bc0" target="_blank">Finance &amp; Accounting Manager (m/f/d)</a><span class="job-date">Nov 6, 2026</span><span class="job-location" title="Stuttgart Schockenriedstr. 17 (onsite)">Stuttgart Schockenriedstr. 17</span></li>
+    <li data-posted="2026-11-13"><a class="job-title" href="https://jobs.ashbyhq.com/sereact/54bf11b9-e879-4ec6-ad9a-d0049ba8cccf" target="_blank">Robotics Project Manager (m/f/d)</a><span class="job-date">Nov 13, 2026</span><span class="job-location" title="Stuttgart Schockenriedstr. 17 (hybrid)">Hybrid</span></li>
+    <li data-posted="2026-11-16"><a class="job-title" href="https://jobs.ashbyhq.com/sereact/c39798b1-2da5-441d-9b12-c2743b473341" target="_blank">Founder Brand &amp; Thought Leadership Lead (US)</a><span class="job-date">Nov 16, 2026</span><span class="job-location" title="San Francisco, California (remote)">Remote</span></li>
+    <li data-posted="2026-11-17"><a class="job-title" href="https://jobs.ashbyhq.com/sereact/6c550454-1365-4ac1-ab63-db2281806b61" target="_blank">Internship Teleoperation - Switzerland </a><span class="job-date">Nov 17, 2026</span><span class="job-location" title="St. Gallen, Switzerland (onsite)">St. Gallen</span></li>
+    <li data-posted="2026-11-30"><a class="job-title" href="https://jobs.ashbyhq.com/sereact/66e3b240-9f1d-4ab1-8911-297df65cb5b8" target="_blank">R&amp;D Intern – Humanoid Robotics &amp; Physical AI</a><span class="job-date">Nov 30, 2026</span><span class="job-location" title="Stuttgart Schockenriedstr. 17 (hybrid)">Hybrid</span></li>
+    <li data-posted="2026-12-04"><a class="job-title" href="https://jobs.ashbyhq.com/sereact/34641947-9401-44fb-a80c-852ce8de455d" target="_blank">Director of Robotics Performance, EU</a><span class="job-date">Dec 4, 2026</span><span class="job-location" title="Stuttgart Schockenriedstr. 17 (hybrid)">Hybrid</span></li>
+  </ul>
+</div>
+<div class="company">
+  <div class="company-header">
+    <a class="company-logo-link" href="https://www.tennibot.com/careers/" target="_blank"><img class="company-logo" src="https://www.massrobotics.org/wp-content/uploads/2022/06/tennibot_logo_transparentbg.png" alt="Tennibot" loading="lazy"></a>
+    <span class="company-name"><a href="https://www.tennibot.com/careers/" target="_blank">Tennibot career page</a></span>
+    <span class="job-count">7 roles</span>
+  </div>
+  <p class="company-desc">Tennibot is the World’s first robotic tennis ball collector. Tennibot perfectly integrates computer vision and artificial intelligence to save tennis players, coaches &amp; clubs a lot of wasted time &amp; effort.</p>
+  <ul class="jobs">
+    <li class="jobs-head"><span class="job-title"></span><button class="sort-btn" data-key="posted">Posted</button><button class="sort-btn" data-key="location">Location</button></li>
+    <li data-posted=""><a class="job-title" href="https://www.tennibot.com/job?id=a0c62fae-e2cc-45f5-a521-ef755b60214d&title=Social Media Intern" target="_blank">Social Media Intern</a><span class="job-date"></span><span class="job-location" title=""></span></li>
+    <li data-posted=""><a class="job-title" href="https://www.tennibot.com/job?id=96633f66-7591-43ba-a6e0-2a6393a39787&title=Manufacturing & Supply Chain Intern" target="_blank">Manufacturing &amp; Supply Chain Intern</a><span class="job-date"></span><span class="job-location" title=""></span></li>
+    <li data-posted=""><a class="job-title" href="https://www.tennibot.com/job?id=db986b3a-a52e-45ab-95b6-3f32db96016e&title=Deep Learning Engineer" target="_blank">Deep Learning Engineer</a><span class="job-date"></span><span class="job-location" title=""></span></li>
+    <li data-posted=""><a class="job-title" href="https://www.tennibot.com/job?id=a0e5420c-72e9-4e2f-aab6-f834721fa97d&title=Electrical Engineer" target="_blank">Electrical Engineer</a><span class="job-date"></span><span class="job-location" title=""></span></li>
+    <li data-posted=""><a class="job-title" href="https://www.tennibot.com/job?id=95d856cb-bfe4-4b00-a886-bce9107d91a2&title=Mechanical Engineer" target="_blank">Mechanical Engineer</a><span class="job-date"></span><span class="job-location" title=""></span></li>
+    <li data-posted=""><a class="job-title" href="https://www.tennibot.com/job?id=ec0f3e77-2920-431e-8037-d6f7c3388443&title=Computer Vision Software Intern" target="_blank">Computer Vision Software Intern</a><span class="job-date"></span><span class="job-location" title=""></span></li>
+    <li data-posted=""><a class="job-title" href="https://www.tennibot.com/job?id=aea5ec9e-164d-43b5-83b0-879a39ac7598&title=Robotics Engineering Intern" target="_blank">Robotics Engineering Intern</a><span class="job-date"></span><span class="job-location" title=""></span></li>
+  </ul>
+</div>
+<div class="company">
+  <div class="company-header">
+    <a class="company-logo-link" href="https://tutorintelligence.com/careers" target="_blank"><img class="company-logo" src="https://www.massrobotics.org/wp-content/uploads/2023/08/Logo-Black-on-transparent-1500x511.png" alt="Tutor Intelligence" loading="lazy"></a>
+    <span class="company-name"><a href="https://tutorintelligence.com/careers" target="_blank">Tutor Intelligence career page</a></span>
+    <span class="job-count">67 roles</span>
+  </div>
+  <p class="company-desc">Tutor Intelligence is bringing next-level autonomy to robot arms, democratizing pick &amp; place automation for warehousing and beyond.</p>
+  <ul class="jobs">
+    <li class="jobs-head"><span class="job-title"></span><button class="sort-btn" data-key="posted">Posted</button><button class="sort-btn" data-key="location">Location</button></li>
+    <li data-posted="2026-11-20"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/917d6418-9336-44e3-bff1-40daa924ab82" target="_blank">Account Executive</a><span class="job-date">Nov 20, 2026</span><span class="job-location" title="Dallas–Fort Worth, TX (remote)">Remote</span></li>
+    <li data-posted="2026-11-20"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/97d328af-683f-43fd-81a1-2eec8cfe6da0" target="_blank">Account Executive</a><span class="job-date">Nov 20, 2026</span><span class="job-location" title="Atlanta, GA (remote)">Remote</span></li>
+    <li data-posted="2026-11-20"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/bf949eaf-146c-4356-832a-25901f127167" target="_blank">Account Executive</a><span class="job-date">Nov 20, 2026</span><span class="job-location" title="Chicago, IL (remote)">Remote</span></li>
+    <li data-posted="2026-11-20"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/39bceb7b-2b63-48f8-903e-82b47892ca7f" target="_blank">Account Executive</a><span class="job-date">Nov 20, 2026</span><span class="job-location" title="Watertown, MA (onsite)">Watertown</span></li>
+    <li data-posted="2026-12-07"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/ceb44924-2fed-4596-92e7-df80942486b3" target="_blank">Enterprise Sales Director</a><span class="job-date">Dec 7, 2026</span><span class="job-location" title="Chicago, IL (remote)">Remote</span></li>
+    <li data-posted="2026-11-05"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/63167344-839f-44de-8aec-02df3605b006" target="_blank">Finance Engineer/Builder</a><span class="job-date">Nov 5, 2026</span><span class="job-location" title="Watertown, MA (onsite)">Watertown</span></li>
+    <li data-posted="2026-11-03"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/92d99aea-d0ce-4c81-ad90-cfb006b8998f" target="_blank">Field Reliability Engineer</a><span class="job-date">Nov 3, 2026</span><span class="job-location" title="Watertown, MA (onsite)">Watertown</span></li>
+    <li data-posted="2026-10-28"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/3690432c-6da0-425a-ba48-17c49495929e" target="_blank">Robotics Product Marketing Lead</a><span class="job-date">Oct 28, 2026</span><span class="job-location" title="Watertown, MA (onsite)">Watertown</span></li>
+    <li data-posted="2026-10-28"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/2a71c975-0e18-4a6b-9034-92544373ca8a" target="_blank">Account Executive</a><span class="job-date">Oct 28, 2026</span><span class="job-location" title="Los Angeles, CA (remote)">Remote</span></li>
+    <li data-posted="2026-11-02"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/ab972c9c-96d9-4dfe-9f34-a0e366528379" target="_blank">Software Engineer, Robotics</a><span class="job-date">Nov 2, 2026</span><span class="job-location" title="Watertown, MA (onsite)">Watertown</span></li>
+    <li data-posted="2026-11-07"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/f6590f58-d7af-40fd-ac9b-af2aed26963d" target="_blank">Senior Research Engineer, Infrastructure</a><span class="job-date">Nov 7, 2026</span><span class="job-location" title="Watertown, MA (onsite)">Watertown</span></li>
+    <li data-posted="2026-11-02"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/593acd15-36d6-4467-b144-84ae4b8a9acf" target="_blank">Controls Engineer, Robotics</a><span class="job-date">Nov 2, 2026</span><span class="job-location" title="Watertown, MA (onsite)">Watertown</span></li>
+    <li data-posted="2026-10-28"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/a28dfe3a-0f8d-40ea-b502-1c22e97be1ed" target="_blank">Head of Marketing</a><span class="job-date">Oct 28, 2026</span><span class="job-location" title="Watertown, MA (onsite)">Watertown</span></li>
+    <li data-posted="2026-11-02"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/3409e03b-2c28-41c5-bceb-5dd2096f2cbe" target="_blank">Electrical Engineer, Robotics</a><span class="job-date">Nov 2, 2026</span><span class="job-location" title="Watertown, MA (onsite)">Watertown</span></li>
+    <li data-posted="2026-10-30"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/b7609e11-e421-4526-a9d9-ef095ad83996" target="_blank">Supply Chain Manager</a><span class="job-date">Oct 30, 2026</span><span class="job-location" title="Watertown, MA (onsite)">Watertown</span></li>
+    <li data-posted="2026-11-02"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/50653fae-0e41-4f27-901f-748a228a9bd5" target="_blank">Mechanical Engineer, Robotics</a><span class="job-date">Nov 2, 2026</span><span class="job-location" title="Watertown, MA (onsite)">Watertown</span></li>
+    <li data-posted="2026-10-28"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/f21e1043-b65c-46fe-a3ba-dd1ad35ec3da" target="_blank">Enterprise Sales Director</a><span class="job-date">Oct 28, 2026</span><span class="job-location" title="Watertown, MA (onsite)">Watertown</span></li>
+    <li data-posted="2026-10-28"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/df00a4c3-f521-4f5a-a066-16cc687052cf" target="_blank">Strategic Accounts Development Manager</a><span class="job-date">Oct 28, 2026</span><span class="job-location" title="Watertown, MA (onsite)">Watertown</span></li>
+    <li data-posted="2026-11-15"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/d6aea7c8-f76a-436f-9bcc-ff38f4f8f192" target="_blank">Production Supervisor - Robotics Assembly (2nd Shift)</a><span class="job-date">Nov 15, 2026</span><span class="job-location" title="Watertown, MA (onsite)">Watertown</span></li>
+    <li data-posted="2026-11-02"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/326065e9-2d2b-4e7c-bccf-2fd994adcbed" target="_blank">Senior IT &amp; Security Engineer</a><span class="job-date">Nov 2, 2026</span><span class="job-location" title="Watertown, MA (onsite)">Watertown</span></li>
+    <li data-posted="2026-11-07"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/b052810f-df1a-453f-ac60-42ba64e44087" target="_blank">Senior Software Engineer, Robotics</a><span class="job-date">Nov 7, 2026</span><span class="job-location" title="Watertown, MA (onsite)">Watertown</span></li>
+    <li data-posted="2026-11-09"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/0e4b793a-00d0-4dcf-a003-59e6c23f9d14" target="_blank">Recruiter - Hardware, Manufacturing &amp; Technical Support</a><span class="job-date">Nov 9, 2026</span><span class="job-location" title="Watertown, MA (onsite)">Watertown</span></li>
+    <li data-posted="2026-11-08"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/36b021b8-eb90-4eae-9536-1a994c02f4fa" target="_blank">Manufacturing Test Engineer – Robotics</a><span class="job-date">Nov 8, 2026</span><span class="job-location" title="Watertown, MA (onsite)">Watertown</span></li>
+    <li data-posted="2026-11-07"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/3593feb9-865c-427a-ab5a-dbaac7f78b94" target="_blank">Research Scientist, Robotics</a><span class="job-date">Nov 7, 2026</span><span class="job-location" title="Watertown, MA (onsite)">Watertown</span></li>
+    <li data-posted="2026-10-31"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/dbe340ea-bd72-4b8a-ac40-156aa42486f6" target="_blank">Not seeing a role that fits you?</a><span class="job-date">Oct 31, 2026</span><span class="job-location" title="Watertown, MA (onsite)">Watertown</span></li>
+    <li data-posted="2026-11-07"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/15525665-1003-41ce-8278-fcc7bac30101" target="_blank">Senior/Staff Software Engineer, Platform</a><span class="job-date">Nov 7, 2026</span><span class="job-location" title="Watertown, MA (onsite)">Watertown</span></li>
+    <li data-posted="2026-10-28"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/5918d3c0-fe80-4b19-a52d-a0ca4689e5a5" target="_blank">Customer Success Manager</a><span class="job-date">Oct 28, 2026</span><span class="job-location" title="Watertown, MA (onsite)">Watertown</span></li>
+    <li data-posted="2026-10-30"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/1fb30ec2-8b2a-44f9-b8ce-27e8b7dd1155" target="_blank">Lead Hardware Engineer – Production</a><span class="job-date">Oct 30, 2026</span><span class="job-location" title="Watertown, MA (onsite)">Watertown</span></li>
+    <li data-posted="2026-11-07"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/acf788e2-d789-4ce8-8288-b691a4ec840b" target="_blank">Senior Electrical Engineer, Research Hardware</a><span class="job-date">Nov 7, 2026</span><span class="job-location" title="Watertown, MA (onsite)">Watertown</span></li>
+    <li data-posted="2026-10-28"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/c41273b1-38ec-43a1-a126-24f4dc708050" target="_blank">Customer Support Specialist (Tutor)</a><span class="job-date">Oct 28, 2026</span><span class="job-location" title="Watertown, MA (onsite)">Watertown</span></li>
+    <li data-posted="2026-10-28"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/9d53a66a-7a90-4466-aa05-3c7264a7090c" target="_blank">Robotics Maintenance &amp; Field Service Technician II / III - South</a><span class="job-date">Oct 28, 2026</span><span class="job-location" title="Dallas–Fort Worth, TX (remote)">Remote</span></li>
+    <li data-posted="2026-10-28"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/ecf787ee-0c17-4de3-9ac4-02104dff9b9a" target="_blank">Robotics Maintenance &amp; Field Service Technician II / III - Mid Atlantic</a><span class="job-date">Oct 28, 2026</span><span class="job-location" title="Philadelphia, PA (remote)">Remote</span></li>
+    <li data-posted="2026-10-28"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/279ac3d2-c074-4770-a56a-feee7e80288b" target="_blank">Sales Development Representative (SDR)</a><span class="job-date">Oct 28, 2026</span><span class="job-location" title="Watertown, MA (onsite)">Watertown</span></li>
+    <li data-posted="2026-10-30"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/5d669374-bdd6-45a1-8b7c-5ca393f29233" target="_blank">Technical Support Engineer (Robotics)</a><span class="job-date">Oct 30, 2026</span><span class="job-location" title="Watertown, MA (onsite)">Watertown</span></li>
+    <li data-posted="2026-11-05"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/7e5b1747-355c-42a2-b7e5-a3bfca912c21" target="_blank">GTM Engineer/Builder</a><span class="job-date">Nov 5, 2026</span><span class="job-location" title="Watertown, MA (onsite)">Watertown</span></li>
+    <li data-posted="2026-11-04"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/a36ade25-12db-4f7f-98d9-7134fec18301" target="_blank">Senior Technical Program Manager</a><span class="job-date">Nov 4, 2026</span><span class="job-location" title="Watertown, MA (onsite)">Watertown</span></li>
+    <li data-posted="2026-10-28"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/1719453b-1e9a-4925-8a4c-a6a38f1b802e" target="_blank">Robotics Deployment Manager</a><span class="job-date">Oct 28, 2026</span><span class="job-location" title="Watertown, MA (onsite)">Watertown</span></li>
+    <li data-posted="2026-11-05"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/8919c0ca-438a-4c5d-9927-3c2c3ddfca8f" target="_blank">Technical Program Manager, Fleet Reliability</a><span class="job-date">Nov 5, 2026</span><span class="job-location" title="Watertown, MA (onsite)">Watertown</span></li>
+    <li data-posted="2026-10-30"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/55bb35cb-dba1-4e78-96d9-3a4503d1fe43" target="_blank">Support Manager</a><span class="job-date">Oct 30, 2026</span><span class="job-location" title="Watertown, MA (onsite)">Watertown</span></li>
+    <li data-posted="2026-10-28"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/bde6251c-353b-4a23-8cb0-f5a1feb42508" target="_blank">Robotics Maintenance &amp; Field Service Technician II / III - South East</a><span class="job-date">Oct 28, 2026</span><span class="job-location" title="Atlanta, GA (remote)">Remote</span></li>
+    <li data-posted="2026-11-08"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/859c8c0c-6738-4457-9f47-0a980386ee4e" target="_blank">Robotics Technician II/III – Test &amp; Troubleshooting</a><span class="job-date">Nov 8, 2026</span><span class="job-location" title="Watertown, MA (onsite)">Watertown</span></li>
+    <li data-posted="2026-11-07"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/a60d0ac1-9c66-4e55-ae99-76eb3232d3b3" target="_blank">Senior Research Engineer, Robotics</a><span class="job-date">Nov 7, 2026</span><span class="job-location" title="Watertown, MA (onsite)">Watertown</span></li>
+    <li data-posted="2026-10-31"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/b89db175-373a-4efe-bb63-d9811ded3e00" target="_blank">Not seeing a role that fits you? (San Francisco, CA)</a><span class="job-date">Oct 31, 2026</span><span class="job-location" title="San Francisco, CA (onsite)">San Francisco</span></li>
+    <li data-posted="2026-10-28"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/7eaf36a7-6684-488c-b49f-12ef5222ffc8" target="_blank">Robotics Maintenance &amp; Field Service Technician II / III - MidWest</a><span class="job-date">Oct 28, 2026</span><span class="job-location" title="Chicago, IL (remote)">Remote</span></li>
+    <li data-posted="2026-11-07"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/3d3fee15-4f70-4c03-a0a6-0acc0054efb3" target="_blank">Senior Research Engineer, Computer Vision</a><span class="job-date">Nov 7, 2026</span><span class="job-location" title="Watertown, MA (onsite)">Watertown</span></li>
+    <li data-posted="2026-10-31"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/b0620432-1995-4406-9089-c59f16b57a7a" target="_blank">Strategic Projects Associate (San Francisco, CA)</a><span class="job-date">Oct 31, 2026</span><span class="job-location" title="San Francisco, CA (onsite)">San Francisco</span></li>
+    <li data-posted="2026-11-02"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/f1bf56c5-910b-4c6d-84b3-344e7fe3a9e7" target="_blank">Software Engineer, Robotics Infrastructure</a><span class="job-date">Nov 2, 2026</span><span class="job-location" title="Watertown, MA (onsite)">Watertown</span></li>
+    <li data-posted="2026-11-16"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/ca851e37-29a8-4697-8fa2-748eb3add7a2" target="_blank">Production Program Manager – Robotics Assembly</a><span class="job-date">Nov 16, 2026</span><span class="job-location" title="Watertown, MA (onsite)">Watertown</span></li>
+    <li data-posted="2026-11-16"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/4dd00dd8-54ac-4595-a2ae-9efe92c49e27" target="_blank">Sourcing / Component Engineer</a><span class="job-date">Nov 16, 2026</span><span class="job-location" title="Watertown, MA (onsite)">Watertown</span></li>
+    <li data-posted="2026-11-23"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/7db52092-04ec-49f7-9859-97fab9f1926b" target="_blank">Strategic Growth Lead</a><span class="job-date">Nov 23, 2026</span><span class="job-location" title="Watertown, MA (onsite)">Watertown</span></li>
+    <li data-posted="2026-11-24"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/96527aae-2b79-4f72-96eb-d6b91e0b50ab" target="_blank">Manufacturing Process Design Engineer</a><span class="job-date">Nov 24, 2026</span><span class="job-location" title="Watertown, MA (onsite)">Watertown</span></li>
+    <li data-posted="2026-11-25"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/47c168a0-c3aa-416b-9ab4-74bf5139297a" target="_blank">Senior Electrical Manufacturing Engineer</a><span class="job-date">Nov 25, 2026</span><span class="job-location" title="Watertown, MA (onsite)">Watertown</span></li>
+    <li data-posted="2026-11-24"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/459f073f-4f4e-45d3-abdf-805bb7184567" target="_blank">Robotics Maintenance &amp; Field Service Technician II / III - Detroit, MI</a><span class="job-date">Nov 24, 2026</span><span class="job-location" title="Detroit, MI (remote)">Remote</span></li>
+    <li data-posted="2026-11-24"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/0fda4890-b5b7-4f10-bbc2-c14dcf19cca6" target="_blank">Robotics Maintenance &amp; Field Service Technician II / III - Allentown, PA</a><span class="job-date">Nov 24, 2026</span><span class="job-location" title="Allentown, PA (remote)">Remote</span></li>
+    <li data-posted="2026-11-30"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/1f208ebc-6552-4412-8ef8-d121461692ca" target="_blank">Strategy &amp; Operations Manager, People</a><span class="job-date">Nov 30, 2026</span><span class="job-location" title="Watertown, MA (onsite)">Watertown</span></li>
+    <li data-posted="2026-11-30"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/2713e554-9de5-4d19-bfa6-f71ce27f1447" target="_blank">Benefits &amp; Compliance Manager</a><span class="job-date">Nov 30, 2026</span><span class="job-location" title="Watertown, MA (onsite)">Watertown</span></li>
+    <li data-posted="2026-12-07"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/201b48dc-8a4e-4b5b-bf6b-e358d67ece95" target="_blank">Enterprise Sales Director</a><span class="job-date">Dec 7, 2026</span><span class="job-location" title="Los Angeles, CA (remote)">Remote</span></li>
+    <li data-posted="2026-12-07"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/437dbc78-2554-4ed9-a2d6-2d57524410ef" target="_blank">Enterprise Sales Director</a><span class="job-date">Dec 7, 2026</span><span class="job-location" title="Dallas–Fort Worth, TX (remote)">Remote</span></li>
+    <li data-posted="2026-12-07"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/c6c454c0-0358-4ea3-bb8d-69587ae45129" target="_blank">Enterprise Sales Director</a><span class="job-date">Dec 7, 2026</span><span class="job-location" title="Atlanta, GA (remote)">Remote</span></li>
+    <li data-posted="2026-12-07"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/b71c0740-cab6-4ba2-8047-f47f66495c94" target="_blank">Sales Development Representative</a><span class="job-date">Dec 7, 2026</span><span class="job-location" title="Atlanta, GA (remote)">Remote</span></li>
+    <li data-posted="2026-12-11"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/8653184b-6d2c-4494-94d2-bef36767c7cd" target="_blank">Member of Technical Staff, Agentic Hardware Design</a><span class="job-date">Dec 11, 2026</span><span class="job-location" title="Watertown, MA (onsite)">Watertown</span></li>
+    <li data-posted="2026-12-09"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/ed865711-1689-4710-9f3f-a91334c916ad" target="_blank">Senior Customer Success Manager</a><span class="job-date">Dec 9, 2026</span><span class="job-location" title="Watertown, MA (onsite)">Watertown</span></li>
+    <li data-posted="2026-12-09"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/54affc99-f62a-4263-b440-9e675ccb6960" target="_blank">Senior Robotics Deployment Manager</a><span class="job-date">Dec 9, 2026</span><span class="job-location" title="Watertown, MA (onsite)">Watertown</span></li>
+    <li data-posted="2026-12-17"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/479504ab-9055-418c-aa93-10afce6a3456" target="_blank">Customer Support Specialist (Tutor)</a><span class="job-date">Dec 17, 2026</span><span class="job-location" title="Watertown, MA (onsite)">Watertown</span></li>
+    <li data-posted="2026-12-20"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/e735c679-a9da-4b3b-acf1-59e92e30a6d8" target="_blank">Mechanical Engineer, Robotics (Early Career)</a><span class="job-date">Dec 20, 2026</span><span class="job-location" title="Watertown, MA (onsite)">Watertown</span></li>
+    <li data-posted="2026-12-20"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/ce897be6-e6e5-417f-990f-1021f2e534e1" target="_blank">Electrical Engineer, Robotics (Early Career)</a><span class="job-date">Dec 20, 2026</span><span class="job-location" title="Watertown, MA (onsite)">Watertown</span></li>
+    <li data-posted="2026-12-19"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/f7102b56-933a-4686-b0e0-e771f6434a3b" target="_blank">Technical Recruiter</a><span class="job-date">Dec 19, 2026</span><span class="job-location" title="Watertown, MA (onsite)">Watertown</span></li>
+  </ul>
+</div>
+<div class="company">
+  <div class="company-header">
+    <a class="company-logo-link" href="https://www.whelix.co/careers" target="_blank"><img class="company-logo" src="https://www.massrobotics.org/wp-content/uploads/2025/02/whelix_horizontal-black-1-1500x382.png" alt="Whelix" loading="lazy"></a>
+    <span class="company-name"><a href="https://www.whelix.co/careers" target="_blank">Whelix career page</a></span>
+    <span class="job-count">10 roles</span>
+  </div>
+  <p class="company-desc">Whelix (formerly Mito Robotics) is building intelligent and accessible robots to accelerate life science research through wet lab automation. Our first focus is solving one of the most manual and repetitive bottlenecks in the lab — cell culture — a process that often suffers from poor standardization and limited scalability. By automating cell culture with intelligent robotics, Whelix empowers scientists to achieve faster, more reproducible, and more scalable discoveries.</p>
+  <ul class="jobs">
+    <li class="jobs-head"><span class="job-title"></span><button class="sort-btn" data-key="posted">Posted</button><button class="sort-btn" data-key="location">Location</button></li>
+    <li data-posted=""><a class="job-title" href="https://www.whelix.co/careers/11-associate-scientist" target="_blank">Associate Scientist</a><span class="job-date"></span><span class="job-location" title="Boston, MA (onsite)">Boston</span></li>
+    <li data-posted=""><a class="job-title" href="https://www.whelix.co/careers/10-robotics-engineering-intern-summer-2027" target="_blank">Robotics Engineering Intern (Summer 2027)</a><span class="job-date"></span><span class="job-location" title="Boston, MA (onsite)">Boston</span></li>
+    <li data-posted=""><a class="job-title" href="https://www.whelix.co/careers/9-mechanical-engineering-intern-summer-2027" target="_blank">Mechanical Engineering Intern (Summer 2027)</a><span class="job-date"></span><span class="job-location" title="Boston, MA (onsite)">Boston</span></li>
+    <li data-posted=""><a class="job-title" href="https://www.whelix.co/careers/8-robotics-engineering-co-op-spring-2027" target="_blank">Robotics Engineering Co-op (Spring 2027)</a><span class="job-date"></span><span class="job-location" title="Boston, MA (onsite)">Boston</span></li>
+    <li data-posted=""><a class="job-title" href="https://www.whelix.co/careers/7-mechanical-engineering-co-op-spring-2027" target="_blank">Mechanical Engineering Co-op (Spring 2027)</a><span class="job-date"></span><span class="job-location" title="Boston, MA (onsite)">Boston</span></li>
+    <li data-posted=""><a class="job-title" href="https://www.whelix.co/careers/6-electrical-engineer" target="_blank">Electrical Engineer</a><span class="job-date"></span><span class="job-location" title="Boston, MA (onsite)">Boston</span></li>
+    <li data-posted=""><a class="job-title" href="https://www.whelix.co/careers/5-robotics-engineer" target="_blank">Robotics Engineer</a><span class="job-date"></span><span class="job-location" title="Boston, MA (onsite)">Boston</span></li>
+    <li data-posted=""><a class="job-title" href="https://www.whelix.co/careers/4-mechanical-engineer" target="_blank">Mechanical Engineer</a><span class="job-date"></span><span class="job-location" title="Boston, MA (onsite)">Boston</span></li>
+    <li data-posted=""><a class="job-title" href="https://www.whelix.co/careers/3-senior-robotics-engineer" target="_blank">Senior Robotics Engineer</a><span class="job-date"></span><span class="job-location" title="Boston, MA (onsite)">Boston</span></li>
+    <li data-posted=""><a class="job-title" href="https://www.whelix.co/careers/2-senior-mechanical-engineer" target="_blank">Senior Mechanical Engineer</a><span class="job-date"></span><span class="job-location" title="Boston, MA (onsite)">Boston</span></li>
+  </ul>
+</div>
+<div class="company">
+  <div class="company-header">
+    <a class="company-logo-link" href="https://www.wibotic.com/careers/" target="_blank"><img class="company-logo" src="https://www.massrobotics.org/wp-content/uploads/2022/06/VERT-RGB-TM-Wibotic-1-1500x796.jpg" alt="WiBotic" loading="lazy"></a>
+    <span class="company-name"><a href="https://www.wibotic.com/careers/" target="_blank">WiBotic career page</a></span>
+    <span class="job-count">1 role</span>
+  </div>
+  <p class="company-desc">WiBotic provides wireless charging and power optimization solutions that are integral to charging the rapidly growing ecosystem of aerial, mobile, marine and industrial robots.</p>
+  <ul class="jobs">
+    <li class="jobs-head"><span class="job-title"></span><button class="sort-btn" data-key="posted">Posted</button><button class="sort-btn" data-key="location">Location</button></li>
+    <li data-posted="2026-06-07"><a class="job-title" href="https://www.wibotic.com/careers/fulfillment-assembly-specialist/" target="_blank">Fulfillment/Assembly Specialist</a><span class="job-date">Jun 7, 2026</span><span class="job-location" title="Seattle, WA (onsite)">Seattle</span></li>
+  </ul>
+</div>
+</div>
+<div class="panel" id="sponsors" role="tabpanel" aria-labelledby="tab-sponsors" hidden>
+<div class="sponsor-intro"><h2>Jobs at MassRobotics sponsors</h2>
+<p>Our sponsors hire across many teams and locations. Each link opens the company's own careers page.</p></div>
+<div class="sponsor-grid">
+<a class="sponsor" href="https://www.automate.org/career-center" target="_blank" rel="noopener"><span class="sponsor-logo"><img src="https://www.massrobotics.org/wp-content/uploads/2022/07/a3-logo.png" alt="A3 (Association for Advancing Automation)" loading="lazy"></span><span class="sponsor-name">A3 (Association for Advancing Automation)</span><span class="sponsor-go">View jobs &rarr;</span></a>
+<a class="sponsor" href="https://jobs.renesas.com/altium-careers" target="_blank" rel="noopener"><span class="sponsor-logo"><img src="https://www.massrobotics.org/wp-content/uploads/2022/05/Altium___Black_Logo.jpg" alt="Altium" loading="lazy"></span><span class="sponsor-name">Altium</span><span class="sponsor-go">View jobs &rarr;</span></a>
+<a class="sponsor" href="https://www.amazon.jobs/en/teams/amazon-robotics" target="_blank" rel="noopener"><span class="sponsor-logo"><img src="https://www.massrobotics.org/wp-content/uploads/2022/06/Amazon-Robotics-logo.png" alt="Amazon Robotics" loading="lazy"></span><span class="sponsor-name">Amazon Robotics</span><span class="sponsor-go">View jobs &rarr;</span></a>
+<a class="sponsor" href="https://www.amazon.jobs/content/en/teams/amazon-web-services" target="_blank" rel="noopener"><span class="sponsor-logo"><img src="https://www.massrobotics.org/wp-content/uploads/2025/07/Untitled-design-28.png" alt="Amazon Web Services" loading="lazy"></span><span class="sponsor-name">Amazon Web Services</span><span class="sponsor-go">View jobs &rarr;</span></a>
+<a class="sponsor" href="https://www.amd.com/en/corporate/careers.html" target="_blank" rel="noopener"><span class="sponsor-logo"><img src="https://www.massrobotics.org/wp-content/uploads/2022/10/AMD_Logo.svg-1500x358.png" alt="AMD" loading="lazy"></span><span class="sponsor-name">AMD</span><span class="sponsor-go">View jobs &rarr;</span></a>
+<a class="sponsor" href="https://www.analog.com/en/careers.html" target="_blank" rel="noopener"><span class="sponsor-logo"><img src="https://www.massrobotics.org/wp-content/uploads/2022/05/AnalogDevices-e1671051325385.gif" alt="Analog Devices" loading="lazy"></span><span class="sponsor-name">Analog Devices</span><span class="sponsor-go">View jobs &rarr;</span></a>
+<a class="sponsor" href="https://careers.chewy.com/us/en" target="_blank" rel="noopener"><span class="sponsor-logo"><img src="https://www.massrobotics.org/wp-content/uploads/2024/07/Chewy_Logo_RGB_Blue.svg" alt="Chewy" loading="lazy"></span><span class="sponsor-name">Chewy</span><span class="sponsor-go">View jobs &rarr;</span></a>
+<a class="sponsor" href="https://www.chiyoda-x.co.jp/recruit/" target="_blank" rel="noopener"><span class="sponsor-logo"><img src="https://www.massrobotics.org/wp-content/uploads/2025/04/千代田商事様_海外向けロゴ.svg" alt="Chiyoda Shoji" loading="lazy"></span><span class="sponsor-name">Chiyoda Shoji</span><span class="sponsor-go">View jobs &rarr;</span></a>
+<a class="sponsor" href="https://cic.com/careers/" target="_blank" rel="noopener"><span class="sponsor-logo"><img src="https://www.massrobotics.org/wp-content/uploads/2022/05/CIC_logoorange.png" alt="CIC" loading="lazy"></span><span class="sponsor-name">CIC</span><span class="sponsor-go">View jobs &rarr;</span></a>
+<a class="sponsor" href="https://jobs.festo.com/" target="_blank" rel="noopener"><span class="sponsor-logo"><img src="https://www.massrobotics.org/wp-content/uploads/2022/05/festo_logo-1500x273.jpg" alt="Festo" loading="lazy"></span><span class="sponsor-name">Festo</span><span class="sponsor-go">View jobs &rarr;</span></a>
+<a class="sponsor" href="https://foleyhoag.com/careers/" target="_blank" rel="noopener"><span class="sponsor-logo"><img src="https://www.massrobotics.org/wp-content/uploads/2022/05/Foley-Hoag.jpg" alt="Foley Hoag" loading="lazy"></span><span class="sponsor-name">Foley Hoag</span><span class="sponsor-go">View jobs &rarr;</span></a>
+<a class="sponsor" href="https://www.harmonicdrive.net/careers" target="_blank" rel="noopener"><span class="sponsor-logo"><img src="https://www.massrobotics.org/wp-content/uploads/2024/03/HarmonicDriveStylized_Cyan-1-2.jpg" alt="Harmonic Drive" loading="lazy"></span><span class="sponsor-name">Harmonic Drive</span><span class="sponsor-go">View jobs &rarr;</span></a>
+<a class="sponsor" href="https://www.ifs.com/en/about/careers" target="_blank" rel="noopener"><span class="sponsor-logo"><img src="https://www.massrobotics.org/wp-content/uploads/2026/09/IFS_Logo_Positive_RGB-1500x697.png" alt="IFS" loading="lazy"></span><span class="sponsor-name">IFS</span><span class="sponsor-go">View jobs &rarr;</span></a>
+<a class="sponsor" href="https://www.intel.com/content/www/us/en/jobs/life-at-intel.html" target="_blank" rel="noopener"><span class="sponsor-logo"><img src="https://www.massrobotics.org/wp-content/uploads/2026/07/analog-adi-1-1500x1159.png" alt="Intel" loading="lazy"></span><span class="sponsor-name">Intel</span><span class="sponsor-go">View jobs &rarr;</span></a>
+<a class="sponsor" href="https://latticesemi.wd5.myworkdayjobs.com/latticesemiconductorscareers" target="_blank" rel="noopener"><span class="sponsor-logo"><img src="https://www.massrobotics.org/wp-content/uploads/2022/06/Lattice-Logo-Color-01-1500x304.png" alt="Lattice Semiconductor" loading="lazy"></span><span class="sponsor-name">Lattice Semiconductor</span><span class="sponsor-go">View jobs &rarr;</span></a>
+<a class="sponsor" href="https://marketing101.agency/about/" target="_blank" rel="noopener"><span class="sponsor-logo"><img src="https://www.massrobotics.org/wp-content/uploads/2024/01/m101-Logo-PRINT-CMYK-1-1500x834.jpg" alt="Marketing 101" loading="lazy"></span><span class="sponsor-name">Marketing 101</span><span class="sponsor-go">View jobs &rarr;</span></a>
+<a class="sponsor" href="https://www.masscec.com/careers" target="_blank" rel="noopener"><span class="sponsor-logo"><img src="https://www.massrobotics.org/wp-content/uploads/2026/09/Mass-Clean-Energy-Center_Primary-Logo_Horizontal_RGB-Dark-Teal-1500x333.jpg" alt="Massachusetts Clean Energy Center" loading="lazy"></span><span class="sponsor-name">Massachusetts Clean Energy Center</span><span class="sponsor-go">View jobs &rarr;</span></a>
+<a class="sponsor" href="https://www.mathworks.com/company/jobs/opportunities/search" target="_blank" rel="noopener"><span class="sponsor-logo"><img src="https://www.massrobotics.org/wp-content/uploads/2022/05/Mathworks-1500x298.jpg" alt="MathWorks" loading="lazy"></span><span class="sponsor-name">MathWorks</span><span class="sponsor-go">View jobs &rarr;</span></a>
+<a class="sponsor" href="https://www.maxongroup.com/en-us/career/job-vacancies" target="_blank" rel="noopener"><span class="sponsor-logo"><img src="https://www.massrobotics.org/wp-content/uploads/2023/04/maxon-logo_185-PMS-1500x271.png" alt="maxon" loading="lazy"></span><span class="sponsor-name">maxon</span><span class="sponsor-go">View jobs &rarr;</span></a>
+<a class="sponsor" href="https://www.mitsubishielectric.com/en/careers/" target="_blank" rel="noopener"><span class="sponsor-logo"><img src="https://www.massrobotics.org/wp-content/uploads/2022/05/MitsubishiLogoC.jpg" alt="Mitsubishi Electric" loading="lazy"></span><span class="sponsor-name">Mitsubishi Electric</span><span class="sponsor-go">View jobs &rarr;</span></a>
+<a class="sponsor" href="https://recruit.murata.com/en-global/locations/?locale=us" target="_blank" rel="noopener"><span class="sponsor-logo"><img src="https://www.massrobotics.org/wp-content/uploads/2026/12/Murata_Logo_RGB-1.png" alt="Murata" loading="lazy"></span><span class="sponsor-name">Murata</span><span class="sponsor-go">View jobs &rarr;</span></a>
+<a class="sponsor" href="https://www.nmrk.com/careers" target="_blank" rel="noopener"><span class="sponsor-logo"><img src="https://www.massrobotics.org/wp-content/uploads/2022/07/Newmark_Group_Inc_Logo-1500x236.jpg" alt="Newmark" loading="lazy"></span><span class="sponsor-name">Newmark</span><span class="sponsor-go">View jobs &rarr;</span></a>
+<a class="sponsor" href="https://novanta.wd5.myworkdayjobs.com/Novanta-Careers" target="_blank" rel="noopener"><span class="sponsor-logo"><img src="https://www.massrobotics.org/wp-content/uploads/2022/05/novanta_logo_rgb-1500x519.jpg" alt="Novanta" loading="lazy"></span><span class="sponsor-name">Novanta</span><span class="sponsor-go">View jobs &rarr;</span></a>
+<a class="sponsor" href="https://bb.wd3.myworkdayjobs.com/en-US/QNX/jobs" target="_blank" rel="noopener"><span class="sponsor-logo"><img src="https://www.massrobotics.org/wp-content/uploads/2026/11/QNX-Logo-QNX-CORAL-RGB.png" alt="QNX" loading="lazy"></span><span class="sponsor-name">QNX</span><span class="sponsor-go">View jobs &rarr;</span></a>
+<a class="sponsor" href="https://careers.qualcomm.com/careers" target="_blank" rel="noopener"><span class="sponsor-logo"><img src="https://www.massrobotics.org/wp-content/uploads/2026/03/qualcomm-logo-rgb-blue-scaled.jpg" alt="Qualcomm" loading="lazy"></span><span class="sponsor-name">Qualcomm</span><span class="sponsor-go">View jobs &rarr;</span></a>
+<a class="sponsor" href="https://recruiting.paylocity.com/recruiting/jobs/All/eafe32b7-57a8-48ce-82e0-880033997e21/Design-World-LLC" target="_blank" rel="noopener"><span class="sponsor-logo"><img src="https://www.massrobotics.org/wp-content/uploads/2025/01/robobusiness-black-logo-large.png" alt="RoboBusiness" loading="lazy"></span><span class="sponsor-name">RoboBusiness</span><span class="sponsor-go">View jobs &rarr;</span></a>
+<a class="sponsor" href="https://www.3ds.com/careers" target="_blank" rel="noopener"><span class="sponsor-logo"><img src="https://www.massrobotics.org/wp-content/uploads/2022/05/SolidWORKS-1.png" alt="SOLIDWORKS (Dassault Systèmes)" loading="lazy"></span><span class="sponsor-name">SOLIDWORKS (Dassault Systèmes)</span><span class="sponsor-go">View jobs &rarr;</span></a>
+<a class="sponsor" href="https://recruiting.paylocity.com/recruiting/jobs/All/eafe32b7-57a8-48ce-82e0-880033997e21/Design-World-LLC" target="_blank" rel="noopener"><span class="sponsor-logo"><img src="https://www.massrobotics.org/wp-content/uploads/2022/05/TheRobotReport-1500x190.jpg" alt="The Robot Report" loading="lazy"></span><span class="sponsor-name">The Robot Report</span><span class="sponsor-go">View jobs &rarr;</span></a>
+<a class="sponsor" href="https://www.universal-robots.com/about-us/careers/" target="_blank" rel="noopener"><span class="sponsor-logo"><img src="https://www.massrobotics.org/wp-content/uploads/2022/05/universal-robots-vector-logo.png" alt="Universal Robots" loading="lazy"></span><span class="sponsor-name">Universal Robots</span><span class="sponsor-go">View jobs &rarr;</span></a>
+</div>
+</div>
+</main>
+<footer>
+  <a href="https://www.massrobotics.org/">MassRobotics</a> &middot; Resident startup jobs &middot; Last updated 2026-12-22 11:46:52
+</footer>
+<script>
+// Clicking "Posted" or "Location" sorts every company's job list by that
+// column; clicking it again reverses the order. Jobs missing the value
+// always go last. Posted starts newest-first, Location A-Z.
+document.addEventListener("click", function (e) {
+  var btn = e.target.closest(".sort-btn");
+  if (!btn) return;
+  var key = btn.dataset.key;
+  var dir = btn.dataset.dir === "desc" ? "asc"
+          : btn.dataset.dir === "asc" ? "desc"
+          : key === "posted" ? "desc" : "asc";
+  document.querySelectorAll(".sort-btn").forEach(function (b) {
+    if (b.dataset.key === key) b.dataset.dir = dir;
+    else delete b.dataset.dir;
+  });
+  function value(li) {
+    return key === "posted" ? (li.dataset.posted || "")
+         : li.querySelector(".job-location").textContent.trim();
+  }
+  document.querySelectorAll("ul.jobs").forEach(function (ul) {
+    var rows = Array.from(ul.querySelectorAll("li:not(.jobs-head)"));
+    rows.sort(function (a, b) {
+      var x = value(a), y = value(b);
+      if (!x || !y) return (x ? 0 : 1) - (y ? 0 : 1);
+      var c = x.localeCompare(y);
+      return dir === "asc" ? c : -c;
+    });
+    rows.forEach(function (li) { ul.appendChild(li); });
+  });
+});
+</script>
+<script>
+// Search: on submit, show only the jobs whose title or location contains
+// every search word (ignoring case and accents), and only the companies with
+// at least one such job. Clearing the search shows everything again.
+(function () {
+  var form = document.querySelector(".search");
+  var input = document.getElementById("job-search");
+  var clear = form.querySelector(".search-clear");
+  var summary = document.querySelector(".summary-count");
+  var allJobs = summary.innerHTML;
+  var filtered = false;
+
+  function norm(s) {
+    return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  }
+  function rows(company) {
+    return company.querySelectorAll("ul.jobs li:not(.jobs-head)");
+  }
+  function setCount(company, shown) {
+    var count = company.querySelector(".job-count");
+    if (!count.dataset.total) count.dataset.total = count.textContent;
+    count.textContent = shown === null ? count.dataset.total
+      : shown + " of " + count.dataset.total;
+  }
+
+  function apply(query) {
+    var words = norm(query).split(/\s+/);
+    var jobs = 0, companies = 0;
+    document.querySelectorAll(".company").forEach(function (company) {
+      var shown = 0;
+      rows(company).forEach(function (li) {
+        var loc = li.querySelector(".job-location");
+        var text = norm(li.querySelector(".job-title").textContent + " " +
+                        loc.textContent + " " + loc.title);
+        var match = words.every(function (w) { return text.indexOf(w) !== -1; });
+        li.hidden = !match;
+        if (match) shown++;
+      });
+      company.hidden = shown === 0;
+      setCount(company, shown);
+      jobs += shown;
+      if (shown) companies++;
+    });
+    clear.hidden = false;
+    filtered = true;
+    // Replace the "N open roles found" line with the search result
+    summary.textContent = "";
+    if (jobs === 0) {
+      summary.append("No jobs match \u201c" + query + "\u201d. Try a different job " +
+                     "title or location, or clear the search to see all jobs.");
+    } else {
+      summary.append(bold(jobs), " role" + (jobs === 1 ? "" : "s") + " at ",
+                     bold(companies), " compan" + (companies === 1 ? "y" : "ies") +
+                     " match \u201c" + query + "\u201d.");
+    }
+  }
+
+  function bold(n) {
+    var b = document.createElement("strong");
+    b.textContent = n;
+    return b;
+  }
+
+  function reset() {
+    document.querySelectorAll(".company").forEach(function (company) {
+      company.hidden = false;
+      rows(company).forEach(function (li) { li.hidden = false; });
+      setCount(company, null);
+    });
+    summary.innerHTML = allJobs;
+    clear.hidden = true;
+    filtered = false;
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var query = input.value.trim();
+    if (query) apply(query); else reset();
+  });
+  clear.addEventListener("click", function () {
+    input.value = "";
+    reset();
+    input.focus();
+  });
+  // Emptying the box (typing it away, the browser's x, or Escape) cancels
+  input.addEventListener("input", function () {
+    if (filtered && !input.value.trim()) reset();
+  });
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { input.value = ""; reset(); }
+  });
+})();
+</script>
+<script>
+(function () {
+  var tabs = document.querySelectorAll(".tab");
+  function show(id) {
+    tabs.forEach(function (t) {
+      var on = t.getAttribute("aria-controls") === id;
+      t.setAttribute("aria-selected", on);
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener("click", function () {
+      var id = t.getAttribute("aria-controls");
+      show(id);
+      history.replaceState(null, "", "#" + id);
+    });
+  });
+  function fromHash() {
+    if (location.hash === "#sponsors" || location.hash === "#residents") {
+      show(location.hash.slice(1));
+      document.querySelector(".tabs").scrollIntoView({behavior: "smooth"});
+    }
+  }
+  window.addEventListener("hashchange", fromHash);
+  if (location.hash === "#sponsors") show("sponsors");
+})();
+</script>
+</body>
+</html>
