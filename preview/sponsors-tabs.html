@@ -145,6 +145,7 @@ main { max-width: 960px; margin: -72px auto 48px; padding: 0 16px; position: rel
     margin-top: 16px;
 }
 .summary-count strong { color: var(--red); font-weight: 900; }
+.summary-count a { color: var(--red); font-weight: 700; white-space: nowrap; }
 .disclaimer { font-size: 0.8rem; color: var(--muted); margin-top: 6px; }
 
 /* Company cards */
@@ -378,14 +379,14 @@ footer a { color: #fff; }
 <div class="panel" id="residents" role="tabpanel" aria-labelledby="tab-residents">
 <div class="search-card">
   <form class="search" role="search">
-    <input type="search" id="job-search" placeholder="Search job titles or locations, e.g. engineer, Boston, remote" aria-label="Search job titles or locations" autocomplete="off">
+    <input type="search" id="job-search" placeholder="Search jobs, companies or locations, e.g. engineer, Boston, remote" aria-label="Search job titles, companies or locations" autocomplete="off">
     <button type="submit">Search</button>
     <button type="button" class="search-clear" hidden>Clear</button>
   </form>
   <span class="summary-count" aria-live="polite"><strong>349</strong> open roles found</span>
   <p class="disclaimer">We never charge for listing jobs. MassRobotics is not a job board or recruiter. These listings are all scraped from public data; we offer no guarantee on the accuracy of the data.</p>
 </div>
-<div class="company">
+<div class="company" data-name="Able Innovations">
   <div class="company-header">
     <a class="company-logo-link" href="https://www.ableinnovations.com/careers" target="_blank"><img class="company-logo" src="https://www.massrobotics.org/wp-content/uploads/2025/06/AI-full-logo_transparent_PNG-Tedra-Stewart-1500x458.png" alt="Able Innovations" loading="lazy"></a>
     <span class="company-name"><a href="https://www.ableinnovations.com/careers" target="_blank">Able Innovations career page</a></span>
@@ -397,7 +398,7 @@ footer a { color: #fff; }
     <li data-posted=""><span class="job-title no-link">Lead Hardware Engineer</span><span class="job-date"></span><span class="job-location" title=""></span></li>
   </ul>
 </div>
-<div class="company">
+<div class="company" data-name="Activ Surgical">
   <div class="company-header">
     <a class="company-logo-link" href="https://apply.workable.com/activ-2/?lng=en" target="_blank"><img class="company-logo" src="https://www.massrobotics.org/wp-content/uploads/2022/11/Untitled-design-2022-11-23T141218.761.png" alt="Activ Surgical" loading="lazy"></a>
     <span class="company-name"><a href="https://apply.workable.com/activ-2/?lng=en" target="_blank">Activ Surgical career page</a></span>
@@ -410,7 +411,7 @@ footer a { color: #fff; }
     <li data-posted="2026-12-14"><a class="job-title" href="https://apply.workable.com/activ-2/j/275CEA2D85/" target="_blank">Senior Sustaining Engineer</a><span class="job-date">Dec 14, 2026</span><span class="job-location" title="Boston, Massachusetts (hybrid)">Hybrid</span></li>
   </ul>
 </div>
-<div class="company">
+<div class="company" data-name="ACUMINO">
   <div class="company-header">
     <a class="company-logo-link" href="https://acumino.ai/jobs/" target="_blank"><img class="company-logo" src="https://www.massrobotics.org/wp-content/uploads/2025/12/ACUMINO-OFFCIAL-BRAND-1500x188.png" alt="ACUMINO" loading="lazy"></a>
     <span class="company-name"><a href="https://acumino.ai/jobs/" target="_blank">ACUMINO career page</a></span>
@@ -427,7 +428,7 @@ footer a { color: #fff; }
     <li data-posted=""><span class="job-title no-link">Forward Deployed Engineer</span><span class="job-date"></span><span class="job-location" title="Thessaloniki, Greece; Kavala, Greece; Boston, USA; San Francisco, USA">Multiple</span></li>
   </ul>
 </div>
-<div class="company">
+<div class="company" data-name="Algorized">
   <div class="company-header">
     <a class="company-logo-link" href="https://jobs.lever.co/algorized/" target="_blank"><img class="company-logo" src="https://www.massrobotics.org/wp-content/uploads/2025/04/ALGORIZED_Logo_Original-5-Megan-Liu.png" alt="Algorized" loading="lazy"></a>
     <span class="company-name"><a href="https://jobs.lever.co/algorized/" target="_blank">Algorized career page</a></span>
@@ -442,7 +443,7 @@ footer a { color: #fff; }
     <li data-posted="2026-11-27"><a class="job-title" href="https://jobs.lever.co/algorized/9a0cf0c6-a0c5-4588-a121-e4ebee995bd4" target="_blank">System Validation Engineer, Sensing Platform</a><span class="job-date">Nov 27, 2026</span><span class="job-location" title="Campbell, CA (onsite)">Campbell</span></li>
   </ul>
 </div>
-<div class="company">
+<div class="company" data-name="Braid Robotics">
   <div class="company-header">
     <span class="company-name"><a href="https://ats.rippling.com/braid-massrobotics/jobs" target="_blank">Braid Robotics career page</a></span>
     <span class="job-count">5 roles</span>
@@ -456,7 +457,7 @@ footer a { color: #fff; }
     <li data-posted=""><a class="job-title" href="https://ats.rippling.com/braid-massrobotics/jobs/0a61b362-3d8a-4d24-a43b-7a2b9fb79bef" target="_blank">Software Engineer</a><span class="job-date"></span><span class="job-location" title="Boston, MA">Boston</span></li>
   </ul>
 </div>
-<div class="company">
+<div class="company" data-name="Brecourt Solutions">
   <div class="company-header">
     <a class="company-logo-link" href="https://brecourtsolutions.com/about/" target="_blank"><img class="company-logo" src="https://www.massrobotics.org/wp-content/uploads/2025/06/newsletter-images-for-opportunites-events-res-in-news-24-1-e1797440197653.png" alt="Brecourt Solutions" loading="lazy"></a>
     <span class="company-name"><a href="https://brecourtsolutions.com/about/" target="_blank">Brecourt Solutions career page</a></span>
@@ -470,7 +471,7 @@ footer a { color: #fff; }
     <li data-posted=""><span class="job-title no-link">Director of Training • U.S. Navy Veteran</span><span class="job-date"></span><span class="job-location" title=""></span></li>
   </ul>
 </div>
-<div class="company">
+<div class="company" data-name="Cleo">
   <div class="company-header">
     <a class="company-logo-link" href="https://ats.rippling.com/cleo-robotics/jobs" target="_blank"><img class="company-logo" src="https://www.massrobotics.org/wp-content/uploads/2023/07/Copy-of-Cleo-Robotics_Green-Logo-1-1500x618.png" alt="Cleo" loading="lazy"></a>
     <span class="company-name"><a href="https://ats.rippling.com/cleo-robotics/jobs" target="_blank">Cleo career page</a></span>
@@ -484,7 +485,7 @@ footer a { color: #fff; }
     <li data-posted=""><a class="job-title" href="https://ats.rippling.com/cleo-robotics/jobs/941a1dd5-ceca-490e-be5d-f7296521f251" target="_blank">Robotics Head of Production</a><span class="job-date"></span><span class="job-location" title="Boston, MA">Boston</span></li>
   </ul>
 </div>
-<div class="company">
+<div class="company" data-name="Code Metal">
   <div class="company-header">
     <a class="company-logo-link" href="https://www.codemetal.ai/company#open-roles" target="_blank"><img class="company-logo" src="https://www.massrobotics.org/wp-content/uploads/2024/03/CODE-METAL-LOGO-2026-1500x205.png" alt="Code Metal" loading="lazy"></a>
     <span class="company-name"><a href="https://www.codemetal.ai/company#open-roles" target="_blank">Code Metal career page</a></span>
@@ -541,7 +542,7 @@ footer a { color: #fff; }
     <li data-posted="2026-12-11"><a class="job-title" href="https://jobs.ashbyhq.com/code-metal/a6492a6d-6fcf-4d72-a29e-4c6b3b610056" target="_blank">Staff Forward Deployed Engineer</a><span class="job-date">Dec 11, 2026</span><span class="job-location" title="Boston Hub; Remote; San Francisco Hub (hybrid)">Multiple</span></li>
   </ul>
 </div>
-<div class="company">
+<div class="company" data-name="CRABI Robotics">
   <div class="company-header">
     <a class="company-logo-link" href="https://jobs.gem.com/crabi-robotics-com/" target="_blank"><img class="company-logo" src="https://www.massrobotics.org/wp-content/uploads/2024/03/Logo_Horizontal_Color-Levi-Gershon-1500x230.png" alt="CRABI Robotics" loading="lazy"></a>
     <span class="company-name"><a href="https://jobs.gem.com/crabi-robotics-com/" target="_blank">CRABI Robotics career page</a></span>
@@ -560,7 +561,7 @@ footer a { color: #fff; }
     <li data-posted=""><a class="job-title" href="https://jobs.gem.com/crabi-robotics-com/am9icG9zdDpNBrdYz8L9jC8dYQbq3AIX" target="_blank">Supply Chain Engineer (Co-op)</a><span class="job-date"></span><span class="job-location" title="Medford (onsite)">Medford</span></li>
   </ul>
 </div>
-<div class="company">
+<div class="company" data-name="Dephy">
   <div class="company-header">
     <a class="company-logo-link" href="https://apply.workable.com/dephy/" target="_blank"><img class="company-logo" src="https://www.massrobotics.org/wp-content/uploads/2026/04/Dephy_logo-Elena-Bartholomew.png" alt="Dephy" loading="lazy"></a>
     <span class="company-name"><a href="https://apply.workable.com/dephy/" target="_blank">Dephy career page</a></span>
@@ -572,7 +573,7 @@ footer a { color: #fff; }
     <li data-posted="2026-12-17"><a class="job-title" href="https://apply.workable.com/dephy/j/766AF46B72/" target="_blank">Technical Project Manager</a><span class="job-date">Dec 17, 2026</span><span class="job-location" title="Boxborough, Massachusetts (onsite)">Boxborough</span></li>
   </ul>
 </div>
-<div class="company">
+<div class="company" data-name="Dusty Robotics">
   <div class="company-header">
     <a class="company-logo-link" href="https://ats.rippling.com/dusty-robotics-inc/jobs/" target="_blank"><img class="company-logo" src="https://www.massrobotics.org/wp-content/uploads/2023/08/Horizontal-lockup-hi-res-2-Philipp-Herget-1500x488-1.png" alt="Dusty Robotics" loading="lazy"></a>
     <span class="company-name"><a href="https://ats.rippling.com/dusty-robotics-inc/jobs/" target="_blank">Dusty Robotics career page</a></span>
@@ -585,7 +586,7 @@ footer a { color: #fff; }
     <li data-posted=""><a class="job-title" href="https://ats.rippling.com/dusty-robotics-inc/jobs/0b3b85c2-4089-4870-9c6a-46a5a6a4442f" target="_blank">Senior Electrical Engineer</a><span class="job-date"></span><span class="job-location" title="Mountain View, CA">Mountain View</span></li>
   </ul>
 </div>
-<div class="company">
+<div class="company" data-name="Flexxbotics">
   <div class="company-header">
     <a class="company-logo-link" href="https://flexxbotics.com/careers/" target="_blank"><img class="company-logo" src="https://www.massrobotics.org/wp-content/uploads/2023/08/Flexxbotics_Logo-BColorX-RGB-1500x455.png" alt="Flexxbotics" loading="lazy"></a>
     <span class="company-name"><a href="https://flexxbotics.com/careers/" target="_blank">Flexxbotics career page</a></span>
@@ -601,7 +602,7 @@ footer a { color: #fff; }
     <li data-posted=""><a class="job-title" href="https://flexxbotics.com/careers/sales-development-representative/" target="_blank">Sales Development Representative</a><span class="job-date"></span><span class="job-location" title="Boston, MA (Remote Considered)">Hybrid</span></li>
   </ul>
 </div>
-<div class="company">
+<div class="company" data-name="Glidance">
   <div class="company-header">
     <a class="company-logo-link" href="https://jobs.gusto.com/boards/glidance-inc-04116ff7-bba9-4edd-a1c1-bc4cb9b71f56" target="_blank"><img class="company-logo" src="https://www.massrobotics.org/wp-content/uploads/2023/08/glidance-logo.jpg" alt="Glidance" loading="lazy"></a>
     <span class="company-name"><a href="https://jobs.gusto.com/boards/glidance-inc-04116ff7-bba9-4edd-a1c1-bc4cb9b71f56" target="_blank">Glidance career page</a></span>
@@ -616,7 +617,7 @@ footer a { color: #fff; }
     <li data-posted=""><a class="job-title" href="https://jobs.gusto.com/postings/glidance-inc-social-media-community-manager-a3d62f93-d98f-4e9b-9fd4-fc355610bef1" target="_blank">Social Media &amp; Community Manager</a><span class="job-date"></span><span class="job-location" title="Seattle, WA Remote">Hybrid</span></li>
   </ul>
 </div>
-<div class="company">
+<div class="company" data-name="GreenSight">
   <div class="company-header">
     <a class="company-logo-link" href="http://greensightag.com/career/career" target="_blank"><img class="company-logo" src="https://www.massrobotics.org/wp-content/uploads/2023/08/Greensight-e1797441298143.png" alt="GreenSight" loading="lazy"></a>
     <span class="company-name"><a href="http://greensightag.com/career/career" target="_blank">GreenSight career page</a></span>
@@ -633,7 +634,7 @@ footer a { color: #fff; }
     <li data-posted="2026-03-11"><a class="job-title" href="http://greensightag.com/job-listings/robotics-technician" target="_blank">Robotics Technician</a><span class="job-date">Mar 11, 2026</span><span class="job-location" title="Boston, MA">Boston</span></li>
   </ul>
 </div>
-<div class="company">
+<div class="company" data-name="Humanoid">
   <div class="company-header">
     <a class="company-logo-link" href="https://thehumanoid.ai/careers/" target="_blank"><img class="company-logo" src="https://www.massrobotics.org/wp-content/uploads/2025/10/Humanoid--e1797441421879.png" alt="Humanoid" loading="lazy"></a>
     <span class="company-name"><a href="https://thehumanoid.ai/careers/" target="_blank">Humanoid career page</a></span>
@@ -723,7 +724,7 @@ footer a { color: #fff; }
     <li data-posted="2026-12-18"><a class="job-title" href="https://jobs.ashbyhq.com/humanoid/b511efdc-5691-4523-9188-4bcfd7d94e61" target="_blank">Machining and Prototyping Specialist</a><span class="job-date">Dec 18, 2026</span><span class="job-location" title="Canada, Vancouver, BC (onsite)">Vancouver</span></li>
   </ul>
 </div>
-<div class="company">
+<div class="company" data-name="Kairox Systems">
   <div class="company-header">
     <a class="company-logo-link" href="https://www.kairoxsys.com/careers" target="_blank"><img class="company-logo" src="https://www.massrobotics.org/wp-content/uploads/2026/06/KairoxSystems-Joel-Santiago-1500x1000.png" alt="Kairox Systems" loading="lazy"></a>
     <span class="company-name"><a href="https://www.kairoxsys.com/careers" target="_blank">Kairox Systems career page</a></span>
@@ -735,7 +736,7 @@ footer a { color: #fff; }
     <li data-posted=""><a class="job-title" href="https://www.kairoxsys.com/jobs/summer-internships" target="_blank">Summer Internships</a><span class="job-date"></span><span class="job-location" title=""></span></li>
   </ul>
 </div>
-<div class="company">
+<div class="company" data-name="Kinetic Blocks">
   <div class="company-header">
     <a class="company-logo-link" href="https://kineticblocks.com/careers" target="_blank"><img class="company-logo" src="https://www.massrobotics.org/wp-content/uploads/2026/10/Kinetic-Blocks-Leo-Terry-1500x700.png" alt="Kinetic Blocks" loading="lazy"></a>
     <span class="company-name"><a href="https://kineticblocks.com/careers" target="_blank">Kinetic Blocks career page</a></span>
@@ -747,7 +748,7 @@ footer a { color: #fff; }
     <li data-posted="2026-10-01"><a class="job-title" href="https://kineticblocks.com/careers/chief-marketing-officer" target="_blank">Chief Marketing Officer</a><span class="job-date">Oct 1, 2026</span><span class="job-location" title="San Francisco, CA">San Francisco</span></li>
   </ul>
 </div>
-<div class="company">
+<div class="company" data-name="Kraken Robotics">
   <div class="company-header">
     <a class="company-logo-link" href="https://ats.rippling.com/kraken-robotics-inc/jobs/" target="_blank"><img class="company-logo" src="https://www.massrobotics.org/wp-content/uploads/2022/09/Untitled-design-2022-09-12T094714.502.png" alt="Kraken Robotics" loading="lazy"></a>
     <span class="company-name"><a href="https://ats.rippling.com/kraken-robotics-inc/jobs/" target="_blank">Kraken Robotics career page</a></span>
@@ -775,7 +776,7 @@ footer a { color: #fff; }
     <li data-posted=""><a class="job-title" href="https://ats.rippling.com/kraken-robotics-inc/jobs/5c902756-3e80-4625-8f0d-c53ad5ba71dd" target="_blank">Supply Chain Manager</a><span class="job-date"></span><span class="job-location" title="Rostock, Germany">Rostock</span></li>
   </ul>
 </div>
-<div class="company">
+<div class="company" data-name="Luminous">
   <div class="company-header">
     <a class="company-logo-link" href="https://www.luminous.solar/careers" target="_blank"><img class="company-logo" src="https://www.massrobotics.org/wp-content/uploads/2024/04/luminous--1500x323.png" alt="Luminous" loading="lazy"></a>
     <span class="company-name"><a href="https://www.luminous.solar/careers" target="_blank">Luminous career page</a></span>
@@ -790,7 +791,7 @@ footer a { color: #fff; }
     <li data-posted=""><a class="job-title" href="https://www.luminous.solar/careers/software-co-op-robotics" target="_blank">Software Co-op/Intern, Robotics</a><span class="job-date"></span><span class="job-location" title="South Boston, MA">South Boston</span></li>
   </ul>
 </div>
-<div class="company">
+<div class="company" data-name="Maglev Aero">
   <div class="company-header">
     <a class="company-logo-link" href="https://maglevaero.com/careers" target="_blank"><img class="company-logo" src="https://www.massrobotics.org/wp-content/uploads/2023/08/MLA-Logo.png" alt="Maglev Aero" loading="lazy"></a>
     <span class="company-name"><a href="https://maglevaero.com/careers" target="_blank">Maglev Aero career page</a></span>
@@ -803,7 +804,7 @@ footer a { color: #fff; }
     <li data-posted="2026-09-14"><a class="job-title" href="https://jobs.smartrecruiters.com/maglevaeroinc/744000149352914" target="_blank">Principal Aeroacoustics &amp; Aerodynamics Engineer</a><span class="job-date">Sep 14, 2026</span><span class="job-location" title="Boston, MA">Boston</span></li>
   </ul>
 </div>
-<div class="company">
+<div class="company" data-name="MVP Robotics">
   <div class="company-header">
     <a class="company-logo-link" href="http://mvprobotics.com/join-our-team" target="_blank"><img class="company-logo" src="https://www.massrobotics.org/wp-content/uploads/2022/06/MVP-Robotics-Logo-Black-1500x529.png" alt="MVP Robotics" loading="lazy"></a>
     <span class="company-name"><a href="http://mvprobotics.com/join-our-team" target="_blank">MVP Robotics career page</a></span>
@@ -821,7 +822,7 @@ footer a { color: #fff; }
     <li data-posted="2026-04-13"><a class="job-title" href="https://job-boards.greenhouse.io/mvprobotics/jobs/4218213009" target="_blank">Robotics Software Engineer</a><span class="job-date">Apr 13, 2026</span><span class="job-location" title="Bradford, Vermont">Bradford</span></li>
   </ul>
 </div>
-<div class="company">
+<div class="company" data-name="Revolute Robotics">
   <div class="company-header">
     <a class="company-logo-link" href="https://revoluterobotics.com/careers" target="_blank"><img class="company-logo" src="https://www.massrobotics.org/wp-content/uploads/2025/01/Logo-RevRob-Color-1500x480.png" alt="Revolute Robotics" loading="lazy"></a>
     <span class="company-name"><a href="https://revoluterobotics.com/careers" target="_blank">Revolute Robotics career page</a></span>
@@ -835,7 +836,7 @@ footer a { color: #fff; }
     <li data-posted=""><a class="job-title" href="https://revoluterobotics.com/drone-pilot-integration-engineer" target="_blank">Drone Pilot &amp; Integration Engineer</a><span class="job-date"></span><span class="job-location" title="Boston, MA">Boston</span></li>
   </ul>
 </div>
-<div class="company">
+<div class="company" data-name="Riibotics">
   <div class="company-header">
     <a class="company-logo-link" href="https://riibotics.career.greetinghr.com/" target="_blank"><img class="company-logo" src="https://www.massrobotics.org/wp-content/uploads/2026/08/Riibotics_Black-Seungmin-Baek-1500x298.png" alt="Riibotics" loading="lazy"></a>
     <span class="company-name"><a href="https://riibotics.career.greetinghr.com/" target="_blank">Riibotics career page</a></span>
@@ -853,7 +854,7 @@ footer a { color: #fff; }
     <li data-posted=""><span class="job-title no-link">[경력] SLAM Engineer</span><span class="job-date"></span><span class="job-location" title=""></span></li>
   </ul>
 </div>
-<div class="company">
+<div class="company" data-name="sereact">
   <div class="company-header">
     <a class="company-logo-link" href="https://sereact.ai/careers" target="_blank"><img class="company-logo" src="https://www.massrobotics.org/wp-content/uploads/2022/10/220512_sereact_bildwortmarke_verlauf.png" alt="sereact" loading="lazy"></a>
     <span class="company-name"><a href="https://sereact.ai/careers" target="_blank">sereact career page</a></span>
@@ -911,7 +912,7 @@ footer a { color: #fff; }
     <li data-posted="2026-12-04"><a class="job-title" href="https://jobs.ashbyhq.com/sereact/34641947-9401-44fb-a80c-852ce8de455d" target="_blank">Director of Robotics Performance, EU</a><span class="job-date">Dec 4, 2026</span><span class="job-location" title="Stuttgart Schockenriedstr. 17 (hybrid)">Hybrid</span></li>
   </ul>
 </div>
-<div class="company">
+<div class="company" data-name="Tennibot">
   <div class="company-header">
     <a class="company-logo-link" href="https://www.tennibot.com/careers/" target="_blank"><img class="company-logo" src="https://www.massrobotics.org/wp-content/uploads/2022/06/tennibot_logo_transparentbg.png" alt="Tennibot" loading="lazy"></a>
     <span class="company-name"><a href="https://www.tennibot.com/careers/" target="_blank">Tennibot career page</a></span>
@@ -929,7 +930,7 @@ footer a { color: #fff; }
     <li data-posted=""><a class="job-title" href="https://www.tennibot.com/job?id=aea5ec9e-164d-43b5-83b0-879a39ac7598&title=Robotics Engineering Intern" target="_blank">Robotics Engineering Intern</a><span class="job-date"></span><span class="job-location" title=""></span></li>
   </ul>
 </div>
-<div class="company">
+<div class="company" data-name="Tutor Intelligence">
   <div class="company-header">
     <a class="company-logo-link" href="https://tutorintelligence.com/careers" target="_blank"><img class="company-logo" src="https://www.massrobotics.org/wp-content/uploads/2023/08/Logo-Black-on-transparent-1500x511.png" alt="Tutor Intelligence" loading="lazy"></a>
     <span class="company-name"><a href="https://tutorintelligence.com/careers" target="_blank">Tutor Intelligence career page</a></span>
@@ -1007,7 +1008,7 @@ footer a { color: #fff; }
     <li data-posted="2026-12-19"><a class="job-title" href="https://jobs.ashbyhq.com/tutor-intelligence/f7102b56-933a-4686-b0e0-e771f6434a3b" target="_blank">Technical Recruiter</a><span class="job-date">Dec 19, 2026</span><span class="job-location" title="Watertown, MA (onsite)">Watertown</span></li>
   </ul>
 </div>
-<div class="company">
+<div class="company" data-name="Whelix">
   <div class="company-header">
     <a class="company-logo-link" href="https://www.whelix.co/careers" target="_blank"><img class="company-logo" src="https://www.massrobotics.org/wp-content/uploads/2025/02/whelix_horizontal-black-1-1500x382.png" alt="Whelix" loading="lazy"></a>
     <span class="company-name"><a href="https://www.whelix.co/careers" target="_blank">Whelix career page</a></span>
@@ -1028,7 +1029,7 @@ footer a { color: #fff; }
     <li data-posted=""><a class="job-title" href="https://www.whelix.co/careers/2-senior-mechanical-engineer" target="_blank">Senior Mechanical Engineer</a><span class="job-date"></span><span class="job-location" title="Boston, MA (onsite)">Boston</span></li>
   </ul>
 </div>
-<div class="company">
+<div class="company" data-name="WiBotic">
   <div class="company-header">
     <a class="company-logo-link" href="https://www.wibotic.com/careers/" target="_blank"><img class="company-logo" src="https://www.massrobotics.org/wp-content/uploads/2022/06/VERT-RGB-TM-Wibotic-1-1500x796.jpg" alt="WiBotic" loading="lazy"></a>
     <span class="company-name"><a href="https://www.wibotic.com/careers/" target="_blank">WiBotic career page</a></span>
@@ -1112,9 +1113,10 @@ document.addEventListener("click", function (e) {
 });
 </script>
 <script>
-// Search: on submit, show only the jobs whose title or location contains
-// every search word (ignoring case and accents), and only the companies with
-// at least one such job. Clearing the search shows everything again.
+// Search: on submit, show only the jobs whose title, location or company
+// name contains every search word (ignoring case and accents), and only the
+// companies with at least one such job. A sponsor whose name matches gets a
+// link to its careers page. Clearing the search shows everything again.
 (function () {
   var form = document.querySelector(".search");
   var input = document.getElementById("job-search");
@@ -1141,10 +1143,11 @@ document.addEventListener("click", function (e) {
     var jobs = 0, companies = 0;
     document.querySelectorAll(".company").forEach(function (company) {
       var shown = 0;
+      var name = company.dataset.name || "";
       rows(company).forEach(function (li) {
         var loc = li.querySelector(".job-location");
-        var text = norm(li.querySelector(".job-title").textContent + " " +
-                        loc.textContent + " " + loc.title);
+        var text = norm(name + " " + li.querySelector(".job-title").textContent +
+                        " " + loc.textContent + " " + loc.title);
         var match = words.every(function (w) { return text.indexOf(w) !== -1; });
         li.hidden = !match;
         if (match) shown++;
@@ -1158,14 +1161,35 @@ document.addEventListener("click", function (e) {
     filtered = true;
     // Replace the "N open roles found" line with the search result
     summary.textContent = "";
-    if (jobs === 0) {
+    var sponsors = matchingSponsors(words);
+    if (jobs === 0 && !sponsors.length) {
       summary.append("No jobs match \u201c" + query + "\u201d. Try a different job " +
-                     "title or location, or clear the search to see all jobs.");
-    } else {
+                     "title, company or location, or clear the search to see all jobs.");
+    } else if (jobs) {
       summary.append(bold(jobs), " role" + (jobs === 1 ? "" : "s") + " at ",
                      bold(companies), " compan" + (companies === 1 ? "y" : "ies") +
                      " match \u201c" + query + "\u201d.");
     }
+    // Sponsors aren't in the listing; point to their careers pages instead
+    if (sponsors.length) {
+      summary.append((jobs ? " " : "") + "Matching MassRobotics sponsor" +
+                     (sponsors.length === 1 ? "" : "s") + ": ");
+      sponsors.forEach(function (a, i) {
+        var link = document.createElement("a");
+        link.href = a.href;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = a.querySelector(".sponsor-name").textContent + " jobs \u2192";
+        summary.append(i ? ", " : "", link);
+      });
+    }
+  }
+
+  function matchingSponsors(words) {
+    return Array.from(document.querySelectorAll(".sponsor")).filter(function (a) {
+      var name = norm(a.querySelector(".sponsor-name").textContent);
+      return words.every(function (w) { return name.indexOf(w) !== -1; });
+    });
   }
 
   function bold(n) {
