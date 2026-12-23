@@ -1726,6 +1726,264 @@ SPONSORS = [
      'https://www.massrobotics.org/wp-content/uploads/2022/05/universal-robots-vector-logo.png'),
 ]
 
+# Teleport publishes no logo file; this is the logo from goteleport.com's
+# header (an inline SVG), embedded as an image. It draws in black here.
+TELEPORT_LOGO = (
+    "data:image/svg+xml;base64,"
+    'PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9ImN1cnJlbnRDb2xv'
+    'ciIgZGF0YS1uYW1lPSJMYXllciAxIiB2aWV3Qm94PSIwIDAgMTk1LjY3NiA0Mi4xMDYiPjxwYXRo'
+    'IGQ9Ik03Mi4xNTcgNi45OUg1MC4wMDJ2NS4wMzZoNy44NDN2MjIuMzRoNi40Njh2LTIyLjM0aDcu'
+    'ODQ0ek0xMzcuMzMzIDE0LjUwNmgtLjAwMy4wMDNNMTM5Ljk0NCAxNy4xMzdhNi42IDYuNiAwIDAg'
+    'MC0yLjI3OC0xLjk1NSA2LjIgNi4yIDAgMCAwLTIuODY5LS42NzYgNy45IDcuOSAwIDAgMC00Ljk0'
+    'NyAxLjY1M3EtLjQ5Mi4zODEtLjk0My44MjRsLS4yOTIuMzA1LS40MzgtMS40MjljLS4wODMtLjI5'
+    'OS0uMjctLjU2LS41MjctLjczM2ExLjU1IDEuNTUgMCAwIDAtLjc0Ny0uMjM3bC0uMTgtLjAwOGgt'
+    'My42NzN2MjUuNjY2aDUuOTNWMzMuMDdjLjU3Mi40ODcgMS4yMTguODggMS45MTQgMS4xNjVxMS4w'
+    'NS40MyAyLjYwMi40MzFhNy43IDcuNyAwIDAgMCAzLjQ1My0uNzcyIDggOCAwIDAgMCAyLjY4LTIu'
+    'MTQgMTAuMSAxMC4xIDAgMCAwIDEuNzM4LTMuMjMycS42MjMtMS44Ni42MjItNC4wNTcuMDAxLTIu'
+    'MzUtLjU0NC00LjJ0LTEuNTAxLTMuMTI4bS00LjM2MiAxMC4wN2MtLjE5NC43NTItLjQ1NiAxLjM2'
+    'My0uNzk1IDEuODMzcS0uNTA4LjcwMi0xLjE5NyAxLjAyM2EzLjU1IDMuNTUgMCAwIDEtMS41MS4z'
+    'MTkgNC43IDQuNyAwIDAgMS0xLjY0NS0uMjkxIDMuNiAzLjYgMCAwIDEtMS4yNjEtLjgyNWwtLjE5'
+    'NC0uMTk4VjIwLjhxLjM1Ny0uNDI0Ljc2NS0uNzk4Yy4yNS0uMjI4LjUzMS0uNDIuODM0LS41NzJx'
+    'LjQ0Ny0uMjI4Ljk3NS0uMzQ3LjUyNS0uMTI0IDEuMTc1LS4xMjQuNzEgMCAxLjI4My4yOC41NzMu'
+    'Mjg1Ljk4Ni45MzEuNDEuNjUuNjQgMS43MDEuMjI5IDEuMDUyLjIzIDIuNTk0IDAgMS42MTYtLjI4'
+    'NiAyLjc0Mk04NS40MjUgMTYuOTNhNy45IDcuOSAwIDAgMC0yLjgxNC0xLjc0OCAxMC40IDEwLjQg'
+    'MCAwIDAtMy42MDQtLjZxLTIuMjggMC00LjA4Ni43N2E5LjMgOS4zIDAgMCAwLTMuMDgxIDIuMDg0'
+    'IDkuMSA5LjEgMCAwIDAtMS45NSAzLjA2MyAxMC4xIDEwLjEgMCAwIDAtLjY4IDMuNzAzcS0uMDAx'
+    'IDIuNTkxLjc5NSA0LjU0NS43OTQgMS45NTUgMi4xNjIgMy4yN0E5IDkgMCAwIDAgNzUuMzYyIDM0'
+    'YzEuMjE2LjQ0MyAyLjUyMi42NjYgMy45MS42NjZxMS4wMTUtLjAwMSAyLjEzNS0uMTRhMTIgMTIg'
+    'MCAwIDAgMi4yMzgtLjUxcTEuMTItLjM2MyAyLjE4MS0xLjAxM2E4LjUgOC41IDAgMCAwIDEuNzE2'
+    'LTEuMzkzbC4yNjUtLjI4OC0xLjcyMS0yLjA4NmMtLjI0NS0uMzM4LS42LS41MDktMS4wNzMtLjUw'
+    'OXEtLjUzNSAwLTEuMDIxLjI0N2E3NyA3NyAwIDAgMC0xLjA3My41NDMgOSA5IDAgMCAxLTEuMzMu'
+    'NTQ2cS0uNzQ3LjI0NS0xLjc4LjI0NC0xLjkzMyAwLTMuMTU2LTEuMDk5LTEuMTQyLTEuMDI2LTEu'
+    'NDctMy4yMjNsLS4wNC0uMzE5aDExLjQzOWMuMjcgMCAuNDg3LS4wMzEuNjYtLjA5MmEuOC44IDAg'
+    'MCAwIC40MTMtLjM0IDEuNyAxLjcgMCAwIDAgLjIxLS42NTcgOCA4IDAgMCAwIC4wNTctMS4wNzFx'
+    'MC0yLjEwNS0uNjYtMy43NjdhOCA4IDAgMCAwLTEuODM3LTIuODA4bS0xMC4yMjcgNS4zNTRxLjMw'
+    'OC0xLjc4NSAxLjI2My0yLjczNC45NTctLjk0OSAyLjY2LS45NDguOTU0IDAgMS42MjYuMzJjLjQy'
+    'LjE5Mi43ODguNDc4IDEuMDgxLjgzNS4yNzYuMzQ3LjQ3OC43NDcuNTkzIDEuMTc1LjEyMS40NDIu'
+    'MTgyLjg5Ni4xOCAxLjM1MnpNMTE3LjE0NyAxNi45MjlhNy45IDcuOSAwIDAgMC0yLjgxMy0xLjc0'
+    'NyAxMC40IDEwLjQgMCAwIDAtMy42MDctLjZsLS4wMDEtLjAwMnEtMi4yNzcgMC00LjA4NS43NzJh'
+    'OS4zIDkuMyAwIDAgMC0zLjA3OSAyLjA4NCA5LjEgOS4xIDAgMCAwLTEuOTUgMy4wNjMgMTAuMSAx'
+    'MC4xIDAgMCAwLS42ODEgMy43MDNxMCAyLjU5Ljc5NSA0LjU0Ny43OTQgMS45NTUgMi4xNjIgMy4y'
+    'NjhBOSA5IDAgMCAwIDEwNy4wODQgMzRjMS4yNTUuNDUgMi41NzkuNjc2IDMuOTEzLjY2NnExLjAx'
+    'My0uMDAxIDIuMTMyLS4xNGExMiAxMiAwIDAgMCAyLjI0LS41MDggMTAuMyAxMC4zIDAgMCAwIDIu'
+    'MTgtMS4wMTUgOC42IDguNiAwIDAgMCAxLjcxNC0xLjM5M2wuMjY2LS4yODgtMS43MjItMi4wODZx'
+    'LS4zNjMtLjUwNy0xLjA3My0uNTA3YTIuMiAyLjIgMCAwIDAtMS4wMjIuMjQ2cS0uNDg3LjI0LTEu'
+    'MDcyLjU0NGE5IDkgMCAwIDEtMS4zMy41NDRxLS43NDYuMjQ0LTEuNzc4LjI0My0xLjkzNC4wMDIt'
+    'My4xNTctMS4wOTgtMS4xNDQtMS4wMjYtMS40Ny0zLjIyM2wtLjA0Mi0uMzE5aDExLjQ0MWMuMjI1'
+    'LjAwNy40NDgtLjAyNS42Ni0uMDkyYS44LjggMCAwIDAgLjQxMS0uMzQgMS43IDEuNyAwIDAgMCAu'
+    'MjEtLjY1N3EuMDYtLjQxMi4wNTgtMS4wNzEgMC0yLjEwNi0uNjYtMy43Njd0LTEuODM2LTIuODFt'
+    'LTEwLjIyNiA1LjM1NXEuMzA1LTEuNzg0IDEuMjYyLTIuNzM0Ljk1NS0uOTQ3IDIuNjU4LS45NDcu'
+    'OTU4IDAgMS42MjcuMzE4LjY3LjMxOCAxLjA4Mi44MzYuNDExLjUxNy41OTQgMS4xNzVjLjEyLjQ0'
+    'LjE4Ljg4OC4xOCAxLjM1MnpNMTYxLjMwNCAxNy4yNjhhOS4xIDkuMSAwIDAgMC0zLjE4NS0xLjk5'
+    'MnEtMS44NTYtLjY5NC00LjExMi0uNjk0LTIuMjggMC00LjE0NC42OTRhOS4yIDkuMiAwIDAgMC0z'
+    'LjIxNSAxLjk5MiA4LjggOC44IDAgMCAwLTIuMDg0IDMuMTQ3cS0uNzM2IDEuODUtLjczNiA0LjE2'
+    'MiAwIDIuMzI4LjczNiA0LjIuNzM2IDEuODY2IDIuMDg0IDMuMTc1YTkuMjUgOS4yNSAwIDAgMCAz'
+    'LjIxNSAyLjAwOHExLjg2Ni43MDYgNC4xNDQuNzA2IDIuMjU3IDAgNC4xMTItLjcwNmE5LjEgOS4x'
+    'IDAgMCAwIDMuMTg1LTIuMDA4cTEuMzMtMS4zMDkgMi4wNjYtMy4xNzUuNzM5LTEuODcuNzM4LTQu'
+    'MiAwLTIuMzExLS43MzgtNC4xNjJhOC45NSA4Ljk1IDAgMCAwLTIuMDY2LTMuMTQ3bS00LjI4NiAx'
+    'MS42NThjLS42NDMuOTQ1LTEuNjUgMS40Mi0zLjAxMSAxLjQycS0yLjEwNyAwLTMuMDgxLTEuNDIt'
+    'Ljk3Ni0xLjQxOC0uOTc1LTQuMzExLS4wMDEtMi44OTUuOTc1LTQuMzAzLjk3NS0xLjQwOCAzLjA4'
+    'LTEuNDFjMS4zNjMgMCAyLjM3LjQ3IDMuMDEyIDEuNDFxLjk2NyAxLjQwOC45NjYgNC4zMDMgMCAy'
+    'Ljg5My0uOTY2IDQuMzFNMTkzLjg3OCAzMC4yMTNhMS41IDEuNSAwIDAgMC0uMzM2LS4zODMuNy43'
+    'IDAgMCAwLS40My0uMTI0LjguOCAwIDAgMC0uMzMzLjA2NiA3IDcgMCAwIDAtLjMwOC4xNSAxLjkz'
+    'IDEuOTMgMCAwIDEtLjkyOS4yMTdxLS42My0uMDAxLS45NjMtLjQ0MmExLjcgMS43IDAgMCAxLS4z'
+    'My0uOTI4bC0uMDA2LS4xOVYxOC45aDQuODIydi0zLjk4MmgtNC44MjJWOS4yMjZoLTMuMXEtLjk4'
+    'MiAwLTEuMjU3Ljc1N2wtLjA0My4xNDQtMS4xNjkgNC43NTYtMy4xNTUuNjAxdjIuMjcxcTAgLjU2'
+    'Ni4zMjQuODU3Yy4xNzcuMTYuMzk4LjI1Ny42MzUuMjgybC4xNDkuMDA4aDEuNjg0djEwLjA3MmE2'
+    'LjkgNi45IDAgMCAwIC4zODMgMi4zNDggNC45IDQuOSAwIDAgMCAxLjEyIDEuNzk0Yy41MTMuNTEg'
+    'MS4xMzUuOSAxLjgxNiAxLjE0N3ExLjA4My40MDIgMi40OTcuNDAzIDEuNTMxIDAgMi45NjctLjQy'
+    'M2E4LjMgOC4zIDAgMCAwIDIuMjkxLTEuMDYzbC4yOTEtLjIwNXpNOTEuNTE5IDYuMjRoNS45Mjl2'
+    'MjguMTI2aC01LjkyOXpNMTc1LjM3NSAxNS40NjVhOS4zIDkuMyAwIDAgMC0yLjIwNSAyLjI1Mmwt'
+    'LjI0NC4zNTctLjMyNi0xLjgyYTQgNCAwIDAgMC0uMTgyLS42NCAxIDEgMCAwIDAtLjMwNi0uNDIy'
+    'IDEuMyAxLjMgMCAwIDAtLjQ5Ny0uMjM1IDIuNiAyLjYgMCAwIDAtLjUyNi0uMDdsLS4yMTEtLjAw'
+    'NGgtMy41MTh2MTkuNDgyaDUuOTMxdi0xMS45NXExLjM0LTIuNDQyIDMuNjczLTIuNDQxLjY3MiAw'
+    'IDEuMTEuMDg0LjQ0LjA4NS43NjYuMDg2LjM4MyAwIC42MTEtLjE2Yy4xMzQtLjEwMS4yMy0uMjQ1'
+    'LjI3MS0uNDA3bC4wMzctLjE0Ny43NjMtNC4yODVxLS44MjQtLjY0LTIuMTgxLS42NC0xLjYwOSAw'
+    'LTIuOTY2Ljk2TTQwLjMxIDI3bC00LjEwNS0zLjQ5Ni4wNzYtLjQ3NGMuMDg2LS42NDIuMTE0LTEu'
+    'MzExLjExNC0xLjk3MiAwLS44MjItLjA0My0xLjY2Ni0uMTktMi40NDZsNC4xMDYtMy40OTEuMDkt'
+    'LjA3NmEuNzYuNzYgMCAwIDAgLjE2LS44NDhjLS44MzktMi41My0yLjI4NS00LjkzNi00LjA2My02'
+    'LjkzMS0uMjUyLS4yODYtLjYwNy0uMzktLjk0LS4yNDVsLTUuMTc0IDEuNzY2LS40My0uMzMzYTE2'
+    'IDE2IDAgMCAwLTMuODQtMi4xMTJsLTEuMDI1LTUuMjYtLjAzLS4xMDhhLjg2Ljg2IDAgMCAwLS42'
+    'ODItLjU3bC0uMDAyLS4wMDJhMjAuNyAyMC43IDAgMCAwLTguMTIyIDAgLjg2Ljg2IDAgMCAwLS43'
+    'MTMuNjc5bC0xLjAyNCA1LjI2LS40NjUuMTg1YTE1IDE1IDAgMCAwLTMuODA3IDIuMjU5TDUuMDcy'
+    'IDcuMDE4bC0uMTE0LS4wMzZhLjgyLjgyIDAgMCAwLS44My4yODRDMi4zNDggOS4yNjEuOTAzIDEx'
+    'LjY2OC4wNjcgMTQuMTk2YS43NS43NSAwIDAgMCAuMjUuOTI1bDQuMTA2IDMuNDkyLS4wNzcuNDc1'
+    'YTE1IDE1IDAgMCAwLS4xMTMgMS45N3EtLjAxNyAxLjIzMi4xOSAyLjQ0NkwuMzE5IDI3bC0uMDkx'
+    'LjA3NGEuNzYuNzYgMCAwIDAtLjE2Ljg1Yy44MzcgMi41MyAyLjI4MSA0LjkzNCA0LjA2MiA2Ljky'
+    'Ni4yNTIuMjg3LjYwOC4zOTEuOTQyLjI0OGw1LjE3Mi0xLjc3LjM3Ny4zMDVjMS4xODkuODk2IDIu'
+    'NSAxLjYxOCAzLjg5NSAyLjE0MmwxLjAyNCA1LjI2My4wMjguMTFhLjg3Ljg3IDAgMCAwIC42ODUu'
+    'NTdjMS4zNC4yNDQgMi42OC4zODggNC4wNjIuMzg4IDEuMzgxIDAgMi43MjItLjE0NCA0LjA2Mi0u'
+    'Mzg5YS44NjkuODY5IDAgMCAwIC43MTItLjY4bDEuMDI2LTUuMjYyLjUxMy0uMjA2YTE1LjggMTUu'
+    'OCAwIDAgMCAzLjc1OC0yLjI0bDUuMTcxIDEuNzY5LjExMi4wMzhjLjMwMS4wOC42MDYtLjAzLjgz'
+    'LS4yODYgMS43ODItMS45OTIgMy4yMjUtNC4zOTUgNC4wNjEtNi45MjZhLjc1NS43NTUgMCAwIDAt'
+    'LjI1LS45MjRtLTE5Ljk5NiA2LjM3NGMtNi44MTggMC0xMi4zNDQtNS41MTYtMTIuMzQ0LTEyLjMy'
+    'IDAtNi44MDIgNS41MjItMTIuMzIgMTIuMzQzLTEyLjMyaC0uMDAxLjAwMi0uMDAxYzYuODE5IDAg'
+    'MTIuMzQ1IDUuNTE4IDEyLjM0NSAxMi4zMiAwIDYuODA0LTUuNTI3IDEyLjMyLTEyLjM0NCAxMi4z'
+    'MiIgY2xhc3M9ImxvZ29fc3ZnX19jbHMtMSI+PC9wYXRoPjxwYXRoIGQ9Ik0yMC4zMTQgMTIuNjMz'
+    'Yy00LjY1IDAtOC40MzQgMy43NzgtOC40MzQgOC40MjFzMy43ODMgOC40MiA4LjQzNCA4LjQyIDgu'
+    'NDM0LTMuNzc3IDguNDM0LTguNDItMy43ODQtOC40Mi04LjQzNC04LjQyMW0wIDEzLjM3Yy0yLjcz'
+    'NiAwLTQuOTYyLTIuMjItNC45NjItNC45NDlzMi4yMjYtNC45NDkgNC45Ni00Ljk0OWMyLjczNyAw'
+    'IDQuOTY0IDIuMjIgNC45NjQgNC45NSAwIDIuNzI4LTIuMjI2IDQuOTQ3LTQuOTYyIDQuOTQ3IiBj'
+    'bGFzcz0ibG9nb19zdmdfX2Nscy0xIj48L3BhdGg+PC9zdmc+'
+)
+
+# MassRobotics Associated Network (https://www.massrobotics.org/sponsors/associated-network/),
+# shown like the sponsors: careers links only. Same format as SPONSORS.
+# The last four have no logo on that page, so their logos come from their own sites.
+ASSOCIATES = [
+    ('ADVANCED Motion Controls',
+     'https://a-m-c.applicantstack.com/x/openings',
+     'https://www.massrobotics.org/wp-content/uploads/2025/07/AMC-Logo-Large-scaled.png'),
+    ('Boston Engineering',
+     'https://www.boston-engineering.com/careers/career-opportunities/',
+     'https://www.boston-engineering.com/wp-content/uploads/2021/10/logo-colored.svg'),
+    ('Cirtronics',
+     'https://cirtronics.isolvedhire.com/jobs/',
+     'https://www.massrobotics.org/wp-content/uploads/2022/06/cirtronics-1.png'),
+    ('CLA (CliftonLarsonAllen)',
+     'https://www.claconnect.com/en/careers',
+     'https://www.massrobotics.org/wp-content/uploads/2023/08/cla-logo-color-72-dpi-png.png'),
+    ('Copley Controls',
+     'https://copleycontrols.com/about-us/careers',
+     'https://www.massrobotics.org/wp-content/uploads/2024/11/Copley_Controls_Logo-1.png'),
+    ('CSC Leasing',
+     'https://www.cscleasing.com/culture-and-careers',
+     'https://www.massrobotics.org/wp-content/uploads/2024/10/CSC-Logo-0803_horiz-color-transparent-1500x349.png'),
+    ('e-con Systems',
+     'https://www.e-consystems.com/careers.asp',
+     'https://d2u56hfpsewfc3.cloudfront.net/images/e-con-twenty-plus-years-logo-register.svg'),
+    ('E-T-A',
+     'https://www.e-t-a.com/navigation_quick_links/company_information/careers_with_e_t_a/',
+     'https://www.massrobotics.org/wp-content/uploads/2026/06/Logo_2020_VarTypo_2D.png'),
+    ('Goddard',
+     'https://goddardpd.com/careers/',
+     'https://www.massrobotics.org/wp-content/uploads/2026/04/Primary-Horizontal-Full-color-scaled.png'),
+    ('igus',
+     'https://www.igus.com/company/careers',
+     'https://www.massrobotics.org/wp-content/uploads/2023/06/Igus_logo.svg.png'),
+    ('Newgrange Design',
+     'https://www.newgrangedesign.com/',
+     'https://www.massrobotics.org/wp-content/uploads/2022/08/logo-newgrange-design.png'),  # no careers page; homepage
+    ('Optikos',
+     'https://www.optikos.com/company/careers/',
+     'https://www.optikos.com/wp-content/uploads/2025/12/Optikos_ID_all_2020_print_1_OptikosID_NoTag_white.png'),
+    ('Reynolds & Moore',
+     'https://reynolds-moore.com/careers/',
+     'https://www.massrobotics.org/wp-content/uploads/2026/02/Horizontal-Primary-Tagline-Logo.png'),
+    ('Teleport',
+     'https://goteleport.com/careers/',
+     TELEPORT_LOGO),
+]
+
+# Where each logo sits inside its image (empty margins excluded), from
+# measure_logos.py: (left, top, right, bottom, image width/height). Rerun that
+# script and paste its output here when SPONSORS or ASSOCIATES change. A company missing
+# from this dict still shows, just uncropped.
+LOGO_CROPS = {
+    'A3 (Association for Advancing Automation)': (0.0200, 0.0348, 0.9825, 0.9679, 2.1390),
+    'Altium': (0.0312, 0.0950, 0.9750, 0.9200, 4.0000),
+    'Amazon Robotics': (0.0000, 0.0000, 1.0000, 1.0000, 3.2258),
+    'Amazon Web Services': (0.1963, 0.2649, 0.8037, 0.7334, 1.2924),
+    'AMD': (0.0000, 0.0000, 1.0000, 1.0000, 4.1885),
+    'Analog Devices': (0.0612, 0.0964, 0.9788, 0.9118, 2.2039),
+    'Chewy': (0.0000, 0.0000, 1.0000, 0.9958, 3.3898),
+    'Chiyoda Shoji': (0.0500, 0.0679, 0.9175, 0.9276, 3.6199),
+    'CIC': (0.0000, 0.0000, 0.9988, 1.0000, 1.8561),
+    'Festo': (0.0000, 0.0000, 0.9988, 1.0000, 5.4795),
+    'Foley Hoag': (0.0000, 0.0000, 0.9988, 0.6832, 2.0942),
+    'Harmonic Drive': (0.0187, 0.1938, 0.9900, 0.7500, 5.0000),
+    'IFS': (0.0000, 0.0000, 1.0000, 1.0000, 2.1505),
+    'Intel': (0.2612, 0.3683, 0.7400, 0.6284, 1.2924),
+    'Lattice Semiconductor': (0.0375, 0.1227, 0.9500, 0.8528, 4.9080),
+    'Marketing 101': (0.0725, 0.3551, 0.9225, 0.7236, 1.7978),
+    'Massachusetts Clean Energy Center': (0.0488, 0.3764, 0.9550, 0.6798, 4.4944),
+    'MathWorks': (0.0000, 0.0000, 1.0000, 1.0000, 5.0314),
+    'maxon': (0.0000, 0.0000, 1.0000, 1.0000, 5.5172),
+    'Mitsubishi Electric': (0.0138, 0.0545, 0.9812, 0.9416, 3.1128),
+    'Murata': (0.0512, 0.2093, 0.9487, 0.7837, 1.8605),
+    'Newmark': (0.0050, 0.0317, 0.9950, 0.9762, 6.3492),
+    'Novanta': (0.0362, 0.2383, 0.9637, 0.7509, 2.8881),
+    'QNX': (0.2050, 0.3313, 0.7950, 0.6667, 1.6260),
+    'Qualcomm': (0.1212, 0.3170, 0.8788, 0.6830, 2.6144),
+    'RoboBusiness': (0.0000, 0.0000, 1.0000, 1.0000, 8.8889),
+    'SOLIDWORKS (Dassault Systèmes)': (0.0000, 0.0000, 1.0000, 0.9939, 4.8485),
+    'The Robot Report': (0.0037, 0.0000, 1.0000, 0.9804, 7.8431),
+    'Universal Robots': (0.0200, 0.3551, 0.9788, 0.6427, 1.7978),
+    'ADVANCED Motion Controls': (0.0025, 0.0701, 1.0000, 0.9427, 5.0955),
+    'Boston Engineering': (0.0000, 0.0000, 1.0000, 0.9935, 5.1948),
+    'Cirtronics': (0.0350, 0.0524, 0.9650, 0.9476, 3.4934),
+    'CLA (CliftonLarsonAllen)': (0.0000, 0.0000, 1.0000, 1.0000, 1.0000),
+    'Copley Controls': (0.0250, 0.1445, 0.9688, 0.8497, 4.6243),
+    'CSC Leasing': (0.0175, 0.0695, 0.9825, 0.9251, 4.2781),
+    'e-con Systems': (0.0250, 0.0941, 0.9800, 0.9059, 4.7059),
+    'E-T-A': (0.0000, 0.0000, 1.0000, 1.0000, 2.9304),
+    'Goddard': (0.0013, 0.0070, 0.9975, 0.9930, 5.5944),
+    'igus': (0.0000, 0.0000, 1.0000, 0.9976, 1.9231),
+    'Newgrange Design': (0.0200, 0.0825, 1.0000, 0.8866, 4.1237),
+    'Optikos': (0.0100, 0.0074, 0.9900, 0.9888, 2.9740),
+    'Reynolds & Moore': (0.0000, 0.0000, 1.0000, 1.0000, 5.4054),
+    'Teleport': (0.0000, 0.0000, 1.0000, 0.9942, 4.6243),
+}
+
+
+# Logo sizing: all logos should look about as big as Amazon Robotics, Chewy
+# and Harmonic Drive. Wider logos get less height (height shrinks with the
+# 0.66 power of the aspect ratio, fitted to those three), capped in height and
+# by the card's width.
+LOGO_BASE_HEIGHT = 54      # px, for a logo 3.23x as wide as it is tall
+LOGO_BASE_RATIO = 3.23
+LOGO_SHRINK = 0.66
+LOGO_MAX_HEIGHT = 60
+LOGO_MAX_WIDTH = 240
+
+# Logos only published in white (for dark backgrounds) are drawn black.
+LOGO_FILTERS = {"Optikos": "brightness(0)"}
+
+
+def sponsor_logo_html(name, logo):
+    """<span> showing just the visible part of the logo, at the shared size."""
+    left, top, right, bottom, img_ratio = LOGO_CROPS.get(name, (0, 0, 1, 1, None))
+    if img_ratio is None:
+        filt = f' style="filter:{LOGO_FILTERS[name]}"' if name in LOGO_FILTERS else ""
+        return (f'<span class="sponsor-logo"><img src="{_esc(logo)}" '
+                f'alt="{_esc(name)}" loading="lazy"{filt}></span>')
+    ratio = (right - left) / (bottom - top) * img_ratio   # visible width/height
+    height = LOGO_BASE_HEIGHT * (ratio / LOGO_BASE_RATIO) ** -LOGO_SHRINK
+    height = min(height, LOGO_MAX_HEIGHT, LOGO_MAX_WIDTH / ratio)
+    width = height * ratio
+    # The box shows the visible part; the image is scaled up and shifted so
+    # its margins fall outside the box (percentages are of the box's size).
+    img_style = (f"filter:{LOGO_FILTERS[name]};" if name in LOGO_FILTERS else "") + (
+                 f"width:{100 / (right - left):.2f}%;"
+                 f"height:{100 / (bottom - top):.2f}%;"
+                 f"left:{-100 * left / (right - left):.2f}%;"
+                 f"top:{-100 * top / (bottom - top):.2f}%")
+    return (f'<span class="sponsor-logo"><span class="sponsor-logo-box" '
+            f'style="width:{width:.0f}px;aspect-ratio:{ratio:.4f}">'
+            f'<img src="{_esc(logo)}" alt="{_esc(name)}" loading="lazy" '
+            f'style="{img_style}"></span></span>')
+
+
+def link_panel(panel_id, kind, title, intro, companies):
+    """A tab panel of logo cards linking to each company's careers page."""
+    lines = [
+        f'<div class="panel" id="{panel_id}" role="tabpanel" '
+        f'aria-labelledby="tab-{panel_id}" hidden>',
+        f'<div class="sponsor-intro"><h2>{title}</h2><p>{intro}</p></div>',
+        '<div class="sponsor-grid">',
+    ]
+    for name, url, logo in sorted(companies, key=lambda x: x[0].lower()):
+        lines.append(
+            f'<a class="sponsor" data-kind="{kind}" href="{_esc(url)}" '
+            'target="_blank" rel="noopener">'
+            + sponsor_logo_html(name, logo) +
+            f'<span class="sponsor-name">{_esc(name)}</span>'
+            '<span class="sponsor-go">View jobs &rarr;</span></a>'
+        )
+    lines += ["</div>", "</div>"]
+    return lines
+
+
 
 CSS = """
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -1810,6 +2068,9 @@ body {
 }
 /* Force white: the WordPress theme's heading color made this unreadable */
 .hero-sub { color: #fff !important; }
+.hero-count-words { font-size: clamp(2.8rem, 9vw, 5.6rem); }
+.hero-inner[hidden] { display: none; }
+.hero-intro + .hero-intro { margin-top: 12px; }
 .hero-stats {
     font-family: var(--display);
     font-size: 1.1rem;
@@ -2026,7 +2287,7 @@ footer a { color: #fff; }
 }
 .sponsor-intro h2 { font-family: var(--display); font-size: 1.5rem; margin-bottom: 6px; }
 .sponsor-intro p { color: var(--muted); }
-.sponsor-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.sponsor-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .sponsor {
     background: #fff;
     padding: 20px;
@@ -2040,7 +2301,9 @@ footer a { color: #fff; }
 }
 .sponsor:hover { border-bottom-color: var(--red); box-shadow: 0 6px 18px rgba(32, 39, 49, 0.12); }
 .sponsor-logo { height: 64px; display: flex; align-items: center; }
-.sponsor-logo img { max-height: 56px; max-width: 100%; object-fit: contain; }
+.sponsor-logo > img { max-height: 56px; max-width: 100%; object-fit: contain; }
+.sponsor-logo-box { position: relative; display: block; max-width: 100%; overflow: hidden; }
+.sponsor-logo-box img { position: absolute; max-width: none; max-height: none; margin: 0; }
 .sponsor-name { font-family: var(--display); font-weight: 700; font-size: 1.1rem; }
 .sponsor-go {
     margin-top: auto;
@@ -2051,10 +2314,10 @@ footer a { color: #fff; }
     text-transform: uppercase;
     color: var(--red);
 }
-@media (max-width: 760px) { .sponsor-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 760px) { .sponsor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) {
-    .tabs { gap: 8px; }
-    .tabs .tab { padding: 10px 12px; gap: 10px; }
+    .tabs { flex-direction: column; gap: 6px; }
+    .tabs .tab { padding: 10px 14px; gap: 12px; }
     .tab-label { font-size: 1rem; }
     .tab-meta { font-size: 0.8rem; }
     .sponsor { padding: 14px; }
@@ -2141,10 +2404,15 @@ SEARCH_SCRIPT = r'''<script>
                      bold(companies), " compan" + (companies === 1 ? "y" : "ies") +
                      " match \u201c" + query + "\u201d.");
     }
-    // Sponsors aren't in the listing; point to their careers pages instead
+    // Sponsors and network companies aren't in the listing; link their careers pages
     if (sponsors.length) {
-      summary.append((jobs ? " " : "") + "Matching MassRobotics sponsor" +
-                     (sponsors.length === 1 ? "" : "s") + ": ");
+      var kinds = sponsors.map(function (a) { return a.dataset.kind; });
+      var label = kinds.indexOf("network") === -1
+        ? "MassRobotics sponsor" + (sponsors.length === 1 ? "" : "s")
+        : kinds.indexOf("sponsor") === -1
+          ? "Associated Network compan" + (sponsors.length === 1 ? "y" : "ies")
+          : "MassRobotics sponsors and network companies";
+      summary.append((jobs ? " " : "") + "Matching " + label + ": ");
       sponsors.forEach(function (a, i) {
         var link = document.createElement("a");
         link.href = a.href;
@@ -2234,7 +2502,7 @@ document.addEventListener("click", function (e) {
 </script>"""
 
 # Tabs: switch between the resident listings and the sponsor links.
-# #sponsors in the address (or the headline link) opens the sponsors tab.
+# #sponsors or #associates in the address (or the headline link) opens that tab.
 TAB_SCRIPT = """<script>
 (function () {
   var tabs = document.querySelectorAll(".tab");
@@ -2243,6 +2511,9 @@ TAB_SCRIPT = """<script>
       var on = t.getAttribute("aria-controls") === id;
       t.setAttribute("aria-selected", on);
       document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+    document.querySelectorAll(".hero-inner[data-tab]").forEach(function (h) {
+      h.hidden = h.dataset.tab !== id;
     });
   }
   tabs.forEach(function (t) {
@@ -2253,13 +2524,15 @@ TAB_SCRIPT = """<script>
     });
   });
   function fromHash() {
-    if (location.hash === "#sponsors" || location.hash === "#residents") {
-      show(location.hash.slice(1));
+    var id = location.hash.slice(1);
+    if (id && document.getElementById("tab-" + id)) {
+      show(id);
       document.querySelector(".tabs").scrollIntoView({behavior: "smooth"});
     }
   }
   window.addEventListener("hashchange", fromHash);
-  if (location.hash === "#sponsors") show("sponsors");
+  var start = location.hash.slice(1);
+  if (start && document.getElementById("tab-" + start)) show(start);
 })();
 </script>"""
 
@@ -2297,7 +2570,7 @@ def generate_html(results, output_paths=OUTPUT_FILES):
         '  <a class="brand-btn" href="https://www.massrobotics.org/">massrobotics.org</a>',
         "</header>",
         '<section class="hero">',
-        '  <div class="hero-inner">',
+        '  <div class="hero-inner" data-tab="residents">',
         '    <p class="eyebrow">Resident Startup Jobs</p>',
         f'    <h1><span class="hero-count">{total_jobs} jobs</span>'
         '<span class="hero-sub">at MassRobotics resident startups</span>'
@@ -2312,6 +2585,27 @@ def generate_html(results, output_paths=OUTPUT_FILES):
         "from concept to manufacturing, and focus on robotics, Physical AI, and "
         "connected devices. See below for opportunities across the globe.</p>",
         "  </div>",
+        # Headings for the other tabs; the tab script shows the matching one
+        '  <div class="hero-inner" data-tab="sponsors" hidden>',
+        '    <h1><span class="hero-count hero-count-words">Thousands of jobs</span>'
+        '<span class="hero-sub">at MassRobotics Sponsors</span></h1>',
+        '    <p class="hero-intro">At MassRobotics, our sponsors do more than '
+        "collaborate\u2014they help drive the future of robotics. As key members "
+        "of our ecosystem, sponsors play an active role in shaping innovation and "
+        "supporting the success of the robotics community.</p>",
+        '    <p class="hero-intro">Sponsors bring real-world experience, industry '
+        "expertise, and market insight to our resident startups. By becoming a "
+        "sponsor, you\u2019re not just joining an ecosystem\u2014you\u2019re helping "
+        "startups grow, scale, and bring technologies to life that will shape the "
+        "future of robotics.</p>",
+        "  </div>",
+        '  <div class="hero-inner" data-tab="associates" hidden>',
+        '    <h1><span class="hero-count hero-count-words">Many jobs</span>'
+        '<span class="hero-sub">in the MassRobotics Associated Network</span></h1>',
+        '    <p class="hero-intro">The MassRobotics Associated Network brings '
+        "together small to mid-size manufacturers, suppliers and service providers "
+        "that serve the robotics community.</p>",
+        "  </div>",
         "</section>",
         "<main>",
         '<div class="tabs" role="tablist">',
@@ -2321,6 +2615,9 @@ def generate_html(results, output_paths=OUTPUT_FILES):
         '  <button class="tab" role="tab" id="tab-sponsors" aria-controls="sponsors" aria-selected="false">'
         '<span><span class="tab-label">Sponsors</span>'
         f'<span class="tab-meta"><strong>{len(SPONSORS)}</strong> companies, thousands of jobs</span></span></button>',
+        '  <button class="tab" role="tab" id="tab-associates" aria-controls="associates" aria-selected="false">'
+        '<span><span class="tab-label">Associated Network</span>'
+        f'<span class="tab-meta"><strong>{len(ASSOCIATES)}</strong> companies</span></span></button>',
         "</div>",
         '<div class="panel" id="residents" role="tabpanel" aria-labelledby="tab-residents">',
         '<div class="search-card">',
@@ -2380,22 +2677,16 @@ def generate_html(results, output_paths=OUTPUT_FILES):
 
     lines += [
         "</div>",
-        '<div class="panel" id="sponsors" role="tabpanel" aria-labelledby="tab-sponsors" hidden>',
-        '<div class="sponsor-intro"><h2>Jobs at MassRobotics sponsors</h2>',
-        "<p>Our sponsors hire across many teams and locations. Each link opens "
-        "the company's own careers page.</p></div>",
-        '<div class="sponsor-grid">',
     ]
-    for name, url, logo in sorted(SPONSORS, key=lambda x: x[0].lower()):
-        lines.append(
-            f'<a class="sponsor" href="{_esc(url)}" target="_blank" rel="noopener">'
-            f'<span class="sponsor-logo"><img src="{_esc(logo)}" alt="{_esc(name)}" loading="lazy"></span>'
-            f'<span class="sponsor-name">{_esc(name)}</span>'
-            '<span class="sponsor-go">View jobs &rarr;</span></a>'
-        )
+    lines += link_panel(
+        "sponsors", "sponsor", "Jobs at MassRobotics sponsors",
+        "Our sponsors hire across many teams and locations. Each link opens "
+        "the company's own careers page.", SPONSORS)
+    lines += link_panel(
+        "associates", "network", "Jobs in the MassRobotics Associated Network",
+        "Companies in our Associated Network support the robotics community. "
+        "Each link opens the company's own careers page.", ASSOCIATES)
     lines += [
-        "</div>",
-        "</div>",
         "</main>",
         "<footer>",
         '  <a href="https://www.massrobotics.org/">MassRobotics</a> &middot; '
