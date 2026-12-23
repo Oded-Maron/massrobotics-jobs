@@ -1865,6 +1865,7 @@ main { max-width: 960px; margin: -72px auto 48px; padding: 0 16px; position: rel
     margin-top: 16px;
 }
 .summary-count strong { color: var(--red); font-weight: 900; }
+.summary-count a { color: var(--red); font-weight: 700; white-space: nowrap; }
 .disclaimer { font-size: 0.8rem; color: var(--muted); margin-top: 6px; }
 
 /* Company cards */
@@ -2083,9 +2084,10 @@ LOGO_URL = ("https://www.massrobotics.org/wp-content/uploads/2022/07/"
 
 
 SEARCH_SCRIPT = r'''<script>
-// Search: on submit, show only the jobs whose title or location contains
-// every search word (ignoring case and accents), and only the companies with
-// at least one such job. Clearing the search shows everything again.
+// Search: on submit, show only the jobs whose title, location or company
+// name contains every search word (ignoring case and accents), and only the
+// companies with at least one such job. A sponsor whose name matches gets a
+// link to its careers page. Clearing the search shows everything again.
 (function () {
   var form = document.querySelector(".search");
   var input = document.getElementById("job-search");
@@ -2112,10 +2114,11 @@ SEARCH_SCRIPT = r'''<script>
     var jobs = 0, companies = 0;
     document.querySelectorAll(".company").forEach(function (company) {
       var shown = 0;
+      var name = company.dataset.name || "";
       rows(company).forEach(function (li) {
         var loc = li.querySelector(".job-location");
-        var text = norm(li.querySelector(".job-title").textContent + " " +
-                        loc.textContent + " " + loc.title);
+        var text = norm(name + " " + li.querySelector(".job-title").textContent +
+                        " " + loc.textContent + " " + loc.title);
         var match = words.every(function (w) { return text.indexOf(w) !== -1; });
         li.hidden = !match;
         if (match) shown++;
@@ -2129,14 +2132,35 @@ SEARCH_SCRIPT = r'''<script>
     filtered = true;
     // Replace the "N open roles found" line with the search result
     summary.textContent = "";
-    if (jobs === 0) {
+    var sponsors = matchingSponsors(words);
+    if (jobs === 0 && !sponsors.length) {
       summary.append("No jobs match \u201c" + query + "\u201d. Try a different job " +
-                     "title or location, or clear the search to see all jobs.");
-    } else {
+                     "title, company or location, or clear the search to see all jobs.");
+    } else if (jobs) {
       summary.append(bold(jobs), " role" + (jobs === 1 ? "" : "s") + " at ",
                      bold(companies), " compan" + (companies === 1 ? "y" : "ies") +
                      " match \u201c" + query + "\u201d.");
     }
+    // Sponsors aren't in the listing; point to their careers pages instead
+    if (sponsors.length) {
+      summary.append((jobs ? " " : "") + "Matching MassRobotics sponsor" +
+                     (sponsors.length === 1 ? "" : "s") + ": ");
+      sponsors.forEach(function (a, i) {
+        var link = document.createElement("a");
+        link.href = a.href;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = a.querySelector(".sponsor-name").textContent + " jobs \u2192";
+        summary.append(i ? ", " : "", link);
+      });
+    }
+  }
+
+  function matchingSponsors(words) {
+    return Array.from(document.querySelectorAll(".sponsor")).filter(function (a) {
+      var name = norm(a.querySelector(".sponsor-name").textContent);
+      return words.every(function (w) { return name.indexOf(w) !== -1; });
+    });
   }
 
   function bold(n) {
@@ -2301,7 +2325,7 @@ def generate_html(results, output_paths=OUTPUT_FILES):
         '<div class="panel" id="residents" role="tabpanel" aria-labelledby="tab-residents">',
         '<div class="search-card">',
         '  <form class="search" role="search">',
-        '    <input type="search" id="job-search" placeholder="Search job titles or locations, e.g. engineer, Boston, remote" aria-label="Search job titles or locations" autocomplete="off">',
+        '    <input type="search" id="job-search" placeholder="Search jobs, companies or locations, e.g. engineer, Boston, remote" aria-label="Search job titles, companies or locations" autocomplete="off">',
         '    <button type="submit">Search</button>',
         '    <button type="button" class="search-clear" hidden>Clear</button>',
         "  </form>",
@@ -2314,7 +2338,7 @@ def generate_html(results, output_paths=OUTPUT_FILES):
     ]
 
     for r in sorted(with_jobs, key=lambda x: x["name"].lower()):
-        lines.append('<div class="company">')
+        lines.append(f'<div class="company" data-name="{_esc(r["name"])}">')
         lines.append('  <div class="company-header">')
         link = r.get("careers_url") or r["site"]
         if r.get("logo"):
